@@ -1,0 +1,92 @@
+# Folio — Product
+
+## Vision
+
+Folio is a daily diary for Android. Every day is a blank page. Open the app, you land on today, and you write. Nothing else stands in the way.
+
+## Principles
+
+1. **Zero friction.** The app opens on today's page, ready to type. No onboarding, no account, no save button.
+2. **One day, one page.** The day is the unit of everything.
+3. **Private by default.** Data lives on the device. No account is required, ever.
+4. **Paper, not software.** The visual language is a paper notebook: warm, quiet, serif text.
+5. **Few features, done well.** Anything that does not serve "write about today" is out.
+
+## Target
+
+- Platform: Android first. iOS possible later (no architectural blocker).
+- Language: English UI (i18n-ready; pt-BR planned).
+
+## Core rules (day model)
+
+| Rule | Decision |
+|---|---|
+| Entries per day | Exactly one page per day |
+| Editing past days | Free, forever |
+| Writing on an empty past day | Allowed |
+| Future days | Blocked |
+| Day rollover | The date is fixed when the page is opened. A session started on Sep 27 stays on Sep 27 after midnight; the next app open lands on Sep 28 |
+| Timezone | Date comes from the device timezone at creation, stored as a local `YYYY-MM-DD` string, never recalculated |
+| Earliest reachable day | `min(firstOpenDate - BACKFILL_DAYS, oldestEntryDate)`, with `BACKFILL_DAYS = 2` |
+| Delete | Hard delete of a day's entry, behind a confirmation modal |
+
+## MVP scope
+
+### Screens
+
+1. **Journal** — the page of a day. Opens on today.
+2. **Days** — vertical list of all days, newest first.
+3. **Settings**.
+
+### Navigation
+
+- **Horizontal swipe** on the Journal switches days (left = older, right = newer, locked at today).
+- Swipe is **enabled only when the editor is not focused** (keyboard closed). While editing, horizontal gestures belong to the text.
+- **‹ › arrows** in the header always work. `›` is disabled on today.
+- **Tapping the date** in the header opens the **Days** list.
+- A one-time hint teaches the swipe on first use.
+
+### Days list
+
+- Shows **every day**, continuous, from today back to the earliest reachable day.
+- Days with content show a 1–2 line preview. Empty days show a compact muted row.
+- Sticky month headers (e.g. "September 2026").
+- Tap a day to open it on the Journal.
+
+### Editor
+
+Formatting available:
+
+- **Bold**, *italic*
+- Text levels: **Title**, **Subtitle**, **Body** (semantic, no free font sizes)
+- Bulleted list, numbered list
+- **Highlight** — single classic yellow marker
+
+Behavior:
+
+- Autosave, silent, no indicator. Debounced (~800 ms) plus on app background and on day change.
+- No custom undo/redo beyond what the editor provides natively.
+- Empty past day placeholder: "Nothing written on this day". Today placeholder: "How was your day?".
+
+### Settings
+
+- Theme: System / Light / Dark
+- Global font size: S / M / L / XL
+- Export diary (`.zip` of `.md` files, one per day)
+- Import backup — if any date already exists, ask once: **Overwrite** or **Cancel** (no merging)
+- About / version
+
+### Backup
+
+- Android Auto Backup stays enabled: free restore on a new phone for users without any account.
+- Manual export/import covers cross-platform moves and on-demand backups.
+
+## Explicitly out of scope — forever
+
+- Media of any kind: images, audio, video.
+- Checklists, quotes/blockquotes, underline, strikethrough.
+- Reminders-as-tasks or future planning. Folio is about what already happened.
+
+## Out of MVP — see [backlog](backlog.md)
+
+Search, daily reminder, pt-BR, text colors, cloud sync (E2EE), EAS Build, statistics, biometric lock.
