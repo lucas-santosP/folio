@@ -13,6 +13,19 @@
     "deleteDay": "Delete this day",
     "settings": "Settings"
   },
+  "editor": {
+    "bold": "Bold",
+    "italic": "Italic",
+    "title": "Title",
+    "subtitle": "Subtitle",
+    "bulletedList": "Bulleted list",
+    "numberedList": "Numbered list",
+    "highlight": "Highlight"
+  },
+  "spike": {
+    "showMarkdown": "Show stored markdown",
+    "hideMarkdown": "Hide stored markdown"
+  },
   "days": {
     "title": "Days",
     "back": "Back to journal"

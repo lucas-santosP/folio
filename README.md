@@ -22,6 +22,7 @@ Next step: spike the editor + day pager + paper grain on a real Android device (
 | [Screen specs](docs/design/screens.md) | Approved visual design, per screen                    |
 | [Fonts](docs/design/fonts.md)          | Font cuts, embedding and regeneration                 |
 | [Design brief](docs/design/brief.md)   | Input given to the visual design                      |
+| [Spikes](docs/spikes/)                 | Technical validations and their results               |
 | [Backlog](docs/backlog.md)             | Near future and later ideas                           |
 
 ## Requirements

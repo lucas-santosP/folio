@@ -37,6 +37,8 @@ Before building features on it, run a **1–2 day spike on a real Android device
 5. Styling from theme tokens (paper colors, serif font, font scale).
 6. Three editor instances mounted at once inside the day pager ([0010](0010-day-navigation.md)).
 
+Spike code and checklist: [spike 0001](../spikes/0001-editor-pager.md). Source review already found two gaps (no highlight in the input, no per-heading font family); see the spike doc.
+
 If the spike fails, fall back to `react-native-enriched-html` and revisit [0005](0005-markdown-canonical-format.md).
 
 ## Consequences

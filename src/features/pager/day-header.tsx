@@ -13,9 +13,12 @@ import { iconSize, iconStroke, opacity, ribbon, uiTypography } from "@/theme/tok
 type DayHeaderProps = {
   date: LocalDate;
   today: LocalDate;
+  canGoBack?: boolean;
+  onPrevious?: () => void;
+  onNext?: () => void;
 };
 
-export function DayHeader({ date, today }: DayHeaderProps) {
+export function DayHeader({ date, today, canGoBack = true, onPrevious, onNext }: DayHeaderProps) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const isToday = date === today;
@@ -59,12 +62,18 @@ export function DayHeader({ date, today }: DayHeaderProps) {
           </Pressable>
         </Link>
         <View style={styles.arrows}>
-          <Pressable accessibilityLabel={t("journal.previousDay")} style={styles.iconButton}>
+          <Pressable
+            accessibilityLabel={t("journal.previousDay")}
+            disabled={!canGoBack}
+            onPress={onPrevious}
+            style={[styles.iconButton, canGoBack ? null : styles.disabled]}
+          >
             <ChevronLeft size={iconSize} strokeWidth={iconStroke} color={theme.colors.ink} />
           </Pressable>
           <Pressable
             accessibilityLabel={t("journal.nextDay")}
             disabled={isToday}
+            onPress={onNext}
             style={[styles.iconButton, isToday ? styles.disabled : null]}
           >
             <ChevronRight size={iconSize} strokeWidth={iconStroke} color={theme.colors.ink} />
