@@ -1,6 +1,6 @@
 # Folio — Design brief
 
-Input for Claude Design. Approved output gets translated into `docs/design/screens.md` and `src/theme/tokens.ts`.
+Input given to Claude Design. **Status: done.** The approved result lives in [`screens.md`](screens.md) and [`src/theme/tokens.ts`](../../src/theme/tokens.ts); the canvas is linked from `screens.md`.
 
 ## Product in one line
 

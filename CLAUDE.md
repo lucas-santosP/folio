@@ -1,6 +1,6 @@
 # Folio — agent guide
 
-Daily diary app, Android-first, React Native + Expo. Read [`docs/product.md`](docs/product.md) and [`docs/architecture.md`](docs/architecture.md) before changing behavior or structure. Decisions and their reasons live in [`docs/adr/`](docs/adr/); do not reverse one silently — propose a new ADR that supersedes it.
+Daily diary app, Android-first, React Native + Expo. Read [`docs/product.md`](docs/product.md) and [`docs/architecture.md`](docs/architecture.md) before changing behavior or structure, and [`docs/design/screens.md`](docs/design/screens.md) before touching UI. Decisions and their reasons live in [`docs/adr/`](docs/adr/); do not reverse one silently — propose a new ADR that supersedes it.
 
 ## Language
 

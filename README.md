@@ -8,13 +8,12 @@ A daily diary for Android. Every day is a blank page: open the app, land on toda
 
 ## Status
 
-Pre-implementation. Product, architecture and decisions are documented; the Expo project is not scaffolded yet.
+Pre-implementation. Product, architecture, decisions and visual design are documented; the Expo project is not scaffolded yet.
 
 Next steps:
 
-1. Design in Claude Design from [`docs/design/brief.md`](docs/design/brief.md).
-2. Scaffold the Expo project.
-3. Spike: editor + day pager on a real Android device ([ADR 0004](docs/adr/0004-native-editor-enriched-markdown.md), [ADR 0010](docs/adr/0010-day-navigation.md)).
+1. Scaffold the Expo project.
+2. Spike: editor + day pager + paper grain on a real Android device ([ADR 0004](docs/adr/0004-native-editor-enriched-markdown.md), [ADR 0010](docs/adr/0010-day-navigation.md)).
 
 ## Documentation
 
@@ -23,7 +22,8 @@ Next steps:
 | [Product](docs/product.md) | Vision, principles, MVP scope, rules |
 | [Architecture](docs/architecture.md) | Stack, layers, boundaries, data model, flows |
 | [ADRs](docs/adr/) | Every decision with context and rejected alternatives |
-| [Design brief](docs/design/brief.md) | Input for the visual design |
+| [Screen specs](docs/design/screens.md) | Approved visual design, per screen |
+| [Design brief](docs/design/brief.md) | Input given to the visual design |
 | [Backlog](docs/backlog.md) | Near future and later ideas |
 
 ## Requirements (once scaffolded)
