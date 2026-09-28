@@ -1,0 +1,43 @@
+# Fonts
+
+The approved design uses **Newsreader** and **Instrument Sans**. Keeping them exactly as designed is a product requirement.
+
+## Why Newsreader is generated, not installed
+
+Newsreader is a variable font with an **optical size** axis (`opsz` 6–72): small sizes get sturdier, lower-contrast letterforms; display sizes get finer, higher-contrast ones. The design canvas renders it with automatic optical sizing, so the 84 px day number and the body text use different cuts.
+
+React Native cannot set variable font axes, and the `@expo-google-fonts/newsreader` package ships a single optical size. To reproduce the design, static instances are generated from the upstream variable font (Google Fonts repository, `ofl/newsreader`) with the optical size pinned per use:
+
+| Family (Android)    | File                           | opsz | Weight     | Used for                                                         |
+| ------------------- | ------------------------------ | ---- | ---------- | ---------------------------------------------------------------- |
+| `Newsreader`        | `Newsreader-Regular.ttf`       | 18   | 400        | Body text, previews, dialog body                                 |
+| `Newsreader`        | `Newsreader-Italic.ttf`        | 18   | 400 italic | Italic, weekday, placeholders                                    |
+| `Newsreader`        | `Newsreader-Medium.ttf`        | 18   | 500        | Row titles, setting titles                                       |
+| `Newsreader`        | `Newsreader-Bold.ttf`          | 18   | 700        | Bold                                                             |
+| `Newsreader`        | `Newsreader-BoldItalic.ttf`    | 18   | 700 italic | Bold italic                                                      |
+| `NewsreaderSubhead` | `NewsreaderSubhead-Medium.ttf` | 32   | 500        | Entry title (H1), screen titles, dialog titles, Days day numbers |
+| `NewsreaderDisplay` | `NewsreaderDisplay-Medium.ttf` | 72   | 500        | Journal day number                                               |
+
+Instrument Sans has no optical size axis; its static Medium (500) and SemiBold (600) files were copied from `@expo-google-fonts/instrument-sans` 0.4.2 (default width); the package itself is not a dependency.
+
+## How they are embedded
+
+`app.json` → `expo-font` config plugin → `android.fonts` groups files into font families with `weight` and `style`. Prebuild generates Android XML font families registered with `ReactFontManager`, so `fontFamily: "Newsreader"` + `fontWeight: "700"` picks the real bold file (no synthetic bold).
+
+Always reference fonts through `fontFamilies` / typography tokens in `src/theme/tokens.ts`.
+
+## Regenerating Newsreader
+
+Requires Python with `fonttools`.
+
+1. Download `Newsreader[opsz,wght].ttf` and `Newsreader-Italic[opsz,wght].ttf` from `github.com/google/fonts/tree/main/ofl/newsreader` into a folder, renamed to `Newsreader-VF.ttf` and `Newsreader-Italic-VF.ttf`.
+2. Run `python scripts/generate-newsreader.py <that-folder> assets/fonts/newsreader`.
+3. Rebuild the dev client (fonts are embedded at build time).
+
+## Licensing
+
+Both families are SIL Open Font License 1.1 with no Reserved Font Name; license texts live next to the files (`assets/fonts/*/OFL.txt`). Generating static instances is permitted.
+
+## Known approximation
+
+The browser picks the optical size equal to the pixel size. The app uses three cuts (18 / 32 / 72), so sizes between them (e.g. a 24 px dialog title) use the nearest cut. Add another instance only if a difference is visible on device.

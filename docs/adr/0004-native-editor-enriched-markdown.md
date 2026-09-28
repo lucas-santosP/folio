@@ -13,14 +13,14 @@ Constraints:
 
 Research, Sep 2026:
 
-| Library | Native | Text color | Highlight | Verdict |
-|---|---|---|---|---|
-| `react-native-enriched-markdown` (Software Mansion) | yes | no | yes in rendering (`==text==`); input unconfirmed | **chosen** |
-| `react-native-enriched-html` (Software Mansion) | yes | no ([issue #543](https://github.com/software-mansion/react-native-enriched-html/issues/543), open) | unconfirmed | fallback |
-| `react-native-live-markdown` (Expensify) | yes | no | no | shows markdown syntax, not WYSIWYG |
-| `expo-rte` | yes | no | no | experimental, very low adoption |
-| `react-native-cn-richtext-editor` | JS | yes | yes | deprecated; successor is WebView-based |
-| `@10play/tentap-editor` | WebView | yes | yes | rejected: WebView |
+| Library                                             | Native  | Text color                                                                                         | Highlight                                        | Verdict                                |
+| --------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------- |
+| `react-native-enriched-markdown` (Software Mansion) | yes     | no                                                                                                 | yes in rendering (`==text==`); input unconfirmed | **chosen**                             |
+| `react-native-enriched-html` (Software Mansion)     | yes     | no ([issue #543](https://github.com/software-mansion/react-native-enriched-html/issues/543), open) | unconfirmed                                      | fallback                               |
+| `react-native-live-markdown` (Expensify)            | yes     | no                                                                                                 | no                                               | shows markdown syntax, not WYSIWYG     |
+| `expo-rte`                                          | yes     | no                                                                                                 | no                                               | experimental, very low adoption        |
+| `react-native-cn-richtext-editor`                   | JS      | yes                                                                                                | yes                                              | deprecated; successor is WebView-based |
+| `@10play/tentap-editor`                             | WebView | yes                                                                                                | yes                                              | rejected: WebView                      |
 
 Expo's rich-text guide lists the two Software Mansion libraries first.
 

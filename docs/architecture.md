@@ -2,23 +2,25 @@
 
 ## Stack
 
-| Concern | Choice | ADR |
-|---|---|---|
-| Framework | React Native + Expo (latest stable SDK at setup; SDK 57 as of Sep 2026), New Architecture, dev build (`expo-dev-client`) | — |
-| Language | TypeScript, strict | — |
-| Package manager | Bun | — |
-| Routing | Expo Router | [0008](adr/0008-expo-router-feature-first-structure.md) |
-| Editor | `react-native-enriched-markdown` (native, no WebView) | [0004](adr/0004-native-editor-enriched-markdown.md) |
-| Content format | Markdown | [0005](adr/0005-markdown-canonical-format.md) |
-| Styling | Unistyles 3 | [0006](adr/0006-unistyles.md) |
-| Database | `expo-sqlite` + Drizzle ORM | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md) |
-| Preferences | `react-native-mmkv` | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md) |
-| Global state | None | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md) |
-| Gestures / animation | `react-native-gesture-handler` + `react-native-reanimated` | [0010](adr/0010-day-navigation.md) |
-| i18n | `i18next` + `react-i18next` + `expo-localization` | [0012](adr/0012-english-default-i18n.md) |
-| E2E tests | Maestro | [0011](adr/0011-testing-and-builds.md) |
-| Lint / format | ESLint (flat config, `eslint-config-expo`) + Prettier | [0011](adr/0011-testing-and-builds.md) |
-| Backend | None in MVP | [0001](adr/0001-local-first-no-backend-mvp.md) |
+| Concern              | Choice                                                                                                                     | ADR                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Framework            | React Native + Expo (latest stable SDK at setup; SDK 57 as of Sep 2026), New Architecture, dev build (`expo-dev-client`)   | —                                                       |
+| Language             | TypeScript, strict                                                                                                         | —                                                       |
+| Package manager      | Bun                                                                                                                        | —                                                       |
+| Routing              | Expo Router                                                                                                                | [0008](adr/0008-expo-router-feature-first-structure.md) |
+| Editor               | `react-native-enriched-markdown` (native, no WebView)                                                                      | [0004](adr/0004-native-editor-enriched-markdown.md)     |
+| Content format       | Markdown                                                                                                                   | [0005](adr/0005-markdown-canonical-format.md)           |
+| Styling              | Unistyles 3                                                                                                                | [0006](adr/0006-unistyles.md)                           |
+| Database             | `expo-sqlite` + Drizzle ORM                                                                                                | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)            |
+| Preferences          | `react-native-mmkv`                                                                                                        | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)            |
+| Global state         | None                                                                                                                       | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)            |
+| Gestures / animation | `react-native-gesture-handler` + `react-native-reanimated`                                                                 | [0010](adr/0010-day-navigation.md)                      |
+| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md)                |
+| E2E tests            | Maestro                                                                                                                    | [0011](adr/0011-testing-and-builds.md)                  |
+| Icons                | `lucide-react-native` + `react-native-svg` (stroke 1.6)                                                                    | —                                                       |
+| Fonts                | Newsreader (generated optical-size cuts) + Instrument Sans, embedded via `expo-font` plugin — see [fonts](design/fonts.md) | —                                                       |
+| Lint / format        | ESLint (flat config, `eslint-config-expo`) + Prettier                                                                      | [0011](adr/0011-testing-and-builds.md)                  |
+| Backend              | None in MVP                                                                                                                | [0001](adr/0001-local-first-no-backend-mvp.md)          |
 
 Android `applicationId`: `dev.lucassantosp.folio` (immutable after first Play Store publish).
 
@@ -26,7 +28,7 @@ Android `applicationId`: `dev.lucassantosp.folio` (immutable after first Play St
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ app/  (Expo Router screens: thin, compose features)      │
+│ src/app/  (Expo Router screens: thin, compose features)  │
 └──────────────┬───────────────────────────────────────────┘
                │
 ┌──────────────▼───────────────────────────────────────────┐
@@ -54,12 +56,13 @@ Hard rules:
 ## Folder structure
 
 ```
-app/
-  _layout.tsx          providers, fonts, theme boot, DB migrations
-  index.tsx            Journal (DayPager, opens on today, accepts ?date=YYYY-MM-DD)
-  days.tsx             Days list
-  settings.tsx         Settings
+index.ts               entry: configures Unistyles, then loads expo-router
 src/
+  app/
+    _layout.tsx        providers, splash, DB migrations
+    index.tsx          Journal (DayPager, opens on today, accepts ?date=YYYY-MM-DD)
+    days.tsx           Days list
+    settings.tsx       Settings
   features/
     entries/           repository, useEntry, useEntries, day-model rules
     editor/            enriched-markdown wrapper, toolbar, token → style mapping
@@ -80,7 +83,10 @@ src/
   lib/
     dates.ts           LocalDate type + all date math
     storage.ts         MMKV instance + typed keys
+    format.ts          locale-aware date formatting
     uuid.ts            UUID v7
+assets/fonts/          embedded font files (see docs/design/fonts.md)
+scripts/               generate-newsreader.py
 .maestro/              E2E flows
 docs/
 ```
@@ -102,18 +108,18 @@ entries
 
 MMKV keys (preferences, read synchronously at boot so the first frame has the right theme):
 
-| Key | Type |
-|---|---|
-| `theme` | `'system' \| 'light' \| 'dark'` |
-| `fontScale` | `'s' \| 'm' \| 'l' \| 'xl'` |
-| `firstOpenDate` | `LocalDate` |
-| `swipeHintSeen` | `boolean` |
+| Key             | Type                            |
+| --------------- | ------------------------------- |
+| `theme`         | `'system' \| 'light' \| 'dark'` |
+| `fontScale`     | `'s' \| 'm' \| 'l' \| 'xl'`     |
+| `firstOpenDate` | `LocalDate`                     |
+| `swipeHintSeen` | `boolean`                       |
 
 ## Key flows
 
 ### Boot
 
-1. Read MMKV preferences synchronously → configure Unistyles theme and font scale.
+1. `index.ts` reads the MMKV theme preference synchronously and configures Unistyles before any screen module loads.
 2. Set `firstOpenDate` if missing.
 3. Run Drizzle migrations.
 4. Compute `today` once (device timezone) and open Journal on it.

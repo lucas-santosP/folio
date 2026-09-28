@@ -19,16 +19,16 @@ Folio is a daily diary for Android. Every day is a blank page. Open the app, you
 
 ## Core rules (day model)
 
-| Rule | Decision |
-|---|---|
-| Entries per day | Exactly one page per day |
-| Editing past days | Free, forever |
-| Writing on an empty past day | Allowed |
-| Future days | Blocked |
-| Day rollover | The date is fixed when the page is opened. A session started on Sep 27 stays on Sep 27 after midnight; the next app open lands on Sep 28 |
-| Timezone | Date comes from the device timezone at creation, stored as a local `YYYY-MM-DD` string, never recalculated |
-| Earliest reachable day | `min(firstOpenDate - BACKFILL_DAYS, oldestEntryDate)`, with `BACKFILL_DAYS = 2` |
-| Delete | Hard delete of a day's entry, behind a confirmation modal |
+| Rule                         | Decision                                                                                                                                 |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Entries per day              | Exactly one page per day                                                                                                                 |
+| Editing past days            | Free, forever                                                                                                                            |
+| Writing on an empty past day | Allowed                                                                                                                                  |
+| Future days                  | Blocked                                                                                                                                  |
+| Day rollover                 | The date is fixed when the page is opened. A session started on Sep 27 stays on Sep 27 after midnight; the next app open lands on Sep 28 |
+| Timezone                     | Date comes from the device timezone at creation, stored as a local `YYYY-MM-DD` string, never recalculated                               |
+| Earliest reachable day       | `min(firstOpenDate - BACKFILL_DAYS, oldestEntryDate)`, with `BACKFILL_DAYS = 2`                                                          |
+| Delete                       | Hard delete of a day's entry, behind a confirmation modal                                                                                |
 
 ## MVP scope
 
@@ -57,7 +57,7 @@ Folio is a daily diary for Android. Every day is a blank page. Open the app, you
 
 Formatting available:
 
-- **Bold**, *italic*
+- **Bold**, _italic_
 - Text levels: **Title**, **Subtitle**, **Body** (semantic, no free font sizes)
 - Bulleted list, numbered list
 - **Highlight** — single classic yellow marker

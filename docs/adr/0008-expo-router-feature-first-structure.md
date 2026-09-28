@@ -4,7 +4,7 @@ Status: Accepted · 2026-09-28
 
 ## Decision
 
-- Expo Router, file-based. Routes: `/` (Journal, optional `?date=YYYY-MM-DD`), `/days`, `/settings`.
+- Expo Router, file-based, routes under `src/app/` (SDK 57 convention). Routes: `/` (Journal, optional `?date=YYYY-MM-DD`), `/days`, `/settings`.
 - Code organized by feature under `src/features/*`, with shared `db`, `theme`, `i18n` and `lib`.
 - Boundaries, enforced in review and with lint import restrictions where possible:
   - UI never imports `src/db`; it goes through `features/entries`.

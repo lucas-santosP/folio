@@ -1,0 +1,36 @@
+{
+  "journal": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "placeholderToday": "How was your day?",
+    "placeholderPast": "Nothing written on this day",
+    "swipeHint": "Swipe right to turn back a page",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "openDays": "Open days list",
+    "deleteDay": "Delete this day",
+    "settings": "Settings"
+  },
+  "days": {
+    "title": "Days",
+    "back": "Back to journal"
+  },
+  "settings": {
+    "title": "Settings",
+    "back": "Back",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "textSize": "Text size",
+    "backup": "Backup",
+    "export": "Export diary",
+    "exportCaption": "A .zip of plain-text pages. Not encrypted — keep it somewhere safe.",
+    "import": "Import backup",
+    "importCaption": "Restore pages from a Folio .zip",
+    "version": "Version {{version}}"
+  }
+}

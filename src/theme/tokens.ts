@@ -67,12 +67,10 @@ export const colors: Record<ThemeName, ColorTokens> = {
 };
 
 export const fontFamilies = {
-  serifRegular: "Newsreader_400Regular",
-  serifItalic: "Newsreader_400Regular_Italic",
-  serifMedium: "Newsreader_500Medium",
-  serifBold: "Newsreader_700Bold",
-  sansMedium: "InstrumentSans_500Medium",
-  sansSemiBold: "InstrumentSans_600SemiBold",
+  serif: "Newsreader",
+  serifSubhead: "NewsreaderSubhead",
+  serifDisplay: "NewsreaderDisplay",
+  sans: "InstrumentSans",
 } as const;
 
 export const fontScale: Record<FontScaleKey, number> = {
@@ -84,43 +82,85 @@ export const fontScale: Record<FontScaleKey, number> = {
 
 export function editorTypography(scale: FontScaleKey) {
   const body = fontScale[scale];
+  const title = Math.round(body * 1.75);
+  const subtitle = Math.round(body * 1.05);
   return {
-    body: { fontFamily: fontFamilies.serifRegular, fontSize: body, lineHeight: Math.round(body * 1.6) },
+    body: {
+      fontFamily: fontFamilies.serif,
+      fontWeight: "400",
+      fontSize: body,
+      lineHeight: Math.round(body * 1.6),
+    },
     title: {
-      fontFamily: fontFamilies.serifMedium,
-      fontSize: Math.round(body * 1.75),
-      lineHeight: Math.round(body * 1.75 * 1.15),
-      letterSpacing: -0.015 * Math.round(body * 1.75),
+      fontFamily: fontFamilies.serifSubhead,
+      fontWeight: "500",
+      fontSize: title,
+      lineHeight: Math.round(title * 1.15),
+      letterSpacing: -0.015 * title,
     },
     subtitle: {
-      fontFamily: fontFamilies.sansSemiBold,
-      fontSize: Math.round(body * 1.05),
-      lineHeight: Math.round(body * 1.05 * 1.3),
+      fontFamily: fontFamilies.sans,
+      fontWeight: "600",
+      fontSize: subtitle,
+      lineHeight: Math.round(subtitle * 1.3),
     },
     blockGap: 14,
     listItemGap: 4,
-  };
+  } as const;
 }
 
 export const uiTypography = {
-  dayNumber: { fontFamily: fontFamilies.serifMedium, fontSize: 84, lineHeight: 72, letterSpacing: -2.5 },
-  weekday: { fontFamily: fontFamilies.serifItalic, fontSize: 20 },
-  monthYear: { fontFamily: fontFamilies.sansMedium, fontSize: 14 },
-  label: { fontFamily: fontFamilies.sansSemiBold, fontSize: 12, letterSpacing: 1.7, textTransform: "uppercase" },
-  screenTitle: { fontFamily: fontFamilies.serifMedium, fontSize: 40, lineHeight: 40, letterSpacing: -0.8 },
-  rowDay: { fontFamily: fontFamilies.serifMedium, fontSize: 28, lineHeight: 28 },
-  rowDayCompact: { fontFamily: fontFamilies.serifMedium, fontSize: 17 },
-  rowWeekday: { fontFamily: fontFamilies.sansMedium, fontSize: 12 },
-  rowTitle: { fontFamily: fontFamilies.serifMedium, fontSize: 17, lineHeight: 22 },
-  rowPreview: { fontFamily: fontFamilies.serifRegular, fontSize: 15, lineHeight: 22 },
-  placeholder: { fontFamily: fontFamilies.serifItalic },
-  settingTitle: { fontFamily: fontFamilies.serifMedium, fontSize: 17 },
-  settingCaption: { fontFamily: fontFamilies.sansMedium, fontSize: 13, lineHeight: 18 },
-  dialogTitle: { fontFamily: fontFamilies.serifMedium, fontSize: 24, lineHeight: 29 },
-  dialogBody: { fontFamily: fontFamilies.serifRegular, fontSize: 16, lineHeight: 24 },
-  button: { fontFamily: fontFamilies.sansSemiBold, fontSize: 15 },
-  hint: { fontFamily: fontFamilies.sansMedium, fontSize: 14 },
-  toolbarGlyph: { fontFamily: fontFamilies.sansSemiBold, fontSize: 14 },
+  dayNumber: {
+    fontFamily: fontFamilies.serifDisplay,
+    fontWeight: "500",
+    fontSize: 84,
+    lineHeight: 72,
+    letterSpacing: -2.5,
+  },
+  weekday: { fontFamily: fontFamilies.serif, fontWeight: "400", fontStyle: "italic", fontSize: 20 },
+  monthYear: { fontFamily: fontFamilies.sans, fontWeight: "500", fontSize: 14 },
+  label: {
+    fontFamily: fontFamilies.sans,
+    fontWeight: "600",
+    fontSize: 12,
+    letterSpacing: 1.7,
+    textTransform: "uppercase",
+  },
+  screenTitle: {
+    fontFamily: fontFamilies.serifSubhead,
+    fontWeight: "500",
+    fontSize: 40,
+    lineHeight: 44,
+    letterSpacing: -0.8,
+  },
+  rowDay: {
+    fontFamily: fontFamilies.serifSubhead,
+    fontWeight: "500",
+    fontSize: 28,
+    lineHeight: 30,
+  },
+  rowDayCompact: { fontFamily: fontFamilies.serif, fontWeight: "500", fontSize: 17 },
+  rowWeekday: { fontFamily: fontFamilies.sans, fontWeight: "500", fontSize: 12 },
+  rowTitle: { fontFamily: fontFamilies.serif, fontWeight: "500", fontSize: 17, lineHeight: 22 },
+  rowPreview: { fontFamily: fontFamilies.serif, fontWeight: "400", fontSize: 15, lineHeight: 22 },
+  placeholder: { fontFamily: fontFamilies.serif, fontWeight: "400", fontStyle: "italic" },
+  settingTitle: { fontFamily: fontFamilies.serif, fontWeight: "500", fontSize: 17 },
+  settingCaption: {
+    fontFamily: fontFamilies.sans,
+    fontWeight: "500",
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  dialogTitle: {
+    fontFamily: fontFamilies.serifSubhead,
+    fontWeight: "500",
+    fontSize: 24,
+    lineHeight: 29,
+  },
+  dialogBody: { fontFamily: fontFamilies.serif, fontWeight: "400", fontSize: 16, lineHeight: 24 },
+  button: { fontFamily: fontFamilies.sans, fontWeight: "600", fontSize: 15 },
+  hint: { fontFamily: fontFamilies.sans, fontWeight: "500", fontSize: 14 },
+  toolbarGlyph: { fontFamily: fontFamilies.sans, fontWeight: "600", fontSize: 14 },
 } as const;
 
 export const spacing = {
@@ -155,6 +195,10 @@ export const ribbon = {
   compactWidth: 8,
   compactHeight: 30,
 } as const;
+
+export const iconSize = 22;
+
+export const iconStroke = 1.6;
 
 export const opacity = {
   disabled: 0.25,
