@@ -1,6 +1,8 @@
 # Spike 0001 — Editor, day pager and paper grain
 
-Status: **Code ready, device run pending** · 2026-09-28
+Status: **Superseded** by [spike 0002](0002-tentap-editor.md) after [ADR 0013](../adr/0013-hybrid-editor-tentap.md) · 2026-09-28
+
+Kept as the record of why the native editor was dropped (see Findings). The pager, header and paper grain code is reused by spike 0002; this checklist is not run.
 
 Validates [ADR 0004](../adr/0004-native-editor-enriched-markdown.md) and [ADR 0010](../adr/0010-day-navigation.md) on a real Android device before features are built on them.
 

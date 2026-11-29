@@ -1,6 +1,6 @@
 # 0004 — Native editor: react-native-enriched-markdown
 
-Status: Accepted · 2026-09-28 · Pending validation spike
+Status: Superseded by [0013](0013-hybrid-editor-tentap.md) · 2026-09-28
 
 ## Context
 

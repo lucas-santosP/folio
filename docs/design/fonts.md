@@ -26,6 +26,10 @@ Instrument Sans has no optical size axis; its static Medium (500) and SemiBold (
 
 Always reference fonts through `fontFamilies` / typography tokens in `src/theme/tokens.ts`.
 
+## In the editor (WebView)
+
+The editor runs in a WebView ([ADR 0013](../adr/0013-hybrid-editor-tentap.md)), which does not see Android font families. The editor CSS declares the **same static files** with `@font-face`, loaded through `expo-asset` (`localUri`), using the family names from `fontFamilies`. The variable font with `font-optical-sizing: auto` would also work there, but the native preview renders the same text with the static cuts, and both must lay out identically so the preview ↔ editor swap is invisible. Validated in [spike 0002](../spikes/0002-tentap-editor.md).
+
 ## Regenerating Newsreader
 
 Requires Python with `fonttools`.

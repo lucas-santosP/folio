@@ -8,8 +8,8 @@
 | Language             | TypeScript, strict                                                                                                         | —                                                       |
 | Package manager      | Bun                                                                                                                        | —                                                       |
 | Routing              | Expo Router                                                                                                                | [0008](adr/0008-expo-router-feature-first-structure.md) |
-| Editor               | `react-native-enriched-markdown` (native, no WebView)                                                                      | [0004](adr/0004-native-editor-enriched-markdown.md)     |
-| Content format       | Markdown                                                                                                                   | [0005](adr/0005-markdown-canonical-format.md)           |
+| Editor               | Tiptap v3 in a WebView via `@10play/tentap-editor` (only WebView in the app); native read-only preview                     | [0013](adr/0013-hybrid-editor-tentap.md)                |
+| Content format       | Tiptap JSON (restricted schema, colors as palette keys)                                                                    | [0014](adr/0014-tiptap-json-content-format.md)          |
 | Styling              | Unistyles 3                                                                                                                | [0006](adr/0006-unistyles.md)                           |
 | Database             | `expo-sqlite` + Drizzle ORM                                                                                                | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)            |
 | Preferences          | `react-native-mmkv`                                                                                                        | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)            |
@@ -48,10 +48,10 @@ Android `applicationId`: `dev.lucassantosp.folio` (immutable after first Play St
 Hard rules:
 
 1. **Screens and features never import `src/db` directly.** All entry access goes through `features/entries` (repository + hooks). This is the seam where cloud sync plugs in later ([ADR 0002](adr/0002-cloud-sync-e2ee-firebase.md)).
-2. **`features/editor` is the only module that imports `react-native-enriched-markdown`.** Everything else sees `markdown: string`. Swapping editor libraries must touch one folder.
-3. **Theme values come only from `src/theme`.** No hardcoded colors, font families or sizes in components. The editor receives styles mapped from the same tokens.
+2. **`features/editor` is the only module that imports `@10play/tentap-editor` or `react-native-webview`, and the only one that reads the content JSON.** Everything else treats content as an opaque string and uses the editor helpers (`isEmptyContent`, `toPlainText`, `toMarkdown`, `ContentPreview`). Swapping editor libraries must touch one folder.
+3. **Theme values come only from `src/theme`.** No hardcoded colors, font families or sizes in components. The editor CSS is generated from the same tokens.
 4. **Dates are `LocalDate` strings (`YYYY-MM-DD`).** All date math lives in `src/lib/dates.ts`. No `Date` objects cross module boundaries.
-5. **No WebView anywhere.**
+5. **One WebView only: the editor.** No other web content, no remote URLs; hardening rules in [ADR 0013](adr/0013-hybrid-editor-tentap.md).
 
 ## Folder structure
 
@@ -65,7 +65,7 @@ src/
     settings.tsx       Settings
   features/
     entries/           repository, useEntry, useEntries, day-model rules
-    editor/            enriched-markdown wrapper, toolbar, token → style mapping
+    editor/            TenTap editor, native toolbar, tokens → CSS, content helpers, native preview
     pager/             DayPager (3-page window)
     days-list/         list rows, month headers, range computation
     settings/          settings UI + usePreferences
@@ -97,11 +97,13 @@ docs/
 entries
   id          text    primary key   -- UUID v7 (time-ordered, sync-friendly)
   date        text    unique        -- LocalDate 'YYYY-MM-DD'
-  content     text                  -- markdown
+  content       text                -- Tiptap JSON document (ADR 0014)
+  formatVersion integer             -- content schema version, starts at 1
   createdAt   integer               -- epoch ms
   updatedAt   integer               -- epoch ms
 ```
 
+- `formatVersion` is not in `src/db/schema.ts` yet; it lands with the entries feature after spike 0002.
 - An entry row exists only when a day has content. A day without a row is an empty day.
 - Clearing all text or deleting the day removes the row (hard delete).
 - No `deletedAt`: tombstones are a sync-phase-2 concern ([ADR 0002](adr/0002-cloud-sync-e2ee-firebase.md)).
@@ -126,10 +128,10 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 
 ### Writing (autosave)
 
-1. The editor emits markdown changes (component is uncontrolled; read via events/ref).
+1. The editor signals changes; content is read from the bridge (`getJSON`) on debounce, not on every keystroke, and normalized (`normalizeContent`).
 2. `features/entries` debounces (~800 ms) and upserts by `date`.
 3. Forced flush on: app going to background (`AppState`), day change in the pager, screen blur.
-4. Empty content → delete the row.
+4. Empty content (`isEmptyContent`) → delete the row.
 5. Live queries update the Days list automatically.
 
 ### Day navigation
@@ -141,7 +143,7 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 
 ### Export / import
 
-- Export: one `YYYY-MM-DD.md` per entry plus `manifest.json` (`{ app: "folio", formatVersion: 1, exportedAt }`), zipped, handed to the Android share sheet / Storage Access Framework.
+- Export: per entry `entries/YYYY-MM-DD.json` (lossless, read by import) and `readable/YYYY-MM-DD.md` (Markdown copy, colors dropped), plus `manifest.json` (`{ app: "folio", formatVersion: 1, exportedAt }`), zipped, handed to the Android share sheet / Storage Access Framework.
 - Import: parse the zip, validate the manifest and file names, detect dates that already exist. If any conflict exists, ask once: **Overwrite** or **Cancel**. Import runs in a single transaction.
 
 ## Security and privacy

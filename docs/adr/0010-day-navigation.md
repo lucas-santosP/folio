@@ -12,12 +12,12 @@ The wanted feel is a notebook: swipe sideways to change days. Horizontal gesture
 - Header **‹ ›** arrows always work; `›` is disabled on today.
 - Tapping the header date opens **Days**: a vertical `FlashList` of every day from today backwards, sticky month headers, previews for written days, compact muted rows for empty days.
 - A one-time hint teaches the swipe.
-- Implementation: `DayPager` with a 3-page window (previous/current/next) on Gesture Handler + Reanimated, recentering after each completed swipe. Only three editors are mounted at once.
+- Implementation: `DayPager` with a 3-page window (previous/current/next) on Gesture Handler + Reanimated, recentering after each completed swipe. Only the current page hosts the live editor; neighbours render a native read-only preview ([0013](0013-hybrid-editor-tentap.md)).
 
 ## Consequences
 
 - Swipe discoverability relies on the hint.
-- Pager and editor must be validated together in the spike of [0004](0004-native-editor-enriched-markdown.md): focus/blur detection, gesture enable/disable, three mounted native editors.
+- Pager and editor must be validated together in [spike 0002](../spikes/0002-tentap-editor.md): focus/blur detection through the WebView bridge, gesture enable/disable, preview ↔ editor swap on settle.
 
 ## Alternatives rejected
 

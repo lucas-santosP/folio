@@ -3,14 +3,14 @@
 A daily diary for Android. Every day is a blank page: open the app, land on today, write.
 
 - Local-first: no account, no backend. Data stays on the device (with Android Auto Backup and manual export).
-- Native rich-text editor with a minimal set of formats, stored as Markdown.
+- Native app with a rich-text editor (Tiptap in a WebView) and a minimal set of formats, stored as Tiptap JSON.
 - Paper-notebook look, light and dark.
 
 ## Status
 
 Scaffolded. Product, architecture, decisions and visual design are documented; the app shell (routes, theme, fonts, i18n, database, preferences) is in place. No features yet.
 
-Next step: spike the editor + day pager + paper grain on a real Android device ([ADR 0004](docs/adr/0004-native-editor-enriched-markdown.md), [ADR 0010](docs/adr/0010-day-navigation.md)).
+Next step: [spike 0002](docs/spikes/0002-tentap-editor.md) — TenTap editor + native preview + day pager on the Android emulator ([ADR 0013](docs/adr/0013-hybrid-editor-tentap.md), [ADR 0014](docs/adr/0014-tiptap-json-content-format.md), [ADR 0010](docs/adr/0010-day-navigation.md)).
 
 ## Documentation
 

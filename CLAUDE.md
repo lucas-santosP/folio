@@ -10,14 +10,14 @@ Everything is English: UI strings, code, identifiers, comments, docs, commit mes
 
 ## Stack (do not swap without an ADR)
 
-Expo (New Architecture, dev build, no Expo Go) · TypeScript strict · Bun · Expo Router · `react-native-enriched-markdown` · Unistyles 3 · `expo-sqlite` + Drizzle · `react-native-mmkv` · Gesture Handler + Reanimated · FlashList · lucide-react-native · i18next · Maestro.
+Expo (New Architecture, dev build, no Expo Go) · TypeScript strict · Bun · Expo Router · Tiptap via `@10play/tentap-editor` (editor only, in a WebView) · Unistyles 3 · `expo-sqlite` + Drizzle · `react-native-mmkv` · Gesture Handler + Reanimated · FlashList · lucide-react-native · i18next · Maestro.
 
-Not used, on purpose: WebView of any kind, Tailwind/NativeWind, global state libraries, backend/Firebase (phase 2 only, see ADR 0002), unit test frameworks.
+Not used, on purpose: WebView outside the editor, Tailwind/NativeWind, global state libraries, backend/Firebase (phase 2 only, see ADR 0002), unit test frameworks.
 
 ## Architecture rules
 
 1. UI never imports `src/db`. Entry access goes through `src/features/entries`.
-2. Only `src/features/editor` imports `react-native-enriched-markdown`. The rest of the app sees `markdown: string`.
+2. Only `src/features/editor` imports `@10play/tentap-editor` / `react-native-webview` or reads the content JSON. The rest of the app treats content as an opaque string and uses the editor helpers.
 3. Colors, fonts, sizes and spacing come only from `src/theme/tokens.ts`. No hardcoded style values.
 4. Dates cross boundaries as `LocalDate` strings (`YYYY-MM-DD`). All date math lives in `src/lib/dates.ts`.
 5. No user-facing string outside `src/i18n/locales/en.json`.
@@ -31,7 +31,8 @@ Not used, on purpose: WebView of any kind, Tailwind/NativeWind, global state lib
 - A page's date is fixed when it is opened; never recompute it on midnight.
 - Autosave is silent. Empty content deletes the row. Delete is hard delete behind confirmation.
 - Swipe between days is disabled while the editor is focused.
-- Editor formats: bold, italic, Title, Subtitle, bulleted list, numbered list, `==highlight==`. Nothing else.
+- Editor formats: bold, italic, Title, Subtitle, bulleted list, numbered list, highlight, text color from the palette. Nothing else (ADR 0014).
+- The editor WebView loads only bundled local content, never remote URLs (ADR 0013).
 
 ## Code style
 

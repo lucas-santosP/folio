@@ -61,6 +61,7 @@ Formatting available:
 - Text levels: **Title**, **Subtitle**, **Body** (semantic, no free font sizes)
 - Bulleted list, numbered list
 - **Highlight** — single classic yellow marker
+- **Text color** — a short palette (3–5 colors), each with light and dark values
 
 Behavior:
 
@@ -72,7 +73,7 @@ Behavior:
 
 - Theme: System / Light / Dark
 - Global font size: S / M / L / XL
-- Export diary (`.zip` of `.md` files, one per day)
+- Export diary (`.zip` with a lossless copy for import and a readable Markdown file per day)
 - Import backup — if any date already exists, ask once: **Overwrite** or **Cancel** (no merging)
 - About / version
 
@@ -89,4 +90,4 @@ Behavior:
 
 ## Out of MVP — see [backlog](backlog.md)
 
-Search, daily reminder, pt-BR, text colors, cloud sync (E2EE), EAS Build, statistics, biometric lock.
+Search, daily reminder, pt-BR, cloud sync (E2EE), EAS Build, statistics, biometric lock.

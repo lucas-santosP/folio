@@ -17,7 +17,7 @@ MVP has no backend and no account:
 
 - SQLite on device is the only store.
 - Android Auto Backup stays enabled.
-- Manual export/import (`.zip` of `.md` files) covers cross-platform moves and on-demand backups.
+- Manual export/import (`.zip` with a lossless copy and readable Markdown per day) covers cross-platform moves and on-demand backups.
 - Cloud sync is deferred to phase 2 and fully specified in [0002](0002-cloud-sync-e2ee-firebase.md).
 
 The code is sync-ready from day one: UUID v7 ids, `updatedAt` on every row, entry access only through the `features/entries` repository.

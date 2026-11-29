@@ -1,6 +1,6 @@
 # 0005 — Markdown as the canonical content format
 
-Status: Accepted · 2026-09-28
+Status: Superseded by [0014](0014-tiptap-json-content-format.md) · 2026-09-28
 
 ## Decision
 

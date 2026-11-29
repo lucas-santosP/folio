@@ -9,6 +9,7 @@ Approved design: [Folio — Diary Design canvas](https://claude.ai/artifact/L8NP
 - **Paper texture:** fine **paper grain** on the Journal screen only. Days and Settings use flat paper.
 - **Ribbon bookmark:** the notebook signature. Marks **today** only.
 - **Highlight:** classic yellow marker, dark text on it in both themes.
+- **Text colors:** short palette, **design pending** (see Toolbar).
 - **Themes:** light and dark, same structure; every color is a token (see `tokens.ts`).
 
 ## Journal
@@ -19,7 +20,7 @@ Layout top to bottom (safe-area top inset first):
 2. **Date row:** a single button opening **Days**, containing the day number (display, 84) and a column with weekday (serif italic 20) over month + year (sans 14, muted). On the right, `‹` and `›` icon buttons (44×44). `›` disabled (25% opacity) on today.
 3. **Rule:** 1 px, `rule` color, 16 below the date row.
 4. **Page:** the editor. Padding 22 top, 24 left, 28 right. Body line height 1.6. Block gap 14.
-5. **Toolbar** (only while editing, docked above the keyboard): floating, 10 inset from screen edges, radius 14, shadow. Buttons 40×44, radius 10, order: Bold, Italic, H1 (Title), H2 (Subtitle), bulleted list, numbered list, highlight. Active state = inverted chip (`toolbarActive` / `onToolbarActive`). Highlight icon uses `highlightIcon`.
+5. **Toolbar** (only while editing, docked above the keyboard): floating, 10 inset from screen edges, radius 14, shadow. Buttons 40×44, radius 10, order: Bold, Italic, H1 (Title), H2 (Subtitle), bulleted list, numbered list, highlight, text color (**design pending**: palette popover with 3–5 swatches plus "none"; tokens `textColors` light/dark, AA contrast on `paper`). Active state = inverted chip (`toolbarActive` / `onToolbarActive`). Highlight icon uses `highlightIcon`.
 
 Ribbon: absolute, top 0, left 24, 14×70, bottom notch (V cut to 84% height). Accent color. Today only; the `TODAY` label shifts 26 right to clear it.
 
@@ -33,6 +34,7 @@ Editor typography (per font-size step, see `fontScale`):
 | Bold / italic | serif   | inherit     | 700 / italic 400          | inherit                                    |
 | Lists         | serif   | body        | 400                       | 1.6, item gap 4                            |
 | Highlight     | inherit | inherit     | inherit                   | background `highlight`, text `onHighlight` |
+| Text color    | inherit | inherit     | inherit                   | text `textColors.<key>` (design pending)   |
 
 States:
 
@@ -52,7 +54,7 @@ States:
 - Month section headers: sans 12, weight 600, uppercase, letter-spacing 14%, accent color, followed by a hairline (rule at 50%). Sticky.
 - **Written day row** (button): day number (serif 28) over weekday abbreviation (sans 12, muted) in a 40-wide column; then title (serif 17, 500) and a 2-line preview (serif 15, line height 1.45, muted). Padding 12/24. Today shows a mini ribbon (8×30) at the far left.
 - **Empty day row** (button, min height 44): day number (serif 17) + weekday (sans 12), all muted, followed by a dashed hairline (rule at 35%).
-- Row title = first heading of the entry if any, else first line; preview = following plain text (markdown stripped).
+- Row title = first heading of the entry if any, else first line; preview = following plain text (`toPlainText`).
 - Order: today first, backwards to the earliest reachable day.
 
 ## Settings
@@ -92,7 +94,7 @@ The prototype fakes grain with three layers of tiny dots:
 | B     | 0.5 px     | 11×13 | 6%              | 4%              |
 | C     | 0.7 px     | 17×19 | 8%              | 6%              |
 
-Implementation target: a pre-rendered, seamless noise PNG tile per theme (@1x/@2x/@3x) rendered behind the editor with `ImageBackground` (`resizeMode="repeat"`), the editor on a transparent background. Aim for "fine paper fibre", never a visible pattern and never anything that reads as punctuation. Validate in the editor spike ([ADR 0004](../adr/0004-native-editor-enriched-markdown.md)).
+Implementation target: a pre-rendered, seamless noise PNG tile per theme (@1x/@2x/@3x) rendered behind the editor with `ImageBackground` (`resizeMode="repeat"`), the editor WebView on a transparent background. Aim for "fine paper fibre", never a visible pattern and never anything that reads as punctuation. Validate in the editor spike ([spike 0002](../spikes/0002-tentap-editor.md)).
 
 ## Motion
 
