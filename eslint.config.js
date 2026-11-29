@@ -22,8 +22,8 @@ module.exports = defineConfig([
               message: "Access entries through src/features/entries, never src/db directly.",
             },
             {
-              group: ["react-native-enriched-markdown"],
-              message: "Only src/features/editor may import the editor library.",
+              group: ["@10play/tentap-editor", "@10play/tentap-editor/*", "react-native-webview"],
+              message: "Only src/features/editor may import the editor library or the WebView.",
             },
           ],
         },
@@ -38,8 +38,8 @@ module.exports = defineConfig([
         {
           patterns: [
             {
-              group: ["react-native-enriched-markdown"],
-              message: "Only src/features/editor may import the editor library.",
+              group: ["@10play/tentap-editor", "@10play/tentap-editor/*", "react-native-webview"],
+              message: "Only src/features/editor may import the editor library or the WebView.",
             },
           ],
         },

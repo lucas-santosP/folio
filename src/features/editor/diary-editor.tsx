@@ -1,96 +1,164 @@
-import type { RefObject } from "react";
 import {
-  EnrichedMarkdownTextInput,
-  type EnrichedMarkdownTextInputInstance,
-  type StyleState,
-} from "react-native-enriched-markdown";
+  BoldBridge,
+  BulletListBridge,
+  ColorBridge,
+  CoreBridge,
+  HardBreakBridge,
+  HeadingBridge,
+  HighlightBridge,
+  HistoryBridge,
+  ItalicBridge,
+  OrderedListBridge,
+  PlaceholderBridge,
+  RichText,
+  useBridgeState,
+  useEditorBridge,
+  useEditorContent,
+  type EditorBridge,
+} from "@10play/tentap-editor";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AppState, View } from "react-native";
+import type { WebViewNavigation } from "react-native-webview";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
-import { editorTypography, type FontScaleKey } from "@/theme/tokens";
+import type { FontScaleKey } from "@/theme/tokens";
 
-import { toEditorMarkdown, toStoredMarkdown } from "./markdown";
+import { normalizeContent, parseContent } from "./content";
+import {
+  EDITOR_BASE_URL,
+  EDITOR_BOTTOM_INSET,
+  editorFontFacesCss,
+  editorThemeCss,
+} from "./editor-css";
 
-export type EditorHandle = EnrichedMarkdownTextInputInstance;
-export type EditorStyleState = StyleState;
+export type DiaryEditorBridge = EditorBridge;
 
-type DiaryEditorProps = {
-  editorRef?: RefObject<EditorHandle | null>;
-  initialMarkdown: string;
+const CHANGE_DEBOUNCE_MS = 800;
+const THEME_STYLE_TAG = "folio-theme";
+const ALLOWED_URL_PREFIXES = ["about:blank", "data:", EDITOR_BASE_URL];
+
+type DiaryEditorOptions = {
+  initialContent: string;
   placeholder: string;
   fontScale: FontScaleKey;
-  editable?: boolean;
-  onChangeMarkdown?: (markdown: string) => void;
-  onFocusChange?: (focused: boolean) => void;
-  onStyleStateChange?: (state: EditorStyleState) => void;
+  onChangeContent?: (content: string) => void;
 };
 
-export function DiaryEditor({
-  editorRef,
-  initialMarkdown,
+export function useDiaryEditor({
+  initialContent,
   placeholder,
   fontScale,
-  editable = true,
-  onChangeMarkdown,
-  onFocusChange,
-  onStyleStateChange,
-}: DiaryEditorProps) {
+  onChangeContent,
+}: DiaryEditorOptions): DiaryEditorBridge {
   const { theme } = useUnistyles();
-  const typography = editorTypography(fontScale);
+  const css = editorThemeCss({
+    colors: theme.colors,
+    textColors: theme.textColors,
+    fontScale,
+  });
+  const [bridgeExtensions] = useState(() => [
+    CoreBridge.configureCSS(`${editorFontFacesCss()}\n${css}`),
+    BoldBridge,
+    ItalicBridge,
+    HeadingBridge.configureExtension({ levels: [1, 2] }),
+    BulletListBridge,
+    OrderedListBridge,
+    HighlightBridge,
+    ColorBridge,
+    HistoryBridge,
+    HardBreakBridge,
+    PlaceholderBridge.configureExtension({ placeholder }),
+  ]);
+  const [initialDocument] = useState(() => parseContent(initialContent));
+  const editor = useEditorBridge({
+    bridgeExtensions,
+    initialContent: initialDocument,
+    autofocus: false,
+    avoidIosKeyboard: true,
+    scrollBottomOffset: EDITOR_BOTTOM_INSET,
+    webviewBaseURL: EDITOR_BASE_URL,
+    theme: {
+      webview: { backgroundColor: "transparent" },
+      webviewContainer: { backgroundColor: "transparent" },
+    },
+  });
+  const json = useEditorContent(editor, { type: "json", debounceInterval: CHANGE_DEBOUNCE_MS });
+  const onChangeRef = useRef(onChangeContent);
 
-  return (
-    <EnrichedMarkdownTextInput
-      ref={editorRef}
-      defaultValue={toEditorMarkdown(initialMarkdown)}
-      placeholder={placeholder}
-      placeholderTextColor={theme.colors.inkMuted}
-      cursorColor={theme.colors.accent}
-      selectionColor={theme.colors.highlight}
-      editable={editable}
-      multiline
-      scrollEnabled
-      autoCapitalize="sentences"
-      style={styles.input(typography.body)}
-      markdownStyle={{
-        h1: {
-          fontSize: typography.title.fontSize,
-          fontWeight: typography.title.fontWeight,
-          color: theme.colors.ink,
-        },
-        h2: {
-          fontSize: typography.subtitle.fontSize,
-          fontWeight: typography.subtitle.fontWeight,
-          color: theme.colors.ink,
-        },
-        spoiler: {
-          color: theme.colors.onHighlight,
-          backgroundColor: theme.colors.highlight,
-        },
-        list: { itemSpacing: typography.listItemGap },
-      }}
-      selectionMenuConfig={{ format: { enabled: false } }}
-      onChangeMarkdown={
-        onChangeMarkdown
-          ? (markdown: string) => onChangeMarkdown(toStoredMarkdown(markdown))
-          : undefined
+  useEffect(() => {
+    onChangeRef.current = onChangeContent;
+  }, [onChangeContent]);
+
+  useEffect(() => {
+    editor.injectCSS(css, THEME_STYLE_TAG);
+  }, [css, editor]);
+
+  useEffect(() => {
+    editor.setPlaceholder(placeholder);
+  }, [editor, placeholder]);
+
+  useEffect(() => {
+    if (json) {
+      onChangeRef.current?.(normalizeContent(json));
+    }
+  }, [json]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state !== "active") {
+        editor.getJSON().then((latest) => onChangeRef.current?.(normalizeContent(latest)));
       }
-      onChangeState={onStyleStateChange}
-      onFocus={() => onFocusChange?.(true)}
-      onBlur={() => onFocusChange?.(false)}
-    />
+    });
+    return () => subscription.remove();
+  }, [editor]);
+
+  return editor;
+}
+
+function isAllowedNavigation(request: WebViewNavigation): boolean {
+  return ALLOWED_URL_PREFIXES.some((prefix) => request.url.startsWith(prefix));
+}
+
+type DiaryEditorProps = {
+  editor: DiaryEditorBridge;
+  fallback?: ReactNode;
+};
+
+export function DiaryEditor({ editor, fallback }: DiaryEditorProps) {
+  const state = useBridgeState(editor);
+  return (
+    <View style={styles.container}>
+      <RichText
+        editor={editor}
+        originWhitelist={ALLOWED_URL_PREFIXES.map((prefix) => `${prefix}*`)}
+        onShouldStartLoadWithRequest={isAllowedNavigation}
+        setSupportMultipleWindows={false}
+        allowFileAccess
+        allowFileAccessFromFileURLs
+        allowUniversalAccessFromFileURLs={false}
+        mixedContentMode="never"
+        geolocationEnabled={false}
+        javaScriptCanOpenWindowsAutomatically={false}
+        overScrollMode="never"
+      />
+      {state.isReady ? null : (
+        <View pointerEvents="none" style={styles.fallback}>
+          {fallback}
+        </View>
+      )}
+    </View>
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
-  input: (body: { fontFamily: string; fontSize: number; lineHeight: number }) => ({
+export function useEditorFocus(editor: DiaryEditorBridge): boolean {
+  return useBridgeState(editor).isFocused;
+}
+
+const styles = StyleSheet.create({
+  container: {
     flex: 1,
-    fontFamily: body.fontFamily,
-    fontSize: body.fontSize,
-    lineHeight: body.lineHeight,
-    color: theme.colors.ink,
-    backgroundColor: "transparent",
-    paddingTop: theme.spacing.pageTop,
-    paddingLeft: theme.spacing.screen,
-    paddingRight: theme.spacing.pageRight,
-    paddingBottom: theme.spacing.xl,
-  }),
-}));
+  },
+  fallback: {
+    ...StyleSheet.absoluteFillObject,
+  },
+});

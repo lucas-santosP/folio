@@ -20,11 +20,20 @@
     "subtitle": "Subtitle",
     "bulletedList": "Bulleted list",
     "numberedList": "Numbered list",
-    "highlight": "Highlight"
+    "highlight": "Highlight",
+    "color": "Text color",
+    "colorNone": "No color",
+    "colors": {
+      "rust": "Rust",
+      "moss": "Moss",
+      "ocean": "Ocean",
+      "plum": "Plum"
+    }
   },
   "spike": {
-    "showMarkdown": "Show stored markdown",
-    "hideMarkdown": "Hide stored markdown"
+    "showJson": "Show stored JSON",
+    "showMarkdown": "Show Markdown export",
+    "hideDebug": "Hide debug"
   },
   "days": {
     "title": "Days",

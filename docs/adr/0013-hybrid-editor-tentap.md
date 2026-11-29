@@ -20,7 +20,7 @@ Integration through **TenTap** (`@10play/tentap-editor`, MIT):
 
 - Wraps Tiptap v3 with an RN ↔ WebView bridge, ready-made bridges for bold, italic, headings, lists, highlight and color, and a native keyboard module.
 - v1.1.0 (2026-10-19) fixed many Android focus/IME/keyboard issues; New Architecture (bridgeless) supported; Expo dev build supported.
-- Fonts: local `.ttf` loaded through `expo-asset` and declared with `@font-face` in the editor CSS.
+- Fonts: the `.ttf` files already embedded by `expo-font` (`res/font`) are declared with `@font-face` from `file:///android_res/font/` in the editor CSS.
 
 Shape of the integration (hypotheses the spike validates, see [spike 0002](../spikes/0002-tentap-editor.md)):
 

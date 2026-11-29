@@ -1,6 +1,6 @@
 # Spike 0002 — TenTap editor, native preview and day pager
 
-Status: **Planned** · 2026-11-29
+Status: **Code ready, device run pending** · 2026-11-29
 
 Validates [ADR 0013](../adr/0013-hybrid-editor-tentap.md), [ADR 0014](../adr/0014-tiptap-json-content-format.md) and [ADR 0010](../adr/0010-day-navigation.md) on the Android emulator (then a physical device) before features are built on them. Replaces the editor half of [spike 0001](0001-editor-pager.md); the pager, header and paper grain code from 0001 is reused.
 
@@ -9,13 +9,20 @@ Validates [ADR 0013](../adr/0013-hybrid-editor-tentap.md), [ADR 0014](../adr/001
 - Route `folio://spike` (dev only), same as 0001.
 - Install `@10play/tentap-editor` + `react-native-webview` with `expo install`; remove `react-native-enriched-markdown` and the spoiler/markdown conversion.
 - `features/editor`:
-  - `DiaryEditor`: `RichText` + `useEditorBridge`, restricted bridges, CSS generated from tokens, fonts via `expo-asset` + `@font-face`.
+  - `DiaryEditor`: `RichText` + `useEditorBridge`, restricted bridges, CSS generated from tokens, fonts via `@font-face` from `file:///android_res/font/`.
   - `FormattingToolbar`: existing native toolbar, rewired to bridge commands and bridge state; adds the color button (placeholder palette until design).
   - `content.ts`: `normalizeContent`, `isEmptyContent`, `toPlainText`, `toMarkdown`.
   - `ContentPreview`: native read-only renderer of the JSON.
 - `DayPager`: current page = live editor; neighbours = `ContentPreview`.
 - Seed content: today = every format including colors; yesterday = 40 paragraphs; older = empty. In memory only.
 - Debug panel: "Show stored JSON" and "Show Markdown export".
+- Text color palette: 4 **provisional** colors (`rust`, `moss`, `ocean`, `plum`) in `tokens.ts` until the palette is designed.
+
+## Answered by reading the TenTap 1.1.0 source
+
+- **Q1 — no advanced setup needed.** The built-in editor page only activates the bridges the native side passes in `bridgeExtensions` (`selectActiveBridges` in `web/extensions.ts`). `CoreBridge` brings only `Document`, `Paragraph` and `Text`. Passing Core, Bold, Italic, Heading (`levels: [1, 2]`), BulletList, OrderedList, Highlight, Color, History, HardBreak and Placeholder yields exactly the product schema. Check #7 confirms on device.
+- **Q2 — Tiptap `Color` with a CSS variable.** `setColor("var(--text-rust)")` stores the palette key inside a CSS variable reference; the editor CSS defines `--text-<key>` per theme. Highlight works the same way (`var(--highlight)`, since TenTap configures Highlight as multicolor). `normalizeContent` keeps only known keys.
+- **Q4 — implemented as remount per day.** The current page's slot is keyed by date, so each day change mounts a new WebView; the native preview covers it until the editor reports `isReady`. Check #1 and #13 measure whether that is good enough or a single reused WebView is needed.
 
 ## Questions the spike answers
 

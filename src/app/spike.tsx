@@ -1,5 +1,5 @@
 import { Redirect } from "expo-router";
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
@@ -7,10 +7,13 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native-unistyles";
 
 import {
+  ContentPreview,
   DiaryEditor,
   FormattingToolbar,
-  type EditorHandle,
-  type EditorStyleState,
+  toMarkdown,
+  useDiaryEditor,
+  useEditorFocus,
+  type DiaryEditorBridge,
 } from "@/features/editor";
 import { DayHeader } from "@/features/pager/day-header";
 import { DayPager } from "@/features/pager/day-pager";
@@ -18,9 +21,70 @@ import { Paper } from "@/features/pager/paper";
 import { spikeSeed } from "@/features/pager/spike-content";
 import { useFontScale } from "@/features/settings/preferences";
 import { addDays, compareLocalDates, daysBetween, today, type LocalDate } from "@/lib/dates";
+import type { FontScaleKey } from "@/theme/tokens";
 import { radii, uiTypography } from "@/theme/tokens";
 
+type DebugView = "none" | "json" | "markdown";
+
 const spikeContents = new Map<LocalDate, string>();
+
+function contentFor(day: LocalDate, currentDay: LocalDate): string {
+  const stored = spikeContents.get(day);
+  if (stored !== undefined) {
+    return stored;
+  }
+  return spikeSeed(daysBetween(day, currentDay));
+}
+
+type LivePageProps = {
+  day: LocalDate;
+  currentDay: LocalDate;
+  placeholder: string;
+  fontScale: FontScaleKey;
+  onEditor: (editor: DiaryEditorBridge | null) => void;
+  onFocusChange: (focused: boolean) => void;
+  onContent: (content: string) => void;
+};
+
+function LivePage({
+  day,
+  currentDay,
+  placeholder,
+  fontScale,
+  onEditor,
+  onFocusChange,
+  onContent,
+}: LivePageProps) {
+  const [initialContent] = useState(() => contentFor(day, currentDay));
+  const editor = useDiaryEditor({
+    initialContent,
+    placeholder,
+    fontScale,
+    onChangeContent: (content) => {
+      spikeContents.set(day, content);
+      onContent(content);
+    },
+  });
+  const focused = useEditorFocus(editor);
+
+  useEffect(() => {
+    onEditor(editor);
+    return () => onEditor(null);
+  }, [editor, onEditor]);
+
+  useEffect(() => {
+    onFocusChange(focused);
+  }, [focused, onFocusChange]);
+
+  return (
+    <DiaryEditor
+      editor={editor}
+      fallback={
+        <ContentPreview content={initialContent} placeholder={placeholder} fontScale={fontScale} />
+      }
+    />
+  );
+}
 
 export default function SpikeScreen() {
   const { t } = useTranslation();
@@ -29,31 +93,26 @@ export default function SpikeScreen() {
   const earliest = addDays(currentDay, -14);
   const [date, setDate] = useState<LocalDate>(currentDay);
   const [focused, setFocused] = useState(false);
-  const [styleState, setStyleState] = useState<EditorStyleState | null>(null);
-  const [showMarkdown, setShowMarkdown] = useState(false);
-  const editorRef = useRef<EditorHandle | null>(null);
-  const [preview, setPreview] = useState(() => spikeSeed(0));
+  const [editor, setEditor] = useState<DiaryEditorBridge | null>(null);
+  const [debugView, setDebugView] = useState<DebugView>("none");
+  const [stored, setStored] = useState(() => contentFor(currentDay, currentDay));
 
   if (!__DEV__) {
     return <Redirect href="/" />;
   }
 
-  function contentFor(day: LocalDate): string {
-    const stored = spikeContents.get(day);
-    if (stored !== undefined) {
-      return stored;
-    }
-    return spikeSeed(daysBetween(day, currentDay));
+  function changeDate(next: LocalDate) {
+    editor?.blur();
+    setFocused(false);
+    setDate(next);
+    setStored(contentFor(next, currentDay));
   }
 
-  function changeDate(next: LocalDate) {
-    editorRef.current?.blur();
-    setDate(next);
-    setPreview(contentFor(next));
+  function placeholderFor(day: LocalDate): string {
+    return day === currentDay ? t("journal.placeholderToday") : t("journal.placeholderPast");
   }
 
   function renderPage(day: LocalDate, isCurrent: boolean) {
-    const isToday = day === currentDay;
     return (
       <View style={styles.page}>
         <DayHeader
@@ -63,23 +122,29 @@ export default function SpikeScreen() {
           onPrevious={() => changeDate(addDays(day, -1))}
           onNext={() => changeDate(addDays(day, 1))}
         />
-        <DiaryEditor
-          editorRef={isCurrent ? editorRef : undefined}
-          initialMarkdown={contentFor(day)}
-          placeholder={isToday ? t("journal.placeholderToday") : t("journal.placeholderPast")}
-          fontScale={fontScale}
-          editable={isCurrent}
-          onChangeMarkdown={(markdown) => {
-            spikeContents.set(day, markdown);
-            if (isCurrent) {
-              setPreview(markdown);
-            }
-          }}
-          onFocusChange={isCurrent ? setFocused : undefined}
-          onStyleStateChange={isCurrent ? setStyleState : undefined}
-        />
+        {isCurrent ? (
+          <LivePage
+            day={day}
+            currentDay={currentDay}
+            placeholder={placeholderFor(day)}
+            fontScale={fontScale}
+            onEditor={setEditor}
+            onFocusChange={setFocused}
+            onContent={setStored}
+          />
+        ) : (
+          <ContentPreview
+            content={contentFor(day, currentDay)}
+            placeholder={placeholderFor(day)}
+            fontScale={fontScale}
+          />
+        )}
       </View>
     );
+  }
+
+  function cycleDebugView() {
+    setDebugView(debugView === "none" ? "json" : debugView === "json" ? "markdown" : "none");
   }
 
   return (
@@ -93,22 +158,30 @@ export default function SpikeScreen() {
           onDateChange={changeDate}
           renderPage={renderPage}
         />
-        {showMarkdown && !focused ? (
-          <ScrollView style={styles.markdownPanel}>
-            <Text style={styles.markdownText}>{preview}</Text>
+        {debugView !== "none" && !focused ? (
+          <ScrollView style={styles.debugPanel}>
+            <Text style={styles.debugText}>
+              {debugView === "json"
+                ? JSON.stringify(JSON.parse(stored || "{}"), null, 1)
+                : toMarkdown(stored)}
+            </Text>
           </ScrollView>
         ) : null}
         {focused ? null : (
-          <Pressable onPress={() => setShowMarkdown(!showMarkdown)} style={styles.debugButton}>
+          <Pressable onPress={cycleDebugView} style={styles.debugButton}>
             <Text style={styles.debugLabel}>
-              {showMarkdown ? t("spike.hideMarkdown") : t("spike.showMarkdown")}
+              {debugView === "none"
+                ? t("spike.showJson")
+                : debugView === "json"
+                  ? t("spike.showMarkdown")
+                  : t("spike.hideDebug")}
             </Text>
           </Pressable>
         )}
       </SafeAreaView>
-      {focused ? (
+      {focused && editor ? (
         <KeyboardStickyView style={styles.toolbarDock}>
-          <FormattingToolbar editorRef={editorRef} state={styleState} />
+          <FormattingToolbar editor={editor} />
         </KeyboardStickyView>
       ) : null}
     </Paper>
@@ -128,7 +201,7 @@ const styles = StyleSheet.create((theme) => ({
     right: 0,
     bottom: 0,
   },
-  markdownPanel: {
+  debugPanel: {
     maxHeight: 220,
     marginHorizontal: theme.spacing.lg,
     marginBottom: theme.spacing.sm,
@@ -136,9 +209,9 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: radii.button,
     backgroundColor: theme.colors.track,
   },
-  markdownText: {
+  debugText: {
     fontFamily: "monospace",
-    fontSize: 12,
+    fontSize: 11,
     color: theme.colors.ink,
   },
   debugButton: {

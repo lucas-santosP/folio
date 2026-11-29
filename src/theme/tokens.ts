@@ -66,6 +66,25 @@ export const colors: Record<ThemeName, ColorTokens> = {
   },
 };
 
+export type TextColorKey = "rust" | "moss" | "ocean" | "plum";
+
+export const textColorKeys: readonly TextColorKey[] = ["rust", "moss", "ocean", "plum"];
+
+export const textColors: Record<ThemeName, Record<TextColorKey, string>> = {
+  light: {
+    rust: "#A2452E",
+    moss: "#4E6B37",
+    ocean: "#2C5F7C",
+    plum: "#74406C",
+  },
+  dark: {
+    rust: "#E5A08A",
+    moss: "#AAC690",
+    ocean: "#8EC1DC",
+    plum: "#D6A0CB",
+  },
+};
+
 export const fontFamilies = {
   serif: "Newsreader",
   serifSubhead: "NewsreaderSubhead",

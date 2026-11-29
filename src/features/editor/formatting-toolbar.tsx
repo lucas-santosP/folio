@@ -1,16 +1,25 @@
-import { Highlighter, List, ListOrdered } from "lucide-react-native";
-import type { ReactNode, RefObject } from "react";
+import { useBridgeState } from "@10play/tentap-editor";
+import { Baseline, Highlighter, List, ListOrdered, X } from "lucide-react-native";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
-import { fontFamilies, iconSize, iconStroke, radii, uiTypography } from "@/theme/tokens";
+import {
+  fontFamilies,
+  iconSize,
+  iconStroke,
+  radii,
+  textColorKeys,
+  uiTypography,
+  type TextColorKey,
+} from "@/theme/tokens";
 
-import type { EditorHandle, EditorStyleState } from "./diary-editor";
+import { highlightValue, textColorKeyOf, textColorValue } from "./content";
+import type { DiaryEditorBridge } from "./diary-editor";
 
 type FormattingToolbarProps = {
-  editorRef: RefObject<EditorHandle | null>;
-  state: EditorStyleState | null;
+  editor: DiaryEditorBridge;
 };
 
 type ToolbarButtonProps = {
@@ -36,65 +45,131 @@ function ToolbarButton({ label, active, onPress, children }: ToolbarButtonProps)
   );
 }
 
-export function FormattingToolbar({ editorRef, state }: FormattingToolbarProps) {
+type ColorPaletteProps = {
+  activeKey: TextColorKey | null;
+  onPick: (key: TextColorKey | null) => void;
+};
+
+function ColorPalette({ activeKey, onPick }: ColorPaletteProps) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
-  const headingLevel = state?.heading.isActive ? state.heading.level : 0;
+  return (
+    <View accessibilityRole="toolbar" style={styles.toolbar}>
+      {textColorKeys.map((key) => (
+        <Pressable
+          key={key}
+          accessibilityRole="button"
+          accessibilityLabel={t(`editor.colors.${key}`)}
+          accessibilityState={{ selected: activeKey === key }}
+          onPress={() => onPick(key)}
+          style={styles.button(false)}
+        >
+          <View style={styles.swatch(theme.textColors[key], activeKey === key)} />
+        </Pressable>
+      ))}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("editor.colorNone")}
+        onPress={() => onPick(null)}
+        style={styles.button(false)}
+      >
+        <X size={iconSize} strokeWidth={iconStroke} color={theme.colors.onToolbar} />
+      </Pressable>
+    </View>
+  );
+}
+
+export function FormattingToolbar({ editor }: FormattingToolbarProps) {
+  const { t } = useTranslation();
+  const { theme } = useUnistyles();
+  const state = useBridgeState(editor);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const activeColorKey = textColorKeyOf(state.activeColor);
+  const highlightActive = state.activeHighlight !== undefined && state.activeHighlight !== null;
+
+  if (paletteOpen) {
+    return (
+      <ColorPalette
+        activeKey={activeColorKey}
+        onPick={(key) => {
+          if (key) {
+            editor.setColor(textColorValue(key));
+          } else {
+            editor.unsetColor();
+          }
+          setPaletteOpen(false);
+        }}
+      />
+    );
+  }
 
   return (
     <View accessibilityRole="toolbar" style={styles.toolbar}>
       <ToolbarButton
         label={t("editor.bold")}
-        active={Boolean(state?.bold.isActive)}
-        onPress={() => editorRef.current?.toggleBold()}
+        active={state.isBoldActive}
+        onPress={() => editor.toggleBold()}
       >
         {(color) => <Text style={[styles.glyph, styles.bold, { color }]}>B</Text>}
       </ToolbarButton>
       <ToolbarButton
         label={t("editor.italic")}
-        active={Boolean(state?.italic.isActive)}
-        onPress={() => editorRef.current?.toggleItalic()}
+        active={state.isItalicActive}
+        onPress={() => editor.toggleItalic()}
       >
         {(color) => <Text style={[styles.glyph, styles.italic, { color }]}>I</Text>}
       </ToolbarButton>
       <ToolbarButton
         label={t("editor.title")}
-        active={headingLevel === 1}
-        onPress={() => editorRef.current?.toggleHeading(1)}
+        active={state.headingLevel === 1}
+        onPress={() => editor.toggleHeading(1)}
       >
         {(color) => <Text style={[styles.glyph, { color }]}>H1</Text>}
       </ToolbarButton>
       <ToolbarButton
         label={t("editor.subtitle")}
-        active={headingLevel === 2}
-        onPress={() => editorRef.current?.toggleHeading(2)}
+        active={state.headingLevel === 2}
+        onPress={() => editor.toggleHeading(2)}
       >
         {(color) => <Text style={[styles.glyph, { color }]}>H2</Text>}
       </ToolbarButton>
       <ToolbarButton
         label={t("editor.bulletedList")}
-        active={Boolean(state?.unorderedList.isActive)}
-        onPress={() => editorRef.current?.toggleUnorderedList()}
+        active={state.isBulletListActive}
+        onPress={() => editor.toggleBulletList()}
       >
         {(color) => <List size={iconSize} strokeWidth={iconStroke} color={color} />}
       </ToolbarButton>
       <ToolbarButton
         label={t("editor.numberedList")}
-        active={Boolean(state?.orderedList.isActive)}
-        onPress={() => editorRef.current?.toggleOrderedList()}
+        active={state.isOrderedListActive}
+        onPress={() => editor.toggleOrderedList()}
       >
         {(color) => <ListOrdered size={iconSize} strokeWidth={iconStroke} color={color} />}
       </ToolbarButton>
       <ToolbarButton
         label={t("editor.highlight")}
-        active={Boolean(state?.spoiler.isActive)}
-        onPress={() => editorRef.current?.toggleSpoiler()}
+        active={highlightActive}
+        onPress={() => editor.toggleHighlight(highlightValue())}
       >
         {(color) => (
           <Highlighter
             size={iconSize}
             strokeWidth={iconStroke}
-            color={state?.spoiler.isActive ? color : theme.colors.highlightIcon}
+            color={highlightActive ? color : theme.colors.highlightIcon}
+          />
+        )}
+      </ToolbarButton>
+      <ToolbarButton
+        label={t("editor.color")}
+        active={activeColorKey !== null}
+        onPress={() => setPaletteOpen(true)}
+      >
+        {(color) => (
+          <Baseline
+            size={iconSize}
+            strokeWidth={iconStroke}
+            color={activeColorKey ? theme.textColors[activeColorKey] : color}
           />
         )}
       </ToolbarButton>
@@ -116,12 +191,20 @@ const styles = StyleSheet.create((theme) => ({
     boxShadow: "0 6px 20px rgba(0, 0, 0, 0.18)",
   },
   button: (active: boolean) => ({
-    width: 40,
+    width: 38,
     height: theme.spacing.touchTarget,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: radii.toolbarButton,
     backgroundColor: active ? theme.colors.toolbarActive : "transparent",
+  }),
+  swatch: (color: string, selected: boolean) => ({
+    width: 24,
+    height: 24,
+    borderRadius: radii.pill,
+    backgroundColor: color,
+    borderWidth: selected ? 2 : 0,
+    borderColor: theme.colors.onToolbar,
   }),
   glyph: {
     ...uiTypography.toolbarGlyph,
