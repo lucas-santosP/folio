@@ -6,7 +6,7 @@ Validates [ADR 0013](../adr/0013-hybrid-editor-tentap.md), [ADR 0014](../adr/001
 
 ## Scope
 
-- Route `folio://spike` (dev only), same as 0001. While the spike runs, `/` redirects to it in dev builds so the app opens straight on the editor; remove the redirect when the Journal is built.
+- Built as route `folio://spike`; after the first emulator run it was **promoted to the Journal** (`src/app/index.tsx`) and the spike route removed. Seed content (`features/pager/dev-seed.ts`) and the JSON/Markdown debug panel only exist in dev builds; content is still in memory until the entries feature lands.
 - Install `@10play/tentap-editor` + `react-native-webview` with `expo install`; remove `react-native-enriched-markdown` and the spoiler/markdown conversion.
 - `features/editor`:
   - `DiaryEditor`: `RichText` + `useEditorBridge`, restricted bridges, CSS generated from tokens, fonts via `@font-face` from `file:///android_res/font/`.

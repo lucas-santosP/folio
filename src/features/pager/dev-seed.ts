@@ -87,7 +87,7 @@ function longSample(): ContentDocument {
   return { type: "doc", content: blocks };
 }
 
-export function spikeSeed(daysBack: number): string {
+export function devSeed(daysBack: number): string {
   if (daysBack === 0) {
     return serializeContent(formattedSample);
   }

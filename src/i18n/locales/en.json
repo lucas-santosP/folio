@@ -30,11 +30,6 @@
       "plum": "Plum"
     }
   },
-  "spike": {
-    "showJson": "Show stored JSON",
-    "showMarkdown": "Show Markdown export",
-    "hideDebug": "Hide debug"
-  },
   "days": {
     "title": "Days",
     "back": "Back to journal"
@@ -54,5 +49,10 @@
     "import": "Import backup",
     "importCaption": "Restore pages from a Folio .zip",
     "version": "Version {{version}}"
+  },
+  "debug": {
+    "showJson": "Show stored JSON",
+    "showMarkdown": "Show Markdown export",
+    "hideDebug": "Hide debug"
   }
 }

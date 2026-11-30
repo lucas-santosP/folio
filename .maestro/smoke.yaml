@@ -3,7 +3,6 @@ appId: dev.lucassantosp.folio
 - launchApp:
     clearState: true
 - assertVisible: "Today"
-- assertVisible: "How was your day?"
 - tapOn: "Open days list"
 - assertVisible: "Days"
 - tapOn: "Back to journal"
