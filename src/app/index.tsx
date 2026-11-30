@@ -9,6 +9,7 @@ import {
   ContentPreview,
   DiaryEditor,
   FormattingToolbar,
+  normalizeContent,
   toMarkdown,
   useDiaryEditor,
   useEditorFocus,
@@ -17,27 +18,16 @@ import {
 import { DayHeader } from "@/features/pager/day-header";
 import { DayPager } from "@/features/pager/day-pager";
 import { Paper } from "@/features/pager/paper";
-import { devSeed } from "@/features/pager/dev-seed";
+import { readEarliestReachableDay, readEntryContent, saveEntryContent } from "@/features/entries";
 import { useFontScale } from "@/features/settings/preferences";
-import { addDays, compareLocalDates, daysBetween, today, type LocalDate } from "@/lib/dates";
+import { addDays, compareLocalDates, today, type LocalDate } from "@/lib/dates";
 import type { FontScaleKey } from "@/theme/tokens";
 import { radii, uiTypography } from "@/theme/tokens";
 
 type DebugView = "none" | "json" | "markdown";
 
-const pageContents = new Map<LocalDate, string>();
-
-function contentFor(day: LocalDate, currentDay: LocalDate): string {
-  const stored = pageContents.get(day);
-  if (stored !== undefined) {
-    return stored;
-  }
-  return __DEV__ ? devSeed(daysBetween(day, currentDay)) : "";
-}
-
 type LivePageProps = {
   day: LocalDate;
-  currentDay: LocalDate;
   placeholder: string;
   fontScale: FontScaleKey;
   onEditor: (editor: DiaryEditorBridge | null) => void;
@@ -47,20 +37,19 @@ type LivePageProps = {
 
 function LivePage({
   day,
-  currentDay,
   placeholder,
   fontScale,
   onEditor,
   onFocusChange,
   onContent,
 }: LivePageProps) {
-  const [initialContent] = useState(() => contentFor(day, currentDay));
+  const [initialContent] = useState(() => readEntryContent(day));
   const editor = useDiaryEditor({
     initialContent,
     placeholder,
     fontScale,
     onChangeContent: (content) => {
-      pageContents.set(day, content);
+      saveEntryContent(day, content);
       onContent(content);
     },
   });
@@ -89,18 +78,32 @@ export default function JournalScreen() {
   const { t } = useTranslation();
   const [fontScale] = useFontScale();
   const [currentDay] = useState(today);
-  const earliest = addDays(currentDay, -14);
+  const [earliest] = useState(readEarliestReachableDay);
   const [date, setDate] = useState<LocalDate>(currentDay);
   const [focused, setFocused] = useState(false);
   const [editor, setEditor] = useState<DiaryEditorBridge | null>(null);
   const [debugView, setDebugView] = useState<DebugView>("none");
-  const [stored, setStored] = useState(() => contentFor(currentDay, currentDay));
+  const [stored, setStored] = useState(() => readEntryContent(currentDay));
+
+  async function flushCurrentPage() {
+    if (!editor) {
+      return;
+    }
+    try {
+      const json = await editor.getJSON();
+      saveEntryContent(date, normalizeContent(json));
+    } catch {
+      return;
+    }
+  }
 
   function changeDate(next: LocalDate) {
-    editor?.blur();
-    setFocused(false);
-    setDate(next);
-    setStored(contentFor(next, currentDay));
+    flushCurrentPage().finally(() => {
+      editor?.blur();
+      setFocused(false);
+      setDate(next);
+      setStored(readEntryContent(next));
+    });
   }
 
   function placeholderFor(day: LocalDate): string {
@@ -120,7 +123,6 @@ export default function JournalScreen() {
         {isCurrent ? (
           <LivePage
             day={day}
-            currentDay={currentDay}
             placeholder={placeholderFor(day)}
             fontScale={fontScale}
             onEditor={setEditor}
@@ -129,7 +131,7 @@ export default function JournalScreen() {
           />
         ) : (
           <ContentPreview
-            content={contentFor(day, currentDay)}
+            content={readEntryContent(day)}
             placeholder={placeholderFor(day)}
             fontScale={fontScale}
           />

@@ -1,4 +1,4 @@
-import { serializeContent, type ContentDocument, type ContentNode } from "@/features/editor";
+import { serializeContent, type ContentDocument, type ContentNode } from "./content";
 
 type MarkName = "bold" | "italic" | "highlight" | "rust" | "moss" | "ocean" | "plum";
 

@@ -8,6 +8,13 @@
       "when": 1790623603846,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796001701009,
+      "tag": "0001_rainy_golden_guardian",
+      "breakpoints": true
     }
   ]
 }

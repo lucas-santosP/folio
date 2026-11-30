@@ -10,8 +10,7 @@ import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
-import { useDatabaseMigrations } from "@/features/entries/migrations";
-import { ensureFirstOpenDate } from "@/features/entries/first-open";
+import { ensureFirstOpenDate, seedDevEntries, useDatabaseMigrations } from "@/features/entries";
 
 SplashScreen.preventAutoHideAsync();
 ensureFirstOpenDate();
@@ -33,6 +32,8 @@ export default function RootLayout() {
   if (!success) {
     return null;
   }
+
+  seedDevEntries();
 
   return (
     <GestureHandlerRootView style={styles.root}>

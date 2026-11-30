@@ -1,4 +1,5 @@
 export {
+  CONTENT_FORMAT_VERSION,
   emptyDocument,
   isEmptyContent,
   normalizeContent,
@@ -17,3 +18,4 @@ export {
   type DiaryEditorBridge,
 } from "./diary-editor";
 export { FormattingToolbar } from "./formatting-toolbar";
+export { devSeed } from "./dev-seed";

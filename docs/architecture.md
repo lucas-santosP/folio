@@ -64,7 +64,7 @@ src/
     days.tsx           Days list
     settings.tsx       Settings
   features/
-    entries/           repository, useEntry, useEntries, day-model rules
+    entries/           repository (sync reads/writes by date), earliest reachable day, first-open date, dev seed
     editor/            TenTap editor, native toolbar, tokens → CSS, content helpers, native preview
     pager/             DayPager (3-page window)
     days-list/         list rows, month headers, range computation
@@ -84,7 +84,7 @@ src/
     dates.ts           LocalDate type + all date math
     storage.ts         MMKV instance + typed keys
     format.ts          locale-aware date formatting
-    uuid.ts            UUID v7
+    uuid.ts            UUID v7 (timestamp + Math.random: ids are unique, not secret; switch to expo-crypto if that ever matters)
 assets/fonts/          embedded font files (see docs/design/fonts.md)
 scripts/               generate-newsreader.py
 .maestro/              E2E flows
@@ -103,7 +103,6 @@ entries
   updatedAt   integer               -- epoch ms
 ```
 
-- `formatVersion` is not in `src/db/schema.ts` yet; it lands with the entries feature after spike 0002.
 - An entry row exists only when a day has content. A day without a row is an empty day.
 - Clearing all text or deleting the day removes the row (hard delete).
 - No `deletedAt`: tombstones are a sync-phase-2 concern ([ADR 0002](adr/0002-cloud-sync-e2ee-firebase.md)).
@@ -116,6 +115,7 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 | `fontScale`     | `'s' \| 'm' \| 'l' \| 'xl'`     |
 | `firstOpenDate` | `LocalDate`                     |
 | `swipeHintSeen` | `boolean`                       |
+| `devSeeded`     | `boolean` (dev builds only)     |
 
 ## Key flows
 
@@ -124,13 +124,14 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 1. `index.ts` reads the MMKV theme preference synchronously and configures Unistyles before any screen module loads.
 2. Set `firstOpenDate` if missing.
 3. Run Drizzle migrations.
-4. Compute `today` once (device timezone) and open Journal on it.
+4. Dev builds only: if `devSeeded` is unset and the database is empty, write sample entries for today and yesterday, then set `devSeeded` (never reseeds).
+5. Compute `today` once (device timezone) and open Journal on it.
 
 ### Writing (autosave)
 
 1. The editor signals changes; content is read from the bridge (`getJSON`) on debounce, not on every keystroke, and normalized (`normalizeContent`).
-2. `features/entries` debounces (~800 ms) and upserts by `date`.
-3. Forced flush on: app going to background (`AppState`), day change in the pager, screen blur.
+2. The editor hook debounces (~800 ms); `features/entries` upserts by `date` and skips the write when the content is unchanged.
+3. Forced flush on: app going to background (`AppState`) and day change in the pager (the day only changes after the flush). Opening Days/Settings keeps the Journal mounted, so no flush is needed there.
 4. Empty content (`isEmptyContent`) → delete the row.
 5. Live queries update the Days list automatically.
 

@@ -7,4 +7,5 @@ export const storageKeys = {
   fontScale: "fontScale",
   firstOpenDate: "firstOpenDate",
   swipeHintSeen: "swipeHintSeen",
+  devSeeded: "devSeeded",
 } as const;
