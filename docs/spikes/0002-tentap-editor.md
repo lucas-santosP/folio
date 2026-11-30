@@ -1,6 +1,17 @@
 # Spike 0002 — TenTap editor, native preview and day pager
 
-Status: **Code ready, device run pending** · 2026-11-29
+Status: **Promoted to Journal · physical-device checks pending** · 2026-11-29
+
+## Emulator run (2026-11-29)
+
+Accepted as the base for the Journal after the first emulator run:
+
+- Fonts from the design render in the WebView (Newsreader body, NewsreaderSubhead H1, Instrument Sans H2, real bold/italic).
+- Highlight, the four provisional colors, lists and the paper grain behind the transparent WebView render as specified.
+- Focus, caret, typing and the native toolbar on focus work.
+- Fixed during the run: the Journal day number was clipped on Android (line height smaller than the font size).
+
+**Deferred to a physical device** (the emulator exposes the host keyboard as a hardware keyboard, so Gboard only shows its compact bar): checks 10 (toolbar docked above the keyboard), 11 (typing feel), 1 and 15 (startup and memory numbers), 13 and 14 (swap and long-page smoothness). Run them before the first release build; anything failing reopens ADR 0013.
 
 Validates [ADR 0013](../adr/0013-hybrid-editor-tentap.md), [ADR 0014](../adr/0014-tiptap-json-content-format.md) and [ADR 0010](../adr/0010-day-navigation.md) on the Android emulator (then a physical device) before features are built on them. Replaces the editor half of [spike 0001](0001-editor-pager.md); the pager, header and paper grain code from 0001 is reused.
 
