@@ -6,7 +6,7 @@ Validates [ADR 0013](../adr/0013-hybrid-editor-tentap.md), [ADR 0014](../adr/001
 
 ## Scope
 
-- Route `folio://spike` (dev only), same as 0001.
+- Route `folio://spike` (dev only), same as 0001. While the spike runs, `/` redirects to it in dev builds so the app opens straight on the editor; remove the redirect when the Journal is built.
 - Install `@10play/tentap-editor` + `react-native-webview` with `expo install`; remove `react-native-enriched-markdown` and the spoiler/markdown conversion.
 - `features/editor`:
   - `DiaryEditor`: `RichText` + `useEditorBridge`, restricted bridges, CSS generated from tokens, fonts via `@font-face` from `file:///android_res/font/`.

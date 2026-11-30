@@ -1,3 +1,4 @@
+import { Redirect } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,6 +13,10 @@ export default function JournalScreen() {
   const { t } = useTranslation();
   const [fontScale] = useFontScale();
   const currentDay = today();
+
+  if (__DEV__) {
+    return <Redirect href="/spike" />;
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
