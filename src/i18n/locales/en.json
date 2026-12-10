@@ -61,7 +61,7 @@
     "textSize": "Text size",
     "backup": "Backup",
     "saveToDevice": "Save to device",
-    "saveToDeviceCaption": "Pick a folder, like Downloads. One plain-text file with every page. Not encrypted — keep it somewhere safe.",
+    "saveToDeviceCaption": "Pick or create a folder, like Download/Folio. One plain-text file with every page. Not encrypted — keep it somewhere safe.",
     "share": "Share backup",
     "shareCaption": "Send the file to Drive, email or another app",
     "import": "Import backup",

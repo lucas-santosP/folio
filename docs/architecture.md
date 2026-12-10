@@ -152,7 +152,7 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 
 ### Export / import
 
-- Export: one file, `folio-backup-YYYY-MM-DD.json` (format in [ADR 0015](adr/0015-single-json-backup.md)). **Save to device** writes it into a folder the user picks (SAF; Android adds " (1)" on a name clash). **Share backup** writes it to `cache/backup/` (cleared before each export) and hands it to the share sheet.
+- Export: one file, `folio-backup-YYYY-MM-DD.json` (format in [ADR 0015](adr/0015-single-json-backup.md)). **Save to device** writes it into a folder the user picks (SAF; Android adds " (1)" on a name clash). Android 11+ refuses the root of Download and of internal storage, so the caption suggests a subfolder such as `Download/Folio`. The last folder's URI is kept in MMKV (`backupFolder`) and passed as the picker's initial location. **Share backup** writes it to `cache/backup/` (cleared before each export) and hands it to the share sheet.
 - Import: pick the file (copied to cache, deleted after reading), parse and validate the envelope, dates and duplicates, normalize every document, detect dates that already have content. If any conflict exists, ask once: **Overwrite** or **Cancel**. Import runs in a single transaction, then signals the Journal to reload its pages.
 
 ## Security and privacy

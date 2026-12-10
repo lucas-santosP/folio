@@ -8,4 +8,5 @@ export const storageKeys = {
   firstOpenDate: "firstOpenDate",
   swipeHintSeen: "swipeHintSeen",
   devSeeded: "devSeeded",
+  backupFolder: "backupFolder",
 } as const;

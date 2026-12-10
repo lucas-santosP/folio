@@ -3,6 +3,7 @@ import { Directory, File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 
 import { today } from "@/lib/dates";
+import { storage, storageKeys } from "@/lib/storage";
 
 export const BACKUP_MAX_BYTES = 50 * 1024 * 1024;
 
@@ -21,13 +22,14 @@ function isPickerCancel(error: unknown): boolean {
 export async function saveBackupToDevice(text: string): Promise<string | null> {
   let directory: Directory;
   try {
-    directory = await Directory.pickDirectoryAsync();
+    directory = await Directory.pickDirectoryAsync(storage.getString(storageKeys.backupFolder));
   } catch (error) {
     if (isPickerCancel(error)) {
       return null;
     }
     throw error;
   }
+  storage.set(storageKeys.backupFolder, directory.uri);
   const file = directory.createFile(backupFileName(), "application/json");
   file.write(text);
   return file.name;
