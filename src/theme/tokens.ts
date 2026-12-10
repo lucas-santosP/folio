@@ -244,3 +244,21 @@ export const dialog = {
   shadowRadius: 24,
   elevation: 12,
 } as const;
+
+export const fontScaleGlyph: Record<FontScaleKey, number> = {
+  s: 14,
+  m: 17,
+  l: 20,
+  xl: 24,
+};
+
+export const settingsLayout = {
+  rowMinHeight: 56,
+  footerTitle: {
+    fontFamily: fontFamilies.serif,
+    fontWeight: "400",
+    fontStyle: "italic",
+    fontSize: 18,
+  },
+  footerVersion: { fontFamily: fontFamilies.sans, fontWeight: "500", fontSize: 12 },
+} as const;

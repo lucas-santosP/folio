@@ -1,0 +1,11 @@
+appId: dev.lucassantosp.folio
+---
+- launchApp:
+    clearState: true
+- tapOn: "Settings"
+- assertVisible: "Text size"
+- tapOn: "Extra large"
+- assertVisible: "The kettle clicked off, and the morning finally felt like mine."
+- tapOn: "Dark"
+- tapOn: "Back"
+- assertVisible: "Today"

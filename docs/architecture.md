@@ -68,7 +68,7 @@ src/
     editor/            TenTap editor, native toolbar, tokens → CSS, content helpers, native preview
     pager/             DayPager (3-page window)
     days-list/         list rows, month headers, range computation
-    settings/          settings UI + usePreferences
+    settings/          preferences (theme, font scale) and the segmented control
     backup/            export/import zip, conflict detection
   components/          shared UI with no feature logic (ConfirmDialog)
   db/

@@ -48,7 +48,14 @@
     "exportCaption": "A .zip of plain-text pages. Not encrypted — keep it somewhere safe.",
     "import": "Import backup",
     "importCaption": "Restore pages from a Folio .zip",
-    "version": "Version {{version}}"
+    "version": "Version {{version}}",
+    "textSizeSmall": "Small",
+    "textSizeMedium": "Medium",
+    "textSizeLarge": "Large",
+    "textSizeExtraLarge": "Extra large",
+    "textSizeGlyph": "Aa",
+    "textSizePreview": "The kettle clicked off, and the morning finally felt like mine.",
+    "appName": "Folio"
   },
   "debug": {
     "showJson": "Show stored JSON",
