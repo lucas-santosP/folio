@@ -262,3 +262,10 @@ export const settingsLayout = {
   },
   footerVersion: { fontFamily: fontFamilies.sans, fontWeight: "500", fontSize: 12 },
 } as const;
+
+export const swipeHint = {
+  bottomOffset: 40,
+  delay: 600,
+  visibleFor: 5000,
+  fadeDuration: 220,
+} as const;

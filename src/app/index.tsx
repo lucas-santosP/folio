@@ -21,6 +21,7 @@ import {
 import { DayHeader } from "@/features/pager/day-header";
 import { DayPager } from "@/features/pager/day-pager";
 import { Paper } from "@/features/pager/paper";
+import { markSwipeHintSeen, SwipeHint, useSwipeHintSeen } from "@/features/pager/swipe-hint";
 import {
   deleteEntry,
   readEarliestReachableDay,
@@ -96,6 +97,8 @@ export default function JournalScreen() {
   const params = useLocalSearchParams<{ date?: string }>();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [pageVersion, setPageVersion] = useState(0);
+  const swipeHintSeen = useSwipeHintSeen();
+  const showSwipeHint = !swipeHintSeen && date === currentDay && !focused && isEmptyContent(stored);
 
   async function flushCurrentPage() {
     if (!editor) {
@@ -110,6 +113,7 @@ export default function JournalScreen() {
   }
 
   function changeDate(next: LocalDate) {
+    markSwipeHintSeen();
     flushCurrentPage().finally(() => {
       editor?.blur();
       setFocused(false);
@@ -232,6 +236,7 @@ export default function JournalScreen() {
           </Pressable>
         )}
       </SafeAreaView>
+      <SwipeHint visible={showSwipeHint} />
       <ConfirmDialog
         visible={confirmingDelete}
         title={t("dialogs.deleteDayTitle")}
