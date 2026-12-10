@@ -14,6 +14,7 @@ import {
   WrittenDayRow,
   type DaysListItem,
 } from "@/features/days-list";
+import { showDayInJournal } from "@/features/pager/journal-date-channel";
 import type { LocalDate } from "@/lib/dates";
 import { iconSize, iconStroke, uiTypography } from "@/theme/tokens";
 
@@ -22,7 +23,11 @@ export default function DaysScreen() {
   const { theme } = useUnistyles();
   const [list] = useState(buildDaysList);
 
-  function openDay(date: LocalDate) {
+  async function openDay(date: LocalDate) {
+    if (await showDayInJournal(date)) {
+      router.back();
+      return;
+    }
     router.dismissTo({ pathname: "/", params: { date } });
   }
 

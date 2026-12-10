@@ -135,7 +135,7 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 2. The editor hook debounces (~800 ms); `features/entries` upserts by `date` and skips the write when the content is unchanged.
 3. Forced flush on: app going to background (`AppState`), day change in the pager (the day only changes after the flush) and opening Days (Days reads entries once on mount, so the Journal flushes before pushing it).
 4. Empty content (`isEmptyContent`) → delete the row.
-5. Days builds its list once per visit (`buildDaysList`): every day from today back to the earliest reachable day, month headers as sticky items, and a title/preview per written day from `entrySummary` (first heading, else first line; preview is the remaining plain text). Tapping a row calls `router.dismissTo` the Journal with `?date=`; the Journal validates the date against its range, clears the param and changes day through the normal flush path.
+5. Days builds its list once per visit (`buildDaysList`): every day from today back to the earliest reachable day, month headers as sticky items, and a title/preview per written day from `entrySummary` (first heading, else first line; preview is the remaining plain text). Tapping a row asks the Journal (still mounted under Days) to switch day through `showDayInJournal`, waits two frames and then goes back, so the old day never shows. No flush runs on that path: the Journal flushed when Days opened, and its WebView is paused while covered. If no Journal is mounted, Days falls back to `router.dismissTo('/?date=')`, which the Journal validates and applies through the normal flush path. Every flush is capped at 500 ms so a paused editor can never block a day change.
 
 ### Deleting a day
 

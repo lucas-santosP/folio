@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
@@ -20,6 +20,7 @@ import {
 } from "@/features/editor";
 import { DayHeader } from "@/features/pager/day-header";
 import { DayPager } from "@/features/pager/day-pager";
+import { registerJournalDateHandler } from "@/features/pager/journal-date-channel";
 import { Paper } from "@/features/pager/paper";
 import { markSwipeHintSeen, SwipeHint, useSwipeHintSeen } from "@/features/pager/swipe-hint";
 import {
@@ -34,6 +35,8 @@ import { addDays, compareLocalDates, isLocalDate, today, type LocalDate } from "
 import { formatFullDate } from "@/lib/format";
 import type { FontScaleKey } from "@/theme/tokens";
 import { radii, uiTypography } from "@/theme/tokens";
+
+const FLUSH_TIMEOUT_MS = 500;
 
 type DebugView = "none" | "json" | "markdown";
 
@@ -112,23 +115,50 @@ export default function JournalScreen() {
     if (!editor) {
       return;
     }
+    const timeout = new Promise<null>((resolve) => {
+      setTimeout(() => resolve(null), FLUSH_TIMEOUT_MS);
+    });
     try {
-      const json = await editor.getJSON();
-      saveEntryContent(date, normalizeContent(json));
+      const json = await Promise.race([editor.getJSON(), timeout]);
+      if (json) {
+        saveEntryContent(date, normalizeContent(json));
+      }
     } catch {
       return;
     }
   }
 
-  function changeDate(next: LocalDate) {
+  function changeDate(next: LocalDate, flush: boolean = true): Promise<void> {
     markSwipeHintSeen();
-    flushCurrentPage().finally(() => {
+    const flushed = flush ? flushCurrentPage() : Promise.resolve();
+    return flushed.finally(() => {
       editor?.blur();
       setFocused(false);
       setDate(next);
       setStored(readEntryContent(next));
     });
   }
+
+  function openRequestedDay(requested: LocalDate): Promise<void> {
+    if (
+      requested === date ||
+      compareLocalDates(requested, earliest) < 0 ||
+      compareLocalDates(requested, currentDay) > 0
+    ) {
+      return Promise.resolve();
+    }
+    return changeDate(requested, false);
+  }
+
+  const openDayRef = useRef<(requested: LocalDate) => Promise<void>>(() => Promise.resolve());
+  useEffect(() => {
+    openDayRef.current = openRequestedDay;
+  });
+
+  useEffect(() => {
+    registerJournalDateHandler((requested) => openDayRef.current(requested));
+    return () => registerJournalDateHandler(null);
+  }, []);
 
   useEffect(() => {
     const requested = params.date;
