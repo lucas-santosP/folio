@@ -24,7 +24,7 @@ type DayPagerProps = {
   latest: LocalDate;
   swipeEnabled: boolean;
   onDateChange: (date: LocalDate) => void;
-  renderPage: (date: LocalDate, isCurrent: boolean) => ReactNode;
+  renderPage: (date: LocalDate, isCurrent: boolean, turnPage: (delta: -1 | 1) => void) => ReactNode;
 };
 
 type PageSlotProps = {
@@ -68,6 +68,22 @@ export function DayPager({
     onDateChange(addDays(date, delta));
   }
 
+  function turnPage(delta: -1 | 1) {
+    const turning = center.get() !== currentIndex * width;
+    if (turning || (delta < 0 && !hasPrevious) || (delta > 0 && !hasNext)) {
+      return;
+    }
+    const target = center.get() + delta * width;
+    center.set(target);
+    position.set(
+      withTiming(target, { duration: TURN_DURATION }, (finished) => {
+        if (finished) {
+          scheduleOnRN(turn, delta);
+        }
+      }),
+    );
+  }
+
   const pan = Gesture.Pan()
     .enabled(swipeEnabled)
     .activeOffsetX([-16, 16])
@@ -108,15 +124,15 @@ export function DayPager({
       <View style={styles.container}>
         {hasPrevious ? (
           <PageSlot key={previousDate} index={currentIndex - 1} width={width} position={position}>
-            {renderPage(previousDate, false)}
+            {renderPage(previousDate, false, turnPage)}
           </PageSlot>
         ) : null}
         <PageSlot key={date} index={currentIndex} width={width} position={position}>
-          {renderPage(date, true)}
+          {renderPage(date, true, turnPage)}
         </PageSlot>
         {hasNext ? (
           <PageSlot key={nextDate} index={currentIndex + 1} width={width} position={position}>
-            {renderPage(nextDate, false)}
+            {renderPage(nextDate, false, turnPage)}
           </PageSlot>
         ) : null}
       </View>

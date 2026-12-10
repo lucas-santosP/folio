@@ -31,7 +31,7 @@ import {
   useEntriesRevision,
 } from "@/features/entries";
 import { useFontScale } from "@/features/settings/preferences";
-import { addDays, compareLocalDates, isLocalDate, today, type LocalDate } from "@/lib/dates";
+import { compareLocalDates, isLocalDate, today, type LocalDate } from "@/lib/dates";
 import { formatFullDate } from "@/lib/format";
 import type { FontScaleKey } from "@/theme/tokens";
 import { radii, uiTypography } from "@/theme/tokens";
@@ -204,15 +204,15 @@ export default function JournalScreen() {
     return day === currentDay ? t("journal.placeholderToday") : t("journal.placeholderPast");
   }
 
-  function renderPage(day: LocalDate, isCurrent: boolean) {
+  function renderPage(day: LocalDate, isCurrent: boolean, turnPage: (delta: -1 | 1) => void) {
     return (
       <View style={styles.page}>
         <DayHeader
           date={day}
           today={currentDay}
           canGoBack={compareLocalDates(day, earliest) > 0}
-          onPrevious={() => changeDate(addDays(day, -1))}
-          onNext={() => changeDate(addDays(day, 1))}
+          onPrevious={() => turnPage(-1)}
+          onNext={() => turnPage(1)}
           onOpenDays={openDays}
           canDelete={hasContent(day, isCurrent)}
           onDelete={requestDelete}

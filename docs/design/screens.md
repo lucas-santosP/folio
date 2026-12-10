@@ -108,6 +108,7 @@ Implementation target: a pre-rendered, seamless noise PNG tile per theme (@1x/@2
 ## Motion
 
 - Day swipe: page slides horizontally with the finger, snaps with a spring (no bounce past today).
+- `‹ ›` arrows: the same horizontal slide as a completed swipe (~220 ms), so both ways of turning a page look alike.
 - Toolbar: fades/slides up with the keyboard.
 - Dialogs: scrim fade + card scale from 0.96, ~180 ms.
 - Swipe hint: fades in after ~600 ms on first use, dismisses on first swipe or after a few seconds.
