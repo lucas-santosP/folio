@@ -231,3 +231,16 @@ export const daysRow = {
   dayColumnWidth: 40,
   emptyRuleDash: "3 4",
 } as const;
+
+export const dialog = {
+  maxWidth: 360,
+  paddingTop: 24,
+  paddingHorizontal: 22,
+  paddingBottom: 14,
+  buttonMinWidth: 88,
+  enterScale: 0.96,
+  enterDuration: 180,
+  shadowOpacity: 0.18,
+  shadowRadius: 24,
+  elevation: 12,
+} as const;

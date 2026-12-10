@@ -6,10 +6,12 @@ import { KeyboardStickyView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native-unistyles";
 
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import {
   ContentPreview,
   DiaryEditor,
   FormattingToolbar,
+  isEmptyContent,
   normalizeContent,
   toMarkdown,
   useDiaryEditor,
@@ -19,9 +21,15 @@ import {
 import { DayHeader } from "@/features/pager/day-header";
 import { DayPager } from "@/features/pager/day-pager";
 import { Paper } from "@/features/pager/paper";
-import { readEarliestReachableDay, readEntryContent, saveEntryContent } from "@/features/entries";
+import {
+  deleteEntry,
+  readEarliestReachableDay,
+  readEntryContent,
+  saveEntryContent,
+} from "@/features/entries";
 import { useFontScale } from "@/features/settings/preferences";
 import { addDays, compareLocalDates, isLocalDate, today, type LocalDate } from "@/lib/dates";
+import { formatFullDate } from "@/lib/format";
 import type { FontScaleKey } from "@/theme/tokens";
 import { radii, uiTypography } from "@/theme/tokens";
 
@@ -86,6 +94,8 @@ export default function JournalScreen() {
   const [debugView, setDebugView] = useState<DebugView>("none");
   const [stored, setStored] = useState(() => readEntryContent(currentDay));
   const params = useLocalSearchParams<{ date?: string }>();
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [pageVersion, setPageVersion] = useState(0);
 
   async function flushCurrentPage() {
     if (!editor) {
@@ -131,6 +141,23 @@ export default function JournalScreen() {
     });
   }
 
+  function requestDelete() {
+    editor?.blur();
+    setConfirmingDelete(true);
+  }
+
+  function confirmDelete() {
+    setConfirmingDelete(false);
+    setFocused(false);
+    setPageVersion((version) => version + 1);
+    deleteEntry(date);
+    setStored("");
+  }
+
+  function hasContent(day: LocalDate, isCurrent: boolean): boolean {
+    return !isEmptyContent(isCurrent ? stored : readEntryContent(day));
+  }
+
   function placeholderFor(day: LocalDate): string {
     return day === currentDay ? t("journal.placeholderToday") : t("journal.placeholderPast");
   }
@@ -145,9 +172,12 @@ export default function JournalScreen() {
           onPrevious={() => changeDate(addDays(day, -1))}
           onNext={() => changeDate(addDays(day, 1))}
           onOpenDays={openDays}
+          canDelete={hasContent(day, isCurrent)}
+          onDelete={requestDelete}
         />
         {isCurrent ? (
           <LivePage
+            key={`${day}-${pageVersion}`}
             day={day}
             placeholder={placeholderFor(day)}
             fontScale={fontScale}
@@ -202,6 +232,16 @@ export default function JournalScreen() {
           </Pressable>
         )}
       </SafeAreaView>
+      <ConfirmDialog
+        visible={confirmingDelete}
+        title={t("dialogs.deleteDayTitle")}
+        body={t("dialogs.deleteDayBody", { date: formatFullDate(date) })}
+        cancelLabel={t("dialogs.cancel")}
+        confirmLabel={t("dialogs.deleteDayConfirm")}
+        tone="danger"
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={confirmDelete}
+      />
       {focused && editor ? (
         <KeyboardStickyView style={styles.toolbarDock}>
           <FormattingToolbar editor={editor} />

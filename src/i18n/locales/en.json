@@ -54,5 +54,11 @@
     "showJson": "Show stored JSON",
     "showMarkdown": "Show Markdown export",
     "hideDebug": "Hide debug"
+  },
+  "dialogs": {
+    "cancel": "Cancel",
+    "deleteDayTitle": "Delete this day?",
+    "deleteDayBody": "Everything written on {{date}} will be erased. This can’t be undone.",
+    "deleteDayConfirm": "Delete"
   }
 }

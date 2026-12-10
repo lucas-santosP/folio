@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react-native";
+import { ChevronLeft, ChevronRight, SlidersHorizontal, Trash2 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -17,6 +17,8 @@ type DayHeaderProps = {
   onPrevious?: () => void;
   onNext?: () => void;
   onOpenDays?: () => void;
+  canDelete?: boolean;
+  onDelete?: () => void;
 };
 
 export function DayHeader({
@@ -26,6 +28,8 @@ export function DayHeader({
   onPrevious,
   onNext,
   onOpenDays,
+  canDelete = false,
+  onDelete,
 }: DayHeaderProps) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
@@ -49,15 +53,26 @@ export function DayHeader({
       ) : null}
       <View style={styles.topRow}>
         <Text style={styles.label(isToday)}>{label}</Text>
-        <Link href="/settings" asChild>
-          <Pressable accessibilityLabel={t("journal.settings")} style={styles.iconButton}>
-            <SlidersHorizontal
-              size={iconSize}
-              strokeWidth={iconStroke}
-              color={theme.colors.inkMuted}
-            />
-          </Pressable>
-        </Link>
+        <View style={styles.actions}>
+          {canDelete ? (
+            <Pressable
+              accessibilityLabel={t("journal.deleteDay")}
+              onPress={onDelete}
+              style={styles.iconButton}
+            >
+              <Trash2 size={iconSize} strokeWidth={iconStroke} color={theme.colors.inkMuted} />
+            </Pressable>
+          ) : null}
+          <Link href="/settings" asChild>
+            <Pressable accessibilityLabel={t("journal.settings")} style={styles.iconButton}>
+              <SlidersHorizontal
+                size={iconSize}
+                strokeWidth={iconStroke}
+                color={theme.colors.inkMuted}
+              />
+            </Pressable>
+          </Link>
+        </View>
       </View>
       <View style={styles.dateRow}>
         <Pressable
@@ -147,6 +162,9 @@ const styles = StyleSheet.create((theme) => ({
     textTransform: "capitalize",
   },
   arrows: {
+    flexDirection: "row",
+  },
+  actions: {
     flexDirection: "row",
   },
   iconButton: {

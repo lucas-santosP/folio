@@ -70,6 +70,7 @@ src/
     days-list/         list rows, month headers, range computation
     settings/          settings UI + usePreferences
     backup/            export/import zip, conflict detection
+  components/          shared UI with no feature logic (ConfirmDialog)
   db/
     schema.ts
     client.ts
@@ -134,6 +135,11 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 3. Forced flush on: app going to background (`AppState`), day change in the pager (the day only changes after the flush) and opening Days (Days reads entries once on mount, so the Journal flushes before pushing it).
 4. Empty content (`isEmptyContent`) → delete the row.
 5. Days builds its list once per visit (`buildDaysList`): every day from today back to the earliest reachable day, month headers as sticky items, and a title/preview per written day from `entrySummary` (first heading, else first line; preview is the remaining plain text). Tapping a row calls `router.dismissTo` the Journal with `?date=`; the Journal validates the date against its range, clears the param and changes day through the normal flush path.
+
+### Deleting a day
+
+1. The trash button shows only when the open day has content (the current page uses the last saved content; neighbours read the database).
+2. Confirming calls `deleteEntry(date)` and remounts the live page with a new key, so the editor reopens empty and no pending debounce from the old editor can write the row back.
 
 ### Day navigation
 
