@@ -37,7 +37,9 @@ Export writes **one JSON file**, `folio-backup-YYYY-MM-DD.json`:
 - `emotion` is optional (added by [0016](0016-emotion-of-the-day-plutchik.md)); unknown keys are dropped. Entries with empty content and no emotion are skipped. If any date already has content, the user is asked once: **Overwrite** or **Cancel**. Import is a single transaction.
 - No readable Markdown copy. `toMarkdown` stays in the editor helpers for debugging and a possible future "export as text".
 
-Native pieces: `expo-file-system` (write/read), `expo-sharing` (share sheet), `expo-document-picker` (pick the file on import). All are Expo SDK modules with New Architecture support.
+Two ways out: **Save to device** picks a folder through the Storage Access Framework (`Directory.pickDirectoryAsync`) and writes the file there; **Share backup** hands it to the share sheet. The share sheet alone was not enough: many Android devices (and the emulator) offer no "save to Files" target in it.
+
+Native pieces: `expo-file-system` (write/read, folder picker), `expo-sharing` (share sheet), `expo-document-picker` (pick the file on import). All are Expo SDK modules with New Architecture support.
 
 ## Consequences
 

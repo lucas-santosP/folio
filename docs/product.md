@@ -82,7 +82,7 @@ Behavior:
 
 - Theme: System / Light / Dark
 - Global font size: S / M / L / XL
-- Export diary (a single JSON backup file, lossless, used by import; see ADR 0015)
+- Export diary: save the backup to a folder on the device, or share it to another app (a single JSON file, lossless, used by import; see ADR 0015)
 - Import backup — if any date already exists, ask once: **Overwrite** or **Cancel** (no merging)
 - About / version
 

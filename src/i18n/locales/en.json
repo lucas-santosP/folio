@@ -60,8 +60,10 @@
     "themeDark": "Dark",
     "textSize": "Text size",
     "backup": "Backup",
-    "export": "Export diary",
-    "exportCaption": "One plain-text file with every page. Not encrypted — keep it somewhere safe.",
+    "saveToDevice": "Save to device",
+    "saveToDeviceCaption": "Pick a folder, like Downloads. One plain-text file with every page. Not encrypted — keep it somewhere safe.",
+    "share": "Share backup",
+    "shareCaption": "Send the file to Drive, email or another app",
     "import": "Import backup",
     "importCaption": "Restore pages from a Folio backup file",
     "version": "Version {{version}}",
@@ -94,6 +96,8 @@
     "importDoneTitle": "Backup restored",
     "importDoneBody_one": "{{count}} page restored.",
     "importDoneBody_other": "{{count}} pages restored.",
+    "savedTitle": "Backup saved",
+    "savedBody": "{{name}} is in the folder you picked.",
     "exportFailedTitle": "Couldn’t export",
     "exportFailedBody": "Something went wrong while preparing the file. Your pages are untouched."
   }

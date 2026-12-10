@@ -8,6 +8,31 @@ export const BACKUP_MAX_BYTES = 50 * 1024 * 1024;
 
 export class BackupTooLargeError extends Error {}
 
+export function backupFileName(): string {
+  return `folio-backup-${today()}.json`;
+}
+
+function isPickerCancel(error: unknown): boolean {
+  const code = (error as { code?: unknown } | null)?.code;
+  const message = error instanceof Error ? error.message : "";
+  return (typeof code === "string" && code.includes("CANCEL")) || /cancel/i.test(message);
+}
+
+export async function saveBackupToDevice(text: string): Promise<string | null> {
+  let directory: Directory;
+  try {
+    directory = await Directory.pickDirectoryAsync();
+  } catch (error) {
+    if (isPickerCancel(error)) {
+      return null;
+    }
+    throw error;
+  }
+  const file = directory.createFile(backupFileName(), "application/json");
+  file.write(text);
+  return file.name;
+}
+
 function backupDirectory(): Directory {
   return new Directory(Paths.cache, "backup");
 }
@@ -18,7 +43,7 @@ export async function shareBackupFile(text: string, dialogTitle: string): Promis
     directory.delete();
   }
   directory.create();
-  const file = new File(directory, `folio-backup-${today()}.json`);
+  const file = new File(directory, backupFileName());
   file.create();
   file.write(text);
   await Sharing.shareAsync(file.uri, {

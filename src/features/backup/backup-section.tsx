@@ -1,4 +1,4 @@
-import { Download, Upload, type LucideIcon } from "lucide-react-native";
+import { FolderDown, Share2, Upload, type LucideIcon } from "lucide-react-native";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
@@ -13,7 +13,12 @@ import {
 } from "@/features/entries";
 import { iconSize, iconStroke, opacity, settingsLayout, uiTypography } from "@/theme/tokens";
 
-import { BackupTooLargeError, pickBackupText, shareBackupFile } from "./backup-files";
+import {
+  BackupTooLargeError,
+  pickBackupText,
+  saveBackupToDevice,
+  shareBackupFile,
+} from "./backup-files";
 import { buildBackup, parseBackup } from "./backup-format";
 
 type BackupDialog =
@@ -21,6 +26,7 @@ type BackupDialog =
   | { kind: "conflict"; rows: BackupRow[]; conflicts: number }
   | { kind: "invalid"; tooLarge: boolean }
   | { kind: "done"; count: number }
+  | { kind: "saved"; name: string }
   | { kind: "exportFailed" };
 
 type BackupRowButtonProps = {
@@ -60,10 +66,24 @@ export function BackupSection() {
     setDialog({ kind: "none" });
   }
 
-  async function exportDiary() {
+  async function saveDiary() {
     setBusy(true);
     try {
-      await shareBackupFile(buildBackup(listBackupRows()), t("settings.export"));
+      const name = await saveBackupToDevice(buildBackup(listBackupRows()));
+      if (name) {
+        setDialog({ kind: "saved", name });
+      }
+    } catch {
+      setDialog({ kind: "exportFailed" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function shareDiary() {
+    setBusy(true);
+    try {
+      await shareBackupFile(buildBackup(listBackupRows()), t("settings.share"));
     } catch {
       setDialog({ kind: "exportFailed" });
     } finally {
@@ -104,15 +124,23 @@ export function BackupSection() {
   return (
     <View>
       <BackupRowButton
-        icon={Upload}
-        title={t("settings.export")}
-        caption={t("settings.exportCaption")}
+        icon={FolderDown}
+        title={t("settings.saveToDevice")}
+        caption={t("settings.saveToDeviceCaption")}
         disabled={busy}
-        onPress={exportDiary}
+        onPress={saveDiary}
       />
       <View style={styles.divider} />
       <BackupRowButton
-        icon={Download}
+        icon={Share2}
+        title={t("settings.share")}
+        caption={t("settings.shareCaption")}
+        disabled={busy}
+        onPress={shareDiary}
+      />
+      <View style={styles.divider} />
+      <BackupRowButton
+        icon={Upload}
         title={t("settings.import")}
         caption={t("settings.importCaption")}
         disabled={busy}
@@ -151,6 +179,15 @@ export function BackupSection() {
         visible={dialog.kind === "done"}
         title={t("dialogs.importDoneTitle")}
         body={t("dialogs.importDoneBody", { count: dialog.kind === "done" ? dialog.count : 0 })}
+        confirmLabel={t("dialogs.ok")}
+        tone="ink"
+        onCancel={closeDialog}
+        onConfirm={closeDialog}
+      />
+      <ConfirmDialog
+        visible={dialog.kind === "saved"}
+        title={t("dialogs.savedTitle")}
+        body={t("dialogs.savedBody", { name: dialog.kind === "saved" ? dialog.name : "" })}
         confirmLabel={t("dialogs.ok")}
         tone="ink"
         onCancel={closeDialog}

@@ -92,8 +92,9 @@ States:
   - Theme: segmented control (System / Light / Dark). Track `track`, radius 12, padding 4; selected segment inverted (`segmentSelected` / `onSegmentSelected`), radius 9, height 44.
   - Text size: segmented control of four "Aa" glyphs sized 14/17/20/24 (S/M/L/XL), accessible names Small/Medium/Large/Extra large. Live preview sentence below at the selected body size.
 - **Backup**
-  - Export diary: icon + title + caption "One plain-text file with every page. Not encrypted — keep it somewhere safe."
-  - Import backup: icon + title + caption "Restore pages from a Folio backup file".
+  - Save to device (`FolderDown`): caption "Pick a folder, like Downloads. One plain-text file with every page. Not encrypted — keep it somewhere safe." Success dialog "Backup saved".
+  - Share backup (`Share2`): caption "Send the file to Drive, email or another app".
+  - Import backup (`Upload`): icon + title + caption "Restore pages from a Folio backup file".
   - Rows min height 56, separated by a hairline (rule at 20%).
 - Footer: "Folio" (serif italic 18) over version (sans 12), muted, centered at the bottom.
 
