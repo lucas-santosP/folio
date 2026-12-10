@@ -57,3 +57,9 @@ export function earliestReachableDay(
   }
   return backfilled;
 }
+
+const EPOCH_DAY = "1970-01-01" as LocalDate;
+
+export function dayIndex(value: LocalDate): number {
+  return daysBetween(EPOCH_DAY, value);
+}

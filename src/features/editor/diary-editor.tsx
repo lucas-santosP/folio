@@ -128,19 +128,21 @@ export function DiaryEditor({ editor, fallback }: DiaryEditorProps) {
   const state = useBridgeState(editor);
   return (
     <View style={styles.container}>
-      <RichText
-        editor={editor}
-        originWhitelist={ALLOWED_URL_PREFIXES.map((prefix) => `${prefix}*`)}
-        onShouldStartLoadWithRequest={isAllowedNavigation}
-        setSupportMultipleWindows={false}
-        allowFileAccess
-        allowFileAccessFromFileURLs
-        allowUniversalAccessFromFileURLs={false}
-        mixedContentMode="never"
-        geolocationEnabled={false}
-        javaScriptCanOpenWindowsAutomatically={false}
-        overScrollMode="never"
-      />
+      <View style={styles.editorLayer(state.isReady)}>
+        <RichText
+          editor={editor}
+          originWhitelist={ALLOWED_URL_PREFIXES.map((prefix) => `${prefix}*`)}
+          onShouldStartLoadWithRequest={isAllowedNavigation}
+          setSupportMultipleWindows={false}
+          allowFileAccess
+          allowFileAccessFromFileURLs
+          allowUniversalAccessFromFileURLs={false}
+          mixedContentMode="never"
+          geolocationEnabled={false}
+          javaScriptCanOpenWindowsAutomatically={false}
+          overScrollMode="never"
+        />
+      </View>
       {state.isReady ? null : (
         <View pointerEvents="none" style={styles.fallback}>
           {fallback}
@@ -158,6 +160,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  editorLayer: (ready: boolean) => ({
+    flex: 1,
+    opacity: ready ? 1 : 0,
+  }),
   fallback: {
     ...StyleSheet.absoluteFillObject,
   },

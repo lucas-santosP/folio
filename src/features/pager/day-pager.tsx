@@ -11,7 +11,7 @@ import Animated, {
 import { StyleSheet } from "react-native-unistyles";
 import { scheduleOnRN } from "react-native-worklets";
 
-import { addDays, compareLocalDates, type LocalDate } from "@/lib/dates";
+import { addDays, compareLocalDates, dayIndex, type LocalDate } from "@/lib/dates";
 
 const SWIPE_DISTANCE_RATIO = 0.25;
 const SWIPE_VELOCITY = 800;
@@ -28,15 +28,15 @@ type DayPagerProps = {
 };
 
 type PageSlotProps = {
-  offset: -1 | 0 | 1;
+  index: number;
   width: number;
-  translateX: SharedValue<number>;
+  position: SharedValue<number>;
   children: ReactNode;
 };
 
-function PageSlot({ offset, width, translateX, children }: PageSlotProps) {
+function PageSlot({ index, width, position, children }: PageSlotProps) {
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.get() + offset * width }],
+    transform: [{ translateX: index * width - position.get() }],
   }));
   return <Animated.View style={[styles.slot, animatedStyle]}>{children}</Animated.View>;
 }
@@ -50,13 +50,19 @@ export function DayPager({
   renderPage,
 }: DayPagerProps) {
   const { width } = useWindowDimensions();
-  const translateX = useSharedValue(0);
+  const currentIndex = dayIndex(date);
+  const position = useSharedValue(currentIndex * width);
+  const center = useSharedValue(currentIndex * width);
   const hasPrevious = compareLocalDates(date, earliest) > 0;
   const hasNext = compareLocalDates(date, latest) < 0;
 
   useLayoutEffect(() => {
-    translateX.set(0);
-  }, [date, translateX]);
+    const target = currentIndex * width;
+    center.set(target);
+    if (position.get() !== target) {
+      position.set(target);
+    }
+  }, [currentIndex, width, center, position]);
 
   function turn(delta: number) {
     onDateChange(addDays(date, delta));
@@ -69,7 +75,8 @@ export function DayPager({
     .onUpdate((event) => {
       const blocked =
         (event.translationX > 0 && !hasPrevious) || (event.translationX < 0 && !hasNext);
-      translateX.set(blocked ? event.translationX * EDGE_RESISTANCE : event.translationX);
+      const drag = blocked ? event.translationX * EDGE_RESISTANCE : event.translationX;
+      position.set(center.get() - drag);
     })
     .onEnd((event) => {
       const threshold = width * SWIPE_DISTANCE_RATIO;
@@ -77,27 +84,20 @@ export function DayPager({
         hasPrevious && (event.translationX > threshold || event.velocityX > SWIPE_VELOCITY);
       const goNext =
         hasNext && (event.translationX < -threshold || event.velocityX < -SWIPE_VELOCITY);
-      if (goPrevious) {
-        translateX.set(
-          withTiming(width, { duration: TURN_DURATION }, (finished) => {
+      if (goPrevious || goNext) {
+        const delta = goPrevious ? -1 : 1;
+        const target = center.get() + delta * width;
+        center.set(target);
+        position.set(
+          withTiming(target, { duration: TURN_DURATION }, (finished) => {
             if (finished) {
-              scheduleOnRN(turn, -1);
+              scheduleOnRN(turn, delta);
             }
           }),
         );
         return;
       }
-      if (goNext) {
-        translateX.set(
-          withTiming(-width, { duration: TURN_DURATION }, (finished) => {
-            if (finished) {
-              scheduleOnRN(turn, 1);
-            }
-          }),
-        );
-        return;
-      }
-      translateX.set(withSpring(0));
+      position.set(withSpring(center.get()));
     });
 
   const previousDate = addDays(date, -1);
@@ -107,15 +107,15 @@ export function DayPager({
     <GestureDetector gesture={pan}>
       <View style={styles.container}>
         {hasPrevious ? (
-          <PageSlot key={previousDate} offset={-1} width={width} translateX={translateX}>
+          <PageSlot key={previousDate} index={currentIndex - 1} width={width} position={position}>
             {renderPage(previousDate, false)}
           </PageSlot>
         ) : null}
-        <PageSlot key={date} offset={0} width={width} translateX={translateX}>
+        <PageSlot key={date} index={currentIndex} width={width} position={position}>
           {renderPage(date, true)}
         </PageSlot>
         {hasNext ? (
-          <PageSlot key={nextDate} offset={1} width={width} translateX={translateX}>
+          <PageSlot key={nextDate} index={currentIndex + 1} width={width} position={position}>
             {renderPage(nextDate, false)}
           </PageSlot>
         ) : null}
