@@ -45,9 +45,9 @@
     "textSize": "Text size",
     "backup": "Backup",
     "export": "Export diary",
-    "exportCaption": "A .zip of plain-text pages. Not encrypted — keep it somewhere safe.",
+    "exportCaption": "One plain-text file with every page. Not encrypted — keep it somewhere safe.",
     "import": "Import backup",
-    "importCaption": "Restore pages from a Folio .zip",
+    "importCaption": "Restore pages from a Folio backup file",
     "version": "Version {{version}}",
     "textSizeSmall": "Small",
     "textSizeMedium": "Medium",
@@ -66,6 +66,19 @@
     "cancel": "Cancel",
     "deleteDayTitle": "Delete this day?",
     "deleteDayBody": "Everything written on {{date}} will be erased. This can’t be undone.",
-    "deleteDayConfirm": "Delete"
+    "deleteDayConfirm": "Delete",
+    "ok": "OK",
+    "overwrite": "Overwrite",
+    "importConflictTitle_one": "Overwrite {{count}} day?",
+    "importConflictTitle_other": "Overwrite {{count}} days?",
+    "importConflictBody": "This backup has pages for days you already wrote. Importing replaces them with the backup’s version.",
+    "importInvalidTitle": "Can’t read this file",
+    "importInvalidBody": "This isn’t a Folio backup, or it’s damaged. Nothing was changed.",
+    "importTooLargeBody": "This file is too large to be a Folio backup. Nothing was changed.",
+    "importDoneTitle": "Backup restored",
+    "importDoneBody_one": "{{count}} page restored.",
+    "importDoneBody_other": "{{count}} pages restored.",
+    "exportFailedTitle": "Couldn’t export",
+    "exportFailedBody": "Something went wrong while preparing the file. Your pages are untouched."
   }
 }

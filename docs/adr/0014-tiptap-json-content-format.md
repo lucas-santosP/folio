@@ -34,7 +34,7 @@ Allowed content (anything else is dropped on save and on import):
 ## Consequences
 
 - Lossless round-trip with the editor; no parser in the save path.
-- Storage is not human-readable. Export compensates: the zip carries the JSON (lossless, used by import) and a Markdown copy per day (readable, for the user).
+- Storage is not human-readable. The backup format is defined in [0015](0015-single-json-backup.md) (single JSON file; the per-day Markdown copy was dropped).
 - `formatVersion` allows migrating stored documents if the schema changes.
 - Content is still a single string column, so E2EE in phase 2 ([0002](0002-cloud-sync-e2ee-firebase.md)) is unaffected.
 

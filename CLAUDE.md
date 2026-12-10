@@ -29,7 +29,8 @@ Not used, on purpose: WebView outside the editor, Tailwind/NativeWind, global st
 
 - One entry per day; future days are unreachable; earliest day is `min(firstOpenDate - BACKFILL_DAYS, oldestEntryDate)`.
 - A page's date is fixed when it is opened; never recompute it on midnight.
-- Autosave is silent. Empty content deletes the row. Delete is hard delete behind confirmation.
+- Autosave is silent. Empty content deletes the row (once the emotion of the day ships, ADR 0016: only when no emotion is set either). Delete is hard delete behind confirmation.
+- Emotion of the day: one of Plutchik's 8 primary emotions, stored as a key, optional. No scores or clinical-sounding insights.
 - Swipe between days is disabled while the editor is focused.
 - Editor formats: bold, italic, Title, Subtitle, bulleted list, numbered list, highlight, text color from the palette. Nothing else (ADR 0014).
 - The editor WebView loads only bundled local content, never remote URLs (ADR 0013).

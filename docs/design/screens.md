@@ -47,6 +47,15 @@ States:
 | Past day, empty     | No ribbon, relative label in muted, `›` enabled, placeholder "Nothing written on this day"                                                            |
 | Delete confirmation | Scrim + centered dialog (see Dialogs). Body names the full date                                                                                       |
 
+## Emotion of the day (design pending)
+
+Requirements for the design round ([ADR 0016](../adr/0016-emotion-of-the-day-plutchik.md)):
+
+- Pick one of 8 emotions (Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation) from the Journal page in one or two taps; change or clear it the same way.
+- Must not compete with writing: the page still opens ready to type, and the picker never opens by itself.
+- A compact marker per emotion that works at Days-row size and in both themes (AA contrast); color alone must not be the only cue (label or glyph for accessibility).
+- Days row: marker next to the day number for days with an emotion; a day with only an emotion shows as a written day without preview text.
+
 ## Days
 
 - Flat paper, no texture.
@@ -66,8 +75,8 @@ States:
   - Theme: segmented control (System / Light / Dark). Track `track`, radius 12, padding 4; selected segment inverted (`segmentSelected` / `onSegmentSelected`), radius 9, height 44.
   - Text size: segmented control of four "Aa" glyphs sized 14/17/20/24 (S/M/L/XL), accessible names Small/Medium/Large/Extra large. Live preview sentence below at the selected body size.
 - **Backup**
-  - Export diary: icon + title + caption "A .zip of plain-text pages. Not encrypted — keep it somewhere safe."
-  - Import backup: icon + title + caption "Restore pages from a Folio .zip".
+  - Export diary: icon + title + caption "One plain-text file with every page. Not encrypted — keep it somewhere safe."
+  - Import backup: icon + title + caption "Restore pages from a Folio backup file".
   - Rows min height 56, separated by a hairline (rule at 20%).
 - Footer: "Folio" (serif italic 18) over version (sans 12), muted, centered at the bottom.
 

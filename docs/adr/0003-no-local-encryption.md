@@ -16,7 +16,7 @@ The goal on the device is only that other apps cannot read the diary. The Androi
 
 - Plain SQLite: full-text search (FTS5) is trivial when it lands.
 - Zero key management in MVP.
-- Exported zips are plaintext; the user decides where they go.
+- Exported backups are plaintext; the user decides where they go.
 
 ## Alternatives rejected
 

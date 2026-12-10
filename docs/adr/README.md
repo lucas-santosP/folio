@@ -20,3 +20,5 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0012](0012-english-default-i18n.md)                | English by default, i18n from day one         | Accepted           |
 | [0013](0013-hybrid-editor-tentap.md)                | Hybrid editor: Tiptap in a WebView via TenTap | Accepted           |
 | [0014](0014-tiptap-json-content-format.md)          | Tiptap JSON as canonical content format       | Accepted           |
+| [0015](0015-single-json-backup.md)                  | Backup as a single JSON file                  | Accepted           |
+| [0016](0016-emotion-of-the-day-plutchik.md)         | Emotion of the day (Plutchik's 8 primaries)   | Accepted           |

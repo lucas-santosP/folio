@@ -8,7 +8,7 @@ type ConfirmDialogProps = {
   visible: boolean;
   title: string;
   body: string;
-  cancelLabel: string;
+  cancelLabel?: string;
   confirmLabel: string;
   tone: "danger" | "ink";
   onCancel: () => void;
@@ -39,16 +39,22 @@ export function ConfirmDialog({
       onRequestClose={onCancel}
     >
       <View style={styles.scrim}>
-        <Pressable accessibilityLabel={cancelLabel} onPress={onCancel} style={styles.backdrop} />
+        <Pressable
+          accessibilityLabel={cancelLabel ?? confirmLabel}
+          onPress={onCancel}
+          style={styles.backdrop}
+        />
         <Animated.View entering={cardEntering} accessibilityRole="alert" style={styles.card}>
           <Text accessibilityRole="header" style={styles.title}>
             {title}
           </Text>
           <Text style={styles.body}>{body}</Text>
           <View style={styles.actions}>
-            <Pressable accessibilityRole="button" onPress={onCancel} style={styles.button}>
-              <Text style={styles.cancelLabel}>{cancelLabel}</Text>
-            </Pressable>
+            {cancelLabel ? (
+              <Pressable accessibilityRole="button" onPress={onCancel} style={styles.button}>
+                <Text style={styles.cancelLabel}>{cancelLabel}</Text>
+              </Pressable>
+            ) : null}
             <Pressable
               accessibilityRole="button"
               onPress={onConfirm}

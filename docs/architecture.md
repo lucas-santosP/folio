@@ -69,7 +69,7 @@ src/
     pager/             DayPager (3-page window)
     days-list/         list rows, month headers, range computation
     settings/          preferences (theme, font scale) and the segmented control
-    backup/            export/import zip, conflict detection
+    backup/            export/import of the single JSON backup, conflict detection
   components/          shared UI with no feature logic (ConfirmDialog)
   db/
     schema.ts
@@ -100,12 +100,13 @@ entries
   date        text    unique        -- LocalDate 'YYYY-MM-DD'
   content       text                -- Tiptap JSON document (ADR 0014)
   formatVersion integer             -- content schema version, starts at 1
+  emotion     text    nullable      -- planned (ADR 0016): one of Plutchik's 8 primary emotion keys
   createdAt   integer               -- epoch ms
   updatedAt   integer               -- epoch ms
 ```
 
-- An entry row exists only when a day has content. A day without a row is an empty day.
-- Clearing all text or deleting the day removes the row (hard delete).
+- An entry row exists only when a day has content (or, once ADR 0016 ships, an emotion). A day without a row is an empty day.
+- Clearing all text removes the row unless an emotion is set; deleting the day removes the row (hard delete).
 - No `deletedAt`: tombstones are a sync-phase-2 concern ([ADR 0002](adr/0002-cloud-sync-e2ee-firebase.md)).
 
 MMKV keys (preferences, read synchronously at boot so the first frame has the right theme):
@@ -150,14 +151,14 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 
 ### Export / import
 
-- Export: per entry `entries/YYYY-MM-DD.json` (lossless, read by import) and `readable/YYYY-MM-DD.md` (Markdown copy, colors dropped), plus `manifest.json` (`{ app: "folio", formatVersion: 1, exportedAt }`), zipped, handed to the Android share sheet / Storage Access Framework.
-- Import: parse the zip, validate the manifest and file names, detect dates that already exist. If any conflict exists, ask once: **Overwrite** or **Cancel**. Import runs in a single transaction.
+- Export: one file, `folio-backup-YYYY-MM-DD.json` (format in [ADR 0015](adr/0015-single-json-backup.md)), written to `cache/backup/` (cleared before each export) and handed to the Android share sheet.
+- Import: pick the file (copied to cache, deleted after reading), parse and validate the envelope, dates and duplicates, normalize every document, detect dates that already have content. If any conflict exists, ask once: **Overwrite** or **Cancel**. Import runs in a single transaction, then signals the Journal to reload its pages.
 
 ## Security and privacy
 
 - **Local:** no encryption at rest. Relies on the Android app sandbox (per-app UID, private internal storage). The database must stay in internal app storage, never external/shared storage. See [ADR 0003](adr/0003-no-local-encryption.md).
 - **Android Auto Backup:** enabled. Backups go to the user's own Google account (end-to-end encrypted with the device screen lock on Android 9+ when a lock is set; behavior can vary by OEM).
-- **Exported zips are plain text.** The export flow should say so in one line.
+- **Exported backups are plain text.** The export flow says so in one line.
 - **Cloud (phase 2):** end-to-end encrypted, the backend only ever sees ciphertext. See [ADR 0002](adr/0002-cloud-sync-e2ee-firebase.md).
 - No analytics, no crash reporting SDKs in MVP. Adding any third-party SDK later requires reviewing what data it collects.
 

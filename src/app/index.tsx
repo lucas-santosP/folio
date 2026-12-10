@@ -27,6 +27,7 @@ import {
   readEarliestReachableDay,
   readEntryContent,
   saveEntryContent,
+  useEntriesRevision,
 } from "@/features/entries";
 import { useFontScale } from "@/features/settings/preferences";
 import { addDays, compareLocalDates, isLocalDate, today, type LocalDate } from "@/lib/dates";
@@ -88,7 +89,7 @@ export default function JournalScreen() {
   const { t } = useTranslation();
   const [fontScale] = useFontScale();
   const [currentDay] = useState(today);
-  const [earliest] = useState(readEarliestReachableDay);
+  const [earliest, setEarliest] = useState(readEarliestReachableDay);
   const [date, setDate] = useState<LocalDate>(currentDay);
   const [focused, setFocused] = useState(false);
   const [editor, setEditor] = useState<DiaryEditorBridge | null>(null);
@@ -97,6 +98,13 @@ export default function JournalScreen() {
   const params = useLocalSearchParams<{ date?: string }>();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [pageVersion, setPageVersion] = useState(0);
+  const revision = useEntriesRevision();
+  const [seenRevision, setSeenRevision] = useState(revision);
+  if (seenRevision !== revision) {
+    setSeenRevision(revision);
+    setStored(readEntryContent(date));
+    setEarliest(readEarliestReachableDay());
+  }
   const swipeHintSeen = useSwipeHintSeen();
   const showSwipeHint = !swipeHintSeen && date === currentDay && !focused && isEmptyContent(stored);
 
@@ -181,7 +189,7 @@ export default function JournalScreen() {
         />
         {isCurrent ? (
           <LivePage
-            key={`${day}-${pageVersion}`}
+            key={`${day}-${pageVersion}-${revision}`}
             day={day}
             placeholder={placeholderFor(day)}
             fontScale={fontScale}

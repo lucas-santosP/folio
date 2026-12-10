@@ -6,6 +6,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
+import { BackupSection } from "@/features/backup";
 import {
   useFontScale,
   useThemePreference,
@@ -106,6 +107,13 @@ export default function SettingsScreen() {
           />
           <Text style={styles.preview(fontScale)}>{t("settings.textSizePreview")}</Text>
         </View>
+        <View style={styles.sectionHeader}>
+          <Text accessibilityRole="header" style={styles.section}>
+            {t("settings.backup")}
+          </Text>
+          <View style={styles.sectionRule} />
+        </View>
+        <BackupSection />
       </ScrollView>
       <View style={styles.footer}>
         <Text style={styles.footerTitle}>{t("settings.appName")}</Text>

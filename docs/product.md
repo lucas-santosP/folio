@@ -69,11 +69,20 @@ Behavior:
 - No custom undo/redo beyond what the editor provides natively.
 - Empty past day placeholder: "Nothing written on this day". Today placeholder: "How was your day?".
 
+### Emotion of the day
+
+- Each day can record **one emotion**: the one that stood out most. Optional, changeable, clearable.
+- The choices are **Plutchik's 8 primary emotions**: Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation ([ADR 0016](adr/0016-emotion-of-the-day-plutchik.md)).
+- A day with only an emotion (no text) still counts as a recorded day.
+- The Days list shows each day's emotion as a small marker.
+- Not a mood tracker: no scores, charts or judgments in MVP.
+- Visual design (picker placement, marker style, colors) is pending a design round.
+
 ### Settings
 
 - Theme: System / Light / Dark
 - Global font size: S / M / L / XL
-- Export diary (`.zip` with a lossless copy for import and a readable Markdown file per day)
+- Export diary (a single JSON backup file, lossless, used by import; see ADR 0015)
 - Import backup — if any date already exists, ask once: **Overwrite** or **Cancel** (no merging)
 - About / version
 
