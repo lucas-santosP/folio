@@ -7,6 +7,7 @@ import {
 } from "@/features/editor";
 import type { BackupRow } from "@/features/entries";
 import { isLocalDate } from "@/lib/dates";
+import { toEmotionKey, type EmotionKey } from "@/lib/emotions";
 
 export const BACKUP_APP = "folio";
 export const BACKUP_VERSION = 1;
@@ -15,6 +16,7 @@ type BackupEntry = {
   date: string;
   formatVersion: number;
   content: ContentDocument;
+  emotion?: EmotionKey;
   createdAt: number;
   updatedAt: number;
 };
@@ -37,6 +39,7 @@ export function buildBackup(rows: BackupRow[], now: Date = new Date()): string {
       date: row.date,
       formatVersion: row.formatVersion,
       content: parseContent(row.content),
+      ...(row.emotion ? { emotion: row.emotion } : {}),
       createdAt: row.createdAt,
       updatedAt: row.updatedAt,
     })),
@@ -85,15 +88,19 @@ export function parseBackup(text: string, now: number = Date.now()): ParsedBacku
     ) {
       return { ok: false };
     }
-    const content = normalizeContent(entry.content);
-    if (isEmptyContent(content)) {
+    const emotion = toEmotionKey(entry.emotion);
+    const normalized = normalizeContent(entry.content);
+    const empty = isEmptyContent(normalized);
+    if (empty && !emotion) {
       continue;
     }
+    const content = empty ? "" : normalized;
     const createdAt = timestampOr(entry.createdAt, now);
     rows.push({
       date: entry.date,
       content,
       formatVersion: CONTENT_FORMAT_VERSION,
+      emotion,
       createdAt,
       updatedAt: timestampOr(entry.updatedAt, createdAt),
     });

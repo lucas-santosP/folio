@@ -4,7 +4,9 @@ import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
+import { EmotionChip } from "@/features/emotions";
 import { daysBetween, type LocalDate } from "@/lib/dates";
+import type { EmotionKey } from "@/lib/emotions";
 import { formatDayParts } from "@/lib/format";
 import { Ribbon } from "./ribbon";
 
@@ -19,6 +21,8 @@ type DayHeaderProps = {
   onOpenDays?: () => void;
   canDelete?: boolean;
   onDelete?: () => void;
+  emotion?: EmotionKey | null;
+  onPickEmotion?: () => void;
 };
 
 export function DayHeader({
@@ -30,6 +34,8 @@ export function DayHeader({
   onOpenDays,
   canDelete = false,
   onDelete,
+  emotion = null,
+  onPickEmotion,
 }: DayHeaderProps) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
@@ -54,6 +60,7 @@ export function DayHeader({
       <View style={styles.topRow}>
         <Text style={styles.label(isToday)}>{label}</Text>
         <View style={styles.actions}>
+          <EmotionChip emotion={emotion} onPress={onPickEmotion} />
           {canDelete ? (
             <Pressable
               accessibilityLabel={t("journal.deleteDay")}
@@ -166,6 +173,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   actions: {
     flexDirection: "row",
+    alignItems: "center",
   },
   iconButton: {
     width: theme.spacing.touchTarget,

@@ -18,6 +18,7 @@ import {
   useEditorFocus,
   type DiaryEditorBridge,
 } from "@/features/editor";
+import { EmotionPicker } from "@/features/emotions";
 import { DayHeader } from "@/features/pager/day-header";
 import { DayPager } from "@/features/pager/day-pager";
 import { registerJournalDateHandler } from "@/features/pager/journal-date-channel";
@@ -27,11 +28,14 @@ import {
   deleteEntry,
   readEarliestReachableDay,
   readEntryContent,
+  readEntryEmotion,
   saveEntryContent,
+  saveEntryEmotion,
   useEntriesRevision,
 } from "@/features/entries";
 import { useFontScale } from "@/features/settings/preferences";
 import { compareLocalDates, isLocalDate, today, type LocalDate } from "@/lib/dates";
+import type { EmotionKey } from "@/lib/emotions";
 import { formatFullDate } from "@/lib/format";
 import type { FontScaleKey } from "@/theme/tokens";
 import { radii, uiTypography } from "@/theme/tokens";
@@ -98,6 +102,8 @@ export default function JournalScreen() {
   const [editor, setEditor] = useState<DiaryEditorBridge | null>(null);
   const [debugView, setDebugView] = useState<DebugView>("none");
   const [stored, setStored] = useState(() => readEntryContent(currentDay));
+  const [emotion, setEmotion] = useState<EmotionKey | null>(() => readEntryEmotion(currentDay));
+  const [pickingEmotion, setPickingEmotion] = useState(false);
   const params = useLocalSearchParams<{ date?: string }>();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [pageVersion, setPageVersion] = useState(0);
@@ -106,6 +112,7 @@ export default function JournalScreen() {
   if (seenRevision !== revision) {
     setSeenRevision(revision);
     setStored(readEntryContent(date));
+    setEmotion(readEntryEmotion(date));
     setEarliest(readEarliestReachableDay());
   }
   const swipeHintSeen = useSwipeHintSeen();
@@ -136,6 +143,7 @@ export default function JournalScreen() {
       setFocused(false);
       setDate(next);
       setStored(readEntryContent(next));
+      setEmotion(readEntryEmotion(next));
     });
   }
 
@@ -194,10 +202,26 @@ export default function JournalScreen() {
     setPageVersion((version) => version + 1);
     deleteEntry(date);
     setStored("");
+    setEmotion(null);
+  }
+
+  function openEmotionPicker() {
+    editor?.blur();
+    setPickingEmotion(true);
+  }
+
+  function chooseEmotion(next: EmotionKey | null) {
+    setPickingEmotion(false);
+    saveEntryEmotion(date, next);
+    setEmotion(next);
   }
 
   function hasContent(day: LocalDate, isCurrent: boolean): boolean {
     return !isEmptyContent(isCurrent ? stored : readEntryContent(day));
+  }
+
+  function emotionFor(day: LocalDate, isCurrent: boolean): EmotionKey | null {
+    return isCurrent ? emotion : readEntryEmotion(day);
   }
 
   function placeholderFor(day: LocalDate): string {
@@ -214,8 +238,10 @@ export default function JournalScreen() {
           onPrevious={() => turnPage(-1)}
           onNext={() => turnPage(1)}
           onOpenDays={openDays}
-          canDelete={hasContent(day, isCurrent)}
+          canDelete={hasContent(day, isCurrent) || emotionFor(day, isCurrent) !== null}
           onDelete={requestDelete}
+          emotion={emotionFor(day, isCurrent)}
+          onPickEmotion={openEmotionPicker}
         />
         {isCurrent ? (
           <LivePage
@@ -284,6 +310,12 @@ export default function JournalScreen() {
         tone="danger"
         onCancel={() => setConfirmingDelete(false)}
         onConfirm={confirmDelete}
+      />
+      <EmotionPicker
+        visible={pickingEmotion}
+        selected={emotion}
+        onSelect={chooseEmotion}
+        onClose={() => setPickingEmotion(false)}
       />
       {focused && editor ? (
         <KeyboardStickyView style={styles.toolbarDock}>

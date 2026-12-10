@@ -1,9 +1,12 @@
+import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import Svg, { Line } from "react-native-svg";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
+import { EmotionTag } from "@/features/emotions";
 import { Ribbon } from "@/features/pager/ribbon";
 import type { LocalDate } from "@/lib/dates";
+import type { EmotionKey } from "@/lib/emotions";
 import { formatFullDate, formatMonthYear, formatRowDay } from "@/lib/format";
 import { daysRow, opacity, ribbon, uiTypography } from "@/theme/tokens";
 
@@ -27,15 +30,26 @@ type WrittenDayRowProps = {
   isToday: boolean;
   title: string;
   preview: string;
+  emotion: EmotionKey | null;
   onPress: (date: LocalDate) => void;
 };
 
-export function WrittenDayRow({ date, isToday, title, preview, onPress }: WrittenDayRowProps) {
+export function WrittenDayRow({
+  date,
+  isToday,
+  title,
+  preview,
+  emotion,
+  onPress,
+}: WrittenDayRowProps) {
+  const { t } = useTranslation();
   const parts = formatRowDay(date);
+  const emotionLabel = emotion ? t(`emotions.${emotion}`) : null;
+  const spoken = [formatFullDate(date), emotionLabel, title].filter(Boolean).join(". ");
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${formatFullDate(date)}. ${title}`}
+      accessibilityLabel={spoken}
       onPress={() => onPress(date)}
       style={styles.writtenRow}
     >
@@ -49,9 +63,12 @@ export function WrittenDayRow({ date, isToday, title, preview, onPress }: Writte
         <Text style={styles.rowWeekday}>{parts.weekdayShort}</Text>
       </View>
       <View style={styles.textColumn}>
-        <Text numberOfLines={1} style={styles.rowTitle}>
-          {title}
-        </Text>
+        {emotion ? <EmotionTag emotion={emotion} /> : null}
+        {title.length > 0 ? (
+          <Text numberOfLines={1} style={styles.rowTitle}>
+            {title}
+          </Text>
+        ) : null}
         {preview.length > 0 ? (
           <Text numberOfLines={2} style={styles.rowPreview}>
             {preview}
@@ -150,6 +167,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   textColumn: {
     flex: 1,
+    justifyContent: "center",
     gap: theme.spacing.xxs,
   },
   rowTitle: {

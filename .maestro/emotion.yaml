@@ -1,0 +1,17 @@
+appId: dev.lucassantosp.folio
+---
+- launchApp:
+    clearState: true
+- tapOn: "Set the emotion of the day"
+- assertVisible: "What stood out most?"
+- tapOn: "Anticipation"
+- assertVisible: "Anticipation"
+- stopApp
+- launchApp
+- assertVisible: "Anticipation"
+- tapOn: "Open days list"
+- assertVisible: "Anticipation"
+- back
+- tapOn: "Emotion of the day: Anticipation. Tap to change"
+- tapOn: "Clear"
+- assertVisible: "Set the emotion of the day"

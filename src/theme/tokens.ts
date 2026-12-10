@@ -1,3 +1,5 @@
+import type { EmotionKey } from "@/lib/emotions";
+
 export type ThemeName = "light" | "dark";
 
 export type FontScaleKey = "s" | "m" | "l" | "xl";
@@ -84,6 +86,40 @@ export const textColors: Record<ThemeName, Record<TextColorKey, string>> = {
     plum: "#D6A0CB",
   },
 };
+
+export const emotionColors: Record<ThemeName, Record<EmotionKey, string>> = {
+  light: {
+    joy: "#9A7400",
+    trust: "#5E8526",
+    fear: "#2C7048",
+    surprise: "#20788A",
+    sadness: "#3159A0",
+    disgust: "#77479A",
+    anger: "#B8382A",
+    anticipation: "#B85F14",
+  },
+  dark: {
+    joy: "#E8C547",
+    trust: "#B3D36A",
+    fear: "#6FC28F",
+    surprise: "#6CC6D4",
+    sadness: "#8DAAE6",
+    disgust: "#C49DE2",
+    anger: "#EF8778",
+    anticipation: "#F0A45C",
+  },
+};
+
+export const emotionMarker = {
+  dot: 8,
+  dotLarge: 12,
+  chipHeight: 32,
+  optionHeight: 52,
+  sheetMaxWidth: 480,
+  sheetEnterOffset: 24,
+  selectedBorder: 2,
+  checkSize: 18,
+} as const;
 
 export const fontFamilies = {
   serif: "Newsreader",
@@ -179,6 +215,7 @@ export const uiTypography = {
   },
   dialogBody: { fontFamily: fontFamilies.serif, fontWeight: "400", fontSize: 16, lineHeight: 24 },
   button: { fontFamily: fontFamilies.sans, fontWeight: "600", fontSize: 15 },
+  emotionLabel: { fontFamily: fontFamilies.sans, fontWeight: "600", fontSize: 13 },
   hint: { fontFamily: fontFamilies.sans, fontWeight: "500", fontSize: 14 },
   toolbarGlyph: { fontFamily: fontFamilies.sans, fontWeight: "600", fontSize: 14 },
 } as const;

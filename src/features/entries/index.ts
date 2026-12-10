@@ -9,8 +9,10 @@ export {
   listBackupRows,
   listEntries,
   readEntryContent,
+  readEntryEmotion,
   readExistingDates,
   saveEntryContent,
+  saveEntryEmotion,
   type BackupRow,
   type StoredEntry,
 } from "./repository";

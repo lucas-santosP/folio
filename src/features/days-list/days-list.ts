@@ -1,10 +1,19 @@
 import { entrySummary } from "@/features/editor";
 import { listEntries, readEarliestReachableDay } from "@/features/entries";
 import { addDays, compareLocalDates, today, type LocalDate } from "@/lib/dates";
+import type { EmotionKey } from "@/lib/emotions";
 
 export type DaysListItem =
   | { type: "month"; key: string; month: LocalDate }
-  | { type: "day"; key: string; date: LocalDate; isToday: boolean; title: string; preview: string }
+  | {
+      type: "day";
+      key: string;
+      date: LocalDate;
+      isToday: boolean;
+      title: string;
+      preview: string;
+      emotion: EmotionKey | null;
+    }
   | { type: "emptyDay"; key: string; date: LocalDate; isToday: boolean };
 
 export type DaysList = {
@@ -20,7 +29,9 @@ export function buildDaysList(): DaysList {
   const latest = today();
   const earliest = readEarliestReachableDay();
   const summaries = new Map(
-    listEntries().map((entry) => [entry.date, entrySummary(entry.content)] as const),
+    listEntries().map(
+      (entry) => [entry.date, { ...entrySummary(entry.content), emotion: entry.emotion }] as const,
+    ),
   );
   const items: DaysListItem[] = [];
   const stickyHeaderIndices: number[] = [];

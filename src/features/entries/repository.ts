@@ -4,6 +4,7 @@ import { db } from "@/db/client";
 import { entries } from "@/db/schema";
 import { CONTENT_FORMAT_VERSION, isEmptyContent } from "@/features/editor";
 import { isLocalDate, type LocalDate } from "@/lib/dates";
+import { toEmotionKey, type EmotionKey } from "@/lib/emotions";
 import { uuidv7 } from "@/lib/uuid";
 
 import { notifyEntriesReplaced } from "./entries-events";
@@ -17,19 +18,24 @@ export function readEntryContent(date: LocalDate): string {
   return row?.content ?? "";
 }
 
-export function saveEntryContent(date: LocalDate, content: string): void {
-  if (isEmptyContent(content)) {
-    deleteEntry(date);
-    return;
-  }
-  const existing = db
-    .select({ content: entries.content })
+export function readEntryEmotion(date: LocalDate): EmotionKey | null {
+  const row = db
+    .select({ emotion: entries.emotion })
     .from(entries)
     .where(eq(entries.date, date))
     .get();
-  if (existing?.content === content) {
-    return;
-  }
+  return toEmotionKey(row?.emotion);
+}
+
+function readStoredRow(date: LocalDate) {
+  return db
+    .select({ content: entries.content, emotion: entries.emotion })
+    .from(entries)
+    .where(eq(entries.date, date))
+    .get();
+}
+
+function upsertEntry(date: LocalDate, content: string, emotion: EmotionKey | null): void {
   const now = Date.now();
   db.insert(entries)
     .values({
@@ -37,14 +43,43 @@ export function saveEntryContent(date: LocalDate, content: string): void {
       date,
       content,
       formatVersion: CONTENT_FORMAT_VERSION,
+      emotion,
       createdAt: now,
       updatedAt: now,
     })
     .onConflictDoUpdate({
       target: entries.date,
-      set: { content, formatVersion: CONTENT_FORMAT_VERSION, updatedAt: now },
+      set: { content, formatVersion: CONTENT_FORMAT_VERSION, emotion, updatedAt: now },
     })
     .run();
+}
+
+export function saveEntryContent(date: LocalDate, content: string): void {
+  const existing = readStoredRow(date);
+  const emotion = toEmotionKey(existing?.emotion);
+  const empty = isEmptyContent(content);
+  if (empty && !emotion) {
+    deleteEntry(date);
+    return;
+  }
+  const next = empty ? "" : content;
+  if (existing?.content === next) {
+    return;
+  }
+  upsertEntry(date, next, emotion);
+}
+
+export function saveEntryEmotion(date: LocalDate, emotion: EmotionKey | null): void {
+  const existing = readStoredRow(date);
+  const content = existing && !isEmptyContent(existing.content) ? existing.content : "";
+  if (!emotion && content === "") {
+    deleteEntry(date);
+    return;
+  }
+  if (existing && toEmotionKey(existing.emotion) === emotion) {
+    return;
+  }
+  upsertEntry(date, content, emotion);
 }
 
 export function deleteEntry(date: LocalDate): void {
@@ -68,16 +103,19 @@ export function countEntries(): number {
 export type StoredEntry = {
   date: LocalDate;
   content: string;
+  emotion: EmotionKey | null;
 };
 
 export function listEntries(): StoredEntry[] {
   const rows = db
-    .select({ date: entries.date, content: entries.content })
+    .select({ date: entries.date, content: entries.content, emotion: entries.emotion })
     .from(entries)
     .orderBy(desc(entries.date))
     .all();
   return rows.flatMap((row) =>
-    isLocalDate(row.date) ? [{ date: row.date, content: row.content }] : [],
+    isLocalDate(row.date)
+      ? [{ date: row.date, content: row.content, emotion: toEmotionKey(row.emotion) }]
+      : [],
   );
 }
 
@@ -85,6 +123,7 @@ export type BackupRow = {
   date: LocalDate;
   content: string;
   formatVersion: number;
+  emotion: EmotionKey | null;
   createdAt: number;
   updatedAt: number;
 };
@@ -95,13 +134,16 @@ export function listBackupRows(): BackupRow[] {
       date: entries.date,
       content: entries.content,
       formatVersion: entries.formatVersion,
+      emotion: entries.emotion,
       createdAt: entries.createdAt,
       updatedAt: entries.updatedAt,
     })
     .from(entries)
     .orderBy(entries.date)
     .all();
-  return rows.flatMap((row) => (isLocalDate(row.date) ? [{ ...row, date: row.date }] : []));
+  return rows.flatMap((row) =>
+    isLocalDate(row.date) ? [{ ...row, date: row.date, emotion: toEmotionKey(row.emotion) }] : [],
+  );
 }
 
 export function readExistingDates(dates: LocalDate[]): LocalDate[] {
@@ -126,6 +168,7 @@ export function importBackupRows(rows: BackupRow[]): void {
           set: {
             content: row.content,
             formatVersion: row.formatVersion,
+            emotion: row.emotion,
             updatedAt: row.updatedAt,
           },
         })

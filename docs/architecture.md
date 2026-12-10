@@ -100,12 +100,13 @@ entries
   date        text    unique        -- LocalDate 'YYYY-MM-DD'
   content       text                -- Tiptap JSON document (ADR 0014)
   formatVersion integer             -- content schema version, starts at 1
-  emotion     text    nullable      -- planned (ADR 0016): one of Plutchik's 8 primary emotion keys
+  emotion     text    nullable      -- ADR 0016: one of Plutchik's 8 primary emotion keys
   createdAt   integer               -- epoch ms
   updatedAt   integer               -- epoch ms
 ```
 
-- An entry row exists only when a day has content (or, once ADR 0016 ships, an emotion). A day without a row is an empty day.
+- An entry row exists only when a day has content or an emotion. A day without a row is an empty day. An emotion-only row stores `content = ""`.
+- Emotion keys live in `src/lib/emotions.ts` (`EmotionKey`, `emotionPairs`, `toEmotionKey`); unknown values read from the database or a backup become `null`. Writes go through `saveEntryEmotion`.
 - Clearing all text removes the row unless an emotion is set; deleting the day removes the row (hard delete).
 - No `deletedAt`: tombstones are a sync-phase-2 concern ([ADR 0002](adr/0002-cloud-sync-e2ee-firebase.md)).
 

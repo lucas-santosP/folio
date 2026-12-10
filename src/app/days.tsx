@@ -42,6 +42,7 @@ export default function DaysScreen() {
           isToday={item.isToday}
           title={item.title}
           preview={item.preview}
+          emotion={item.emotion}
           onPress={openDay}
         />
       );

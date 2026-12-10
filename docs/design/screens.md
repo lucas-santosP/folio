@@ -47,14 +47,31 @@ States:
 | Past day, empty     | No ribbon, relative label in muted, `›` enabled, placeholder "Nothing written on this day"                                                            |
 | Delete confirmation | Scrim + centered dialog (see Dialogs). Body names the full date                                                                                       |
 
-## Emotion of the day (design pending)
+## Emotion of the day
 
-Requirements for the design round ([ADR 0016](../adr/0016-emotion-of-the-day-plutchik.md)):
+[ADR 0016](../adr/0016-emotion-of-the-day-plutchik.md). Colors in `emotionColors` (tokens), inspired by Plutchik's wheel and tuned per theme: every dot is at least 3:1 against `paper` (graphics contrast), light and dark.
 
-- Pick one of 8 emotions (Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation) from the Journal page in one or two taps; change or clear it the same way.
-- Must not compete with writing: the page still opens ready to type, and the picker never opens by itself.
-- A compact marker per emotion that works at Days-row size and in both themes (AA contrast); color alone must not be the only cue (label or glyph for accessibility).
-- Days row: marker next to the day number for days with an emotion; a day with only an emotion shows as a written day without preview text.
+| Key          | Light     | Dark      |
+| ------------ | --------- | --------- |
+| joy          | `#9A7400` | `#E8C547` |
+| trust        | `#5E8526` | `#B3D36A` |
+| fear         | `#2C7048` | `#6FC28F` |
+| surprise     | `#20788A` | `#6CC6D4` |
+| sadness      | `#3159A0` | `#8DAAE6` |
+| disgust      | `#77479A` | `#C49DE2` |
+| anger        | `#B8382A` | `#EF8778` |
+| anticipation | `#B85F14` | `#F0A45C` |
+
+- **Journal header**: in the top row, left of the delete and Settings buttons.
+  - No emotion: `SmilePlus` icon button (muted), accessible name "Set the emotion of the day".
+  - Emotion set: pill (height 32, `track`, radius pill) with an 8 px dot and the label (sans 13, weight 600, ink). Touch area 44.
+  - Never opens by itself; the page still opens ready to type.
+- **Picker**: bottom sheet over the scrim, paper card with top radius 18, dialog padding plus the bottom safe-area inset, max width 480, enters with fade + 24 px rise (180 ms).
+  - Title "What stood out most?" (dialog title), caption (sans 13, muted).
+  - 4 rows × 2: each row is an opposite pair (Joy/Sadness, Trust/Disgust, Fear/Anger, Surprise/Anticipation). Option height 52, radius 10, `track`; selected option gets a 2 px `ink` border and a check icon (not inverted, so light dots keep their contrast in dark mode). 12 px dot + label (serif 17, 500). Radio semantics.
+  - One tap selects, saves and closes. Actions: "Clear" (only when set) and "Close".
+- **Days row**: written days with an emotion show a tag above the title: 8 px dot + label (sans 12, muted). Emotion-only days show only the tag. The label is always visible, so color is never the only cue; the row's accessible name includes it.
+- "Delete this day" appears when the day has text or an emotion, and removes both.
 
 ## Days
 

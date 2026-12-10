@@ -5,6 +5,7 @@ export const entries = sqliteTable("entries", {
   date: text("date").notNull().unique(),
   content: text("content").notNull(),
   formatVersion: integer("format_version").notNull().default(1),
+  emotion: text("emotion"),
   createdAt: integer("created_at").notNull(),
   updatedAt: integer("updated_at").notNull(),
 });

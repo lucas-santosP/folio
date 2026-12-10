@@ -13,6 +13,22 @@
     "deleteDay": "Delete this day",
     "settings": "Settings"
   },
+  "emotions": {
+    "joy": "Joy",
+    "trust": "Trust",
+    "fear": "Fear",
+    "surprise": "Surprise",
+    "sadness": "Sadness",
+    "disgust": "Disgust",
+    "anger": "Anger",
+    "anticipation": "Anticipation",
+    "set": "Set the emotion of the day",
+    "current": "Emotion of the day: {{emotion}}. Tap to change",
+    "pickerTitle": "What stood out most?",
+    "pickerCaption": "Pick the emotion that marked this day. Each row pairs opposites.",
+    "clear": "Clear",
+    "close": "Close"
+  },
   "editor": {
     "bold": "Bold",
     "italic": "Italic",

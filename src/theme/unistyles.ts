@@ -2,10 +2,22 @@ import { StyleSheet } from "react-native-unistyles";
 
 import { readThemePreference } from "@/features/settings/preferences";
 
-import { colors, radii, spacing, textColors } from "./tokens";
+import { colors, emotionColors, radii, spacing, textColors } from "./tokens";
 
-const lightTheme = { colors: colors.light, textColors: textColors.light, spacing, radii };
-const darkTheme = { colors: colors.dark, textColors: textColors.dark, spacing, radii };
+const lightTheme = {
+  colors: colors.light,
+  textColors: textColors.light,
+  emotionColors: emotionColors.light,
+  spacing,
+  radii,
+};
+const darkTheme = {
+  colors: colors.dark,
+  textColors: textColors.dark,
+  emotionColors: emotionColors.dark,
+  spacing,
+  radii,
+};
 
 const appThemes = {
   light: lightTheme,

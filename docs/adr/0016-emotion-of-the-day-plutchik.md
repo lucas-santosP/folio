@@ -1,6 +1,6 @@
 # 0016 — Emotion of the day, based on Plutchik's primary emotions
 
-Status: Accepted · 2026-12-10 · UI design pending
+Status: Accepted · 2026-12-10 · Implemented (UI in [screens.md](../design/screens.md#emotion-of-the-day))
 
 ## Context
 

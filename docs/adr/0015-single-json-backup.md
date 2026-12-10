@@ -24,6 +24,7 @@ Export writes **one JSON file**, `folio-backup-YYYY-MM-DD.json`:
       "date": "2026-12-10",
       "formatVersion": 1,
       "content": { "type": "doc", "content": [] },
+      "emotion": "joy",
       "createdAt": 1765371600000,
       "updatedAt": 1765371600000
     }
@@ -33,7 +34,7 @@ Export writes **one JSON file**, `folio-backup-YYYY-MM-DD.json`:
 
 - `content` is the Tiptap document as an object (not a string), produced and consumed only through the editor helpers.
 - Import validates the envelope, every date and duplicates, and runs every document through `normalizeContent`, so unknown nodes, marks and colors are dropped exactly as on save.
-- Entries with empty content are skipped. If any date already has content, the user is asked once: **Overwrite** or **Cancel**. Import is a single transaction.
+- `emotion` is optional (added by [0016](0016-emotion-of-the-day-plutchik.md)); unknown keys are dropped. Entries with empty content and no emotion are skipped. If any date already has content, the user is asked once: **Overwrite** or **Cancel**. Import is a single transaction.
 - No readable Markdown copy. `toMarkdown` stays in the editor helpers for debugging and a possible future "export as text".
 
 Native pieces: `expo-file-system` (write/read), `expo-sharing` (share sheet), `expo-document-picker` (pick the file on import). All are Expo SDK modules with New Architecture support.
