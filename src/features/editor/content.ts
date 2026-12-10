@@ -201,6 +201,27 @@ export function toPlainText(stored: string): string {
     .join("\n");
 }
 
+export type EntrySummary = {
+  title: string;
+  preview: string;
+};
+
+export function entrySummary(stored: string): EntrySummary {
+  const blocks = parseContent(stored).content ?? [];
+  const lines = blockLines(blocks)
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter((line) => line.length > 0);
+  const heading = blocks.find(
+    (node) => node.type === "heading" && inlineText(node.content).trim().length > 0,
+  );
+  const title = heading
+    ? inlineText(heading.content).replace(/\s+/g, " ").trim()
+    : (lines[0] ?? "");
+  const titleIndex = lines.indexOf(title);
+  const rest = titleIndex >= 0 ? lines.filter((line, index) => index !== titleIndex) : lines;
+  return { title, preview: rest.join(" ") };
+}
+
 export function isEmptyContent(stored: string): boolean {
   return toPlainText(stored).trim().length === 0;
 }

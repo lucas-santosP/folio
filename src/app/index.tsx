@@ -1,3 +1,4 @@
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -20,7 +21,7 @@ import { DayPager } from "@/features/pager/day-pager";
 import { Paper } from "@/features/pager/paper";
 import { readEarliestReachableDay, readEntryContent, saveEntryContent } from "@/features/entries";
 import { useFontScale } from "@/features/settings/preferences";
-import { addDays, compareLocalDates, today, type LocalDate } from "@/lib/dates";
+import { addDays, compareLocalDates, isLocalDate, today, type LocalDate } from "@/lib/dates";
 import type { FontScaleKey } from "@/theme/tokens";
 import { radii, uiTypography } from "@/theme/tokens";
 
@@ -84,6 +85,7 @@ export default function JournalScreen() {
   const [editor, setEditor] = useState<DiaryEditorBridge | null>(null);
   const [debugView, setDebugView] = useState<DebugView>("none");
   const [stored, setStored] = useState(() => readEntryContent(currentDay));
+  const params = useLocalSearchParams<{ date?: string }>();
 
   async function flushCurrentPage() {
     if (!editor) {
@@ -106,6 +108,29 @@ export default function JournalScreen() {
     });
   }
 
+  useEffect(() => {
+    const requested = params.date;
+    if (!requested) {
+      return;
+    }
+    router.setParams({ date: undefined });
+    if (
+      isLocalDate(requested) &&
+      requested !== date &&
+      compareLocalDates(requested, earliest) >= 0 &&
+      compareLocalDates(requested, currentDay) <= 0
+    ) {
+      changeDate(requested);
+    }
+  });
+
+  function openDays() {
+    flushCurrentPage().finally(() => {
+      editor?.blur();
+      router.push("/days");
+    });
+  }
+
   function placeholderFor(day: LocalDate): string {
     return day === currentDay ? t("journal.placeholderToday") : t("journal.placeholderPast");
   }
@@ -119,6 +144,7 @@ export default function JournalScreen() {
           canGoBack={compareLocalDates(day, earliest) > 0}
           onPrevious={() => changeDate(addDays(day, -1))}
           onNext={() => changeDate(addDays(day, 1))}
+          onOpenDays={openDays}
         />
         {isCurrent ? (
           <LivePage

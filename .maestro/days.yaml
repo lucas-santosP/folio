@@ -1,0 +1,9 @@
+appId: dev.lucassantosp.folio
+---
+- launchApp:
+    clearState: true
+- tapOn: "Open days list"
+- assertVisible: "Days"
+- assertVisible: "A long page"
+- tapOn: "A long page"
+- assertVisible: "Yesterday"

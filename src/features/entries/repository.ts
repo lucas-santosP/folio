@@ -1,4 +1,4 @@
-import { count, eq, min } from "drizzle-orm";
+import { count, desc, eq, min } from "drizzle-orm";
 
 import { db } from "@/db/client";
 import { entries } from "@/db/schema";
@@ -61,4 +61,20 @@ export function readOldestEntryDate(): LocalDate | null {
 export function countEntries(): number {
   const row = db.select({ total: count() }).from(entries).get();
   return row?.total ?? 0;
+}
+
+export type StoredEntry = {
+  date: LocalDate;
+  content: string;
+};
+
+export function listEntries(): StoredEntry[] {
+  const rows = db
+    .select({ date: entries.date, content: entries.content })
+    .from(entries)
+    .orderBy(desc(entries.date))
+    .all();
+  return rows.flatMap((row) =>
+    isLocalDate(row.date) ? [{ date: row.date, content: row.content }] : [],
+  );
 }

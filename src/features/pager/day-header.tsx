@@ -16,9 +16,17 @@ type DayHeaderProps = {
   canGoBack?: boolean;
   onPrevious?: () => void;
   onNext?: () => void;
+  onOpenDays?: () => void;
 };
 
-export function DayHeader({ date, today, canGoBack = true, onPrevious, onNext }: DayHeaderProps) {
+export function DayHeader({
+  date,
+  today,
+  canGoBack = true,
+  onPrevious,
+  onNext,
+  onOpenDays,
+}: DayHeaderProps) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const isToday = date === today;
@@ -52,15 +60,17 @@ export function DayHeader({ date, today, canGoBack = true, onPrevious, onNext }:
         </Link>
       </View>
       <View style={styles.dateRow}>
-        <Link href="/days" asChild>
-          <Pressable accessibilityLabel={t("journal.openDays")} style={styles.dateButton}>
-            <Text style={styles.dayNumber}>{parts.dayNumber}</Text>
-            <View style={styles.dateColumn}>
-              <Text style={styles.weekday}>{parts.weekday}</Text>
-              <Text style={styles.monthYear}>{parts.monthYear}</Text>
-            </View>
-          </Pressable>
-        </Link>
+        <Pressable
+          accessibilityLabel={t("journal.openDays")}
+          onPress={onOpenDays}
+          style={styles.dateButton}
+        >
+          <Text style={styles.dayNumber}>{parts.dayNumber}</Text>
+          <View style={styles.dateColumn}>
+            <Text style={styles.weekday}>{parts.weekday}</Text>
+            <Text style={styles.monthYear}>{parts.monthYear}</Text>
+          </View>
+        </Pressable>
         <View style={styles.arrows}>
           <Pressable
             accessibilityLabel={t("journal.previousDay")}

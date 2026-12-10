@@ -226,3 +226,8 @@ export const opacity = {
   emptyDayRule: 0.35,
   settingsDivider: 0.2,
 } as const;
+
+export const daysRow = {
+  dayColumnWidth: 40,
+  emptyRuleDash: "3 4",
+} as const;

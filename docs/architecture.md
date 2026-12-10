@@ -48,7 +48,7 @@ Android `applicationId`: `dev.lucassantosp.folio` (immutable after first Play St
 Hard rules:
 
 1. **Screens and features never import `src/db` directly.** All entry access goes through `features/entries` (repository + hooks). This is the seam where cloud sync plugs in later ([ADR 0002](adr/0002-cloud-sync-e2ee-firebase.md)).
-2. **`features/editor` is the only module that imports `@10play/tentap-editor` or `react-native-webview`, and the only one that reads the content JSON.** Everything else treats content as an opaque string and uses the editor helpers (`isEmptyContent`, `toPlainText`, `toMarkdown`, `ContentPreview`). Swapping editor libraries must touch one folder.
+2. **`features/editor` is the only module that imports `@10play/tentap-editor` or `react-native-webview`, and the only one that reads the content JSON.** Everything else treats content as an opaque string and uses the editor helpers (`isEmptyContent`, `toPlainText`, `toMarkdown`, `entrySummary`, `ContentPreview`). Swapping editor libraries must touch one folder.
 3. **Theme values come only from `src/theme`.** No hardcoded colors, font families or sizes in components. The editor CSS is generated from the same tokens.
 4. **Dates are `LocalDate` strings (`YYYY-MM-DD`).** All date math lives in `src/lib/dates.ts`. No `Date` objects cross module boundaries.
 5. **One WebView only: the editor.** No other web content, no remote URLs; hardening rules in [ADR 0013](adr/0013-hybrid-editor-tentap.md).
@@ -131,9 +131,9 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 
 1. The editor signals changes; content is read from the bridge (`getJSON`) on debounce, not on every keystroke, and normalized (`normalizeContent`).
 2. The editor hook debounces (~800 ms); `features/entries` upserts by `date` and skips the write when the content is unchanged.
-3. Forced flush on: app going to background (`AppState`) and day change in the pager (the day only changes after the flush). Opening Days/Settings keeps the Journal mounted, so no flush is needed there.
+3. Forced flush on: app going to background (`AppState`), day change in the pager (the day only changes after the flush) and opening Days (Days reads entries once on mount, so the Journal flushes before pushing it).
 4. Empty content (`isEmptyContent`) → delete the row.
-5. Live queries update the Days list automatically.
+5. Days builds its list once per visit (`buildDaysList`): every day from today back to the earliest reachable day, month headers as sticky items, and a title/preview per written day from `entrySummary` (first heading, else first line; preview is the remaining plain text). Tapping a row calls `router.dismissTo` the Journal with `?date=`; the Journal validates the date against its range, clears the param and changes day through the normal flush path.
 
 ### Day navigation
 

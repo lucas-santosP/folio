@@ -1,5 +1,6 @@
 export {
   CONTENT_FORMAT_VERSION,
+  entrySummary,
   emptyDocument,
   isEmptyContent,
   normalizeContent,
@@ -8,6 +9,7 @@ export {
   toMarkdown,
   toPlainText,
   type ContentDocument,
+  type EntrySummary,
   type ContentNode,
 } from "./content";
 export { ContentPreview } from "./content-preview";
