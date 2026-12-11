@@ -24,4 +24,4 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0016](0016-emotion-of-the-day-plutchik.md)         | Emotion of the day (Plutchik's 8 primaries)   | Accepted           |
 | [0017](0017-shared-day-links.md)                    | Share a day by link, end-to-end encrypted     | Proposed           |
 | [0018](0018-monorepo.md)                            | Monorepo: mobile, web viewer, shared package  | Proposed           |
-| [0019](0019-optional-google-sign-in.md)             | Optional Google sign-in, guest mode stays     | Proposed           |
+| [0019](0019-optional-google-sign-in.md)             | Optional Google sign-in, guest mode stays     | Deferred           |

@@ -35,6 +35,7 @@ The diary is local-first ([0001](0001-local-first-no-backend-mvp.md)) and holds 
 - First backend dependency. Needs: a Firebase project, its web config in the app and viewer, Anonymous Auth enabled, Firestore created in `southamerica-east1`, rules deployed, Hosting site. Until then the share action is hidden (`EXPO_PUBLIC_FIREBASE_*` absent) except against the local emulator.
 - Native dependency `expo-crypto` → dev client rebuild.
 - Privacy: shared text leaves the device, encrypted. Validate with the DPO before release: consent wording, data location, Google as processor (DPA), retention (revoked shares are deleted immediately; consider an automatic expiry).
+- Until Google sign-in ([0019](0019-optional-google-sign-in.md), deferred) exists, the anonymous session lives only on the phone (MMKV, usually restored by Android Auto Backup). If it is lost (reinstall, cleared data, new phone without restore), existing links stay readable but can no longer be updated or revoked from the app. Settings → Shared pages should be emptied before switching phones.
 - A link forwarded by the recipient works for anyone until revoked. Optional expiry is a backlog item.
 
 ## Alternatives rejected
