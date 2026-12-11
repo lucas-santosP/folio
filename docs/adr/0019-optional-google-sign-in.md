@@ -1,6 +1,6 @@
 # 0019 — Optional Google sign-in, guest mode stays
 
-Status: Proposed · 2026-12-10 · Not implemented (needs a Firebase project and OAuth client)
+Status: Deferred · 2026-12-11 · Not implemented. Shared links work without it (anonymous session, [0017](0017-shared-day-links.md)).
 
 Refines the login part of [0002](0002-cloud-sync-e2ee-firebase.md).
 
