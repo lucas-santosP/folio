@@ -244,6 +244,17 @@ export const radii = {
   pill: 999,
 } as const;
 
+export const toolbarLayout = {
+  margin: 10,
+  paddingHorizontal: 6,
+  buttonMaxWidth: 48,
+  swatch: 24,
+  swatchBorder: 2,
+  shadow: "0 6px 20px rgba(0, 0, 0, 0.18)",
+  boldSize: 17,
+  italicSize: 19,
+} as const;
+
 export const ribbon = {
   width: 14,
   height: 70,

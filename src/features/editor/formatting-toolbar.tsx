@@ -11,8 +11,9 @@ import {
   iconStroke,
   radii,
   textColorKeys,
-  uiTypography,
+  toolbarLayout,
   type TextColorKey,
+  uiTypography,
 } from "@/theme/tokens";
 
 import { highlightValue, textColorKeyOf, textColorValue } from "./content";
@@ -189,19 +190,20 @@ export function FormattingToolbar({ editor }: FormattingToolbarProps) {
 
 const styles = StyleSheet.create((theme) => ({
   toolbar: {
-    marginHorizontal: 10,
-    marginBottom: 10,
+    marginHorizontal: toolbarLayout.margin,
+    marginBottom: toolbarLayout.margin,
     paddingVertical: theme.spacing.xs,
-    paddingHorizontal: 6,
+    paddingHorizontal: toolbarLayout.paddingHorizontal,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     borderRadius: radii.toolbar,
     backgroundColor: theme.colors.toolbar,
-    boxShadow: "0 6px 20px rgba(0, 0, 0, 0.18)",
+    boxShadow: toolbarLayout.shadow,
   },
   button: (active: boolean) => ({
-    width: 38,
+    flex: 1,
+    maxWidth: toolbarLayout.buttonMaxWidth,
     height: theme.spacing.touchTarget,
     alignItems: "center",
     justifyContent: "center",
@@ -209,23 +211,23 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: active ? theme.colors.toolbarActive : "transparent",
   }),
   swatch: (color: string, selected: boolean) => ({
-    width: 24,
-    height: 24,
+    width: toolbarLayout.swatch,
+    height: toolbarLayout.swatch,
     borderRadius: radii.pill,
     backgroundColor: color,
-    borderWidth: selected ? 2 : 0,
+    borderWidth: selected ? toolbarLayout.swatchBorder : 0,
     borderColor: theme.colors.onToolbar,
   }),
   glyph: {
     ...uiTypography.toolbarGlyph,
   },
   bold: {
-    fontSize: 17,
+    fontSize: toolbarLayout.boldSize,
   },
   italic: {
     fontFamily: fontFamilies.serif,
     fontWeight: "400",
     fontStyle: "italic",
-    fontSize: 19,
+    fontSize: toolbarLayout.italicSize,
   },
 }));
