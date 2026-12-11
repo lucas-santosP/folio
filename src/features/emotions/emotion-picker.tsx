@@ -55,7 +55,7 @@ export function EmotionPicker({ visible, selected, onSelect, onClose }: EmotionP
                     <Pressable
                       key={emotion}
                       accessibilityRole="radio"
-                      accessibilityState={{ selected: isSelected }}
+                      accessibilityState={{ checked: isSelected }}
                       onPress={() => onSelect(emotion)}
                       style={styles.option(isSelected)}
                     >

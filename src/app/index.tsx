@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { AppState, Pressable, ScrollView, Text, View } from "react-native";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native-unistyles";
@@ -12,7 +12,8 @@ import {
   DiaryEditor,
   FormattingToolbar,
   isEmptyContent,
-  normalizeContent,
+  parseContent,
+  readEditorContent,
   toMarkdown,
   useDiaryEditor,
   useEditorFocus,
@@ -26,6 +27,7 @@ import { Paper } from "@/features/pager/paper";
 import { markSwipeHintSeen, SwipeHint, useSwipeHintSeen } from "@/features/pager/swipe-hint";
 import {
   deleteEntry,
+  readDayRecord,
   readEarliestReachableDay,
   readEntryContent,
   readEntryEmotion,
@@ -40,7 +42,7 @@ import { formatFullDate } from "@/lib/format";
 import type { FontScaleKey } from "@/theme/tokens";
 import { radii, uiTypography } from "@/theme/tokens";
 
-const FLUSH_TIMEOUT_MS = 500;
+const FLUSH_TIMEOUT_MS = 1500;
 
 type DebugView = "none" | "json" | "markdown";
 
@@ -92,10 +94,47 @@ function LivePage({
   );
 }
 
+type NeighbourPageProps = {
+  day: LocalDate;
+  today: LocalDate;
+  canGoBack: boolean;
+  placeholder: string;
+  fontScale: FontScaleKey;
+  turnPage: (delta: -1 | 1) => void;
+  onOpenDays: () => void;
+};
+
+function NeighbourPage({
+  day,
+  today: currentDay,
+  canGoBack,
+  placeholder,
+  fontScale,
+  turnPage,
+  onOpenDays,
+}: NeighbourPageProps) {
+  const [record] = useState(() => readDayRecord(day));
+  return (
+    <View style={styles.page}>
+      <DayHeader
+        date={day}
+        today={currentDay}
+        canGoBack={canGoBack}
+        onPrevious={() => turnPage(-1)}
+        onNext={() => turnPage(1)}
+        onOpenDays={onOpenDays}
+        canDelete={!isEmptyContent(record.content) || record.emotion !== null}
+        emotion={record.emotion}
+      />
+      <ContentPreview content={record.content} placeholder={placeholder} fontScale={fontScale} />
+    </View>
+  );
+}
+
 export default function JournalScreen() {
   const { t } = useTranslation();
   const [fontScale] = useFontScale();
-  const [currentDay] = useState(today);
+  const [currentDay, setCurrentDay] = useState(today);
   const [earliest, setEarliest] = useState(readEarliestReachableDay);
   const [date, setDate] = useState<LocalDate>(currentDay);
   const [focused, setFocused] = useState(false);
@@ -122,18 +161,23 @@ export default function JournalScreen() {
     if (!editor) {
       return;
     }
-    const timeout = new Promise<null>((resolve) => {
-      setTimeout(() => resolve(null), FLUSH_TIMEOUT_MS);
-    });
-    try {
-      const json = await Promise.race([editor.getJSON(), timeout]);
-      if (json) {
-        saveEntryContent(date, normalizeContent(json));
-      }
-    } catch {
-      return;
+    const content = await readEditorContent(editor, FLUSH_TIMEOUT_MS);
+    if (content !== null) {
+      saveEntryContent(date, content);
     }
   }
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
+        const now = today();
+        if (now !== currentDay) {
+          setCurrentDay(now);
+        }
+      }
+    });
+    return () => subscription.remove();
+  }, [currentDay]);
 
   function changeDate(next: LocalDate, flush: boolean = true): Promise<void> {
     markSwipeHintSeen();
@@ -147,18 +191,22 @@ export default function JournalScreen() {
     });
   }
 
-  function openRequestedDay(requested: LocalDate): Promise<void> {
+  function openRequestedDay(requested: LocalDate): Promise<boolean> {
+    if (requested === date) {
+      return Promise.resolve(true);
+    }
     if (
-      requested === date ||
       compareLocalDates(requested, earliest) < 0 ||
       compareLocalDates(requested, currentDay) > 0
     ) {
-      return Promise.resolve();
+      return Promise.resolve(false);
     }
-    return changeDate(requested, false);
+    return changeDate(requested, false).then(() => true);
   }
 
-  const openDayRef = useRef<(requested: LocalDate) => Promise<void>>(() => Promise.resolve());
+  const openDayRef = useRef<(requested: LocalDate) => Promise<boolean>>(() =>
+    Promise.resolve(false),
+  );
   useEffect(() => {
     openDayRef.current = openRequestedDay;
   });
@@ -216,50 +264,49 @@ export default function JournalScreen() {
     setEmotion(next);
   }
 
-  function hasContent(day: LocalDate, isCurrent: boolean): boolean {
-    return !isEmptyContent(isCurrent ? stored : readEntryContent(day));
-  }
-
-  function emotionFor(day: LocalDate, isCurrent: boolean): EmotionKey | null {
-    return isCurrent ? emotion : readEntryEmotion(day);
-  }
-
   function placeholderFor(day: LocalDate): string {
     return day === currentDay ? t("journal.placeholderToday") : t("journal.placeholderPast");
   }
 
   function renderPage(day: LocalDate, isCurrent: boolean, turnPage: (delta: -1 | 1) => void) {
+    const canGoBack = compareLocalDates(day, earliest) > 0;
+    if (!isCurrent) {
+      return (
+        <NeighbourPage
+          key={`${day}-${revision}-${pageVersion}`}
+          day={day}
+          today={currentDay}
+          canGoBack={canGoBack}
+          placeholder={placeholderFor(day)}
+          fontScale={fontScale}
+          turnPage={turnPage}
+          onOpenDays={openDays}
+        />
+      );
+    }
     return (
       <View style={styles.page}>
         <DayHeader
           date={day}
           today={currentDay}
-          canGoBack={compareLocalDates(day, earliest) > 0}
+          canGoBack={canGoBack}
           onPrevious={() => turnPage(-1)}
           onNext={() => turnPage(1)}
           onOpenDays={openDays}
-          canDelete={hasContent(day, isCurrent) || emotionFor(day, isCurrent) !== null}
+          canDelete={!isEmptyContent(stored) || emotion !== null}
           onDelete={requestDelete}
-          emotion={emotionFor(day, isCurrent)}
+          emotion={emotion}
           onPickEmotion={openEmotionPicker}
         />
-        {isCurrent ? (
-          <LivePage
-            key={`${day}-${pageVersion}-${revision}`}
-            day={day}
-            placeholder={placeholderFor(day)}
-            fontScale={fontScale}
-            onEditor={setEditor}
-            onFocusChange={setFocused}
-            onContent={setStored}
-          />
-        ) : (
-          <ContentPreview
-            content={readEntryContent(day)}
-            placeholder={placeholderFor(day)}
-            fontScale={fontScale}
-          />
-        )}
+        <LivePage
+          key={`${day}-${pageVersion}-${revision}`}
+          day={day}
+          placeholder={placeholderFor(day)}
+          fontScale={fontScale}
+          onEditor={setEditor}
+          onFocusChange={setFocused}
+          onContent={setStored}
+        />
       </View>
     );
   }
@@ -283,7 +330,7 @@ export default function JournalScreen() {
           <ScrollView style={styles.debugPanel}>
             <Text style={styles.debugText}>
               {debugView === "json"
-                ? JSON.stringify(JSON.parse(stored || "{}"), null, 1)
+                ? JSON.stringify(parseContent(stored), null, 1)
                 : toMarkdown(stored)}
             </Text>
           </ScrollView>

@@ -31,14 +31,23 @@ type PageSlotProps = {
   index: number;
   width: number;
   position: SharedValue<number>;
+  isCurrent: boolean;
   children: ReactNode;
 };
 
-function PageSlot({ index, width, position, children }: PageSlotProps) {
+function PageSlot({ index, width, position, isCurrent, children }: PageSlotProps) {
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: index * width - position.get() }],
   }));
-  return <Animated.View style={[styles.slot, animatedStyle]}>{children}</Animated.View>;
+  return (
+    <Animated.View
+      importantForAccessibility={isCurrent ? "auto" : "no-hide-descendants"}
+      accessibilityElementsHidden={!isCurrent}
+      style={[styles.slot, animatedStyle]}
+    >
+      {children}
+    </Animated.View>
+  );
 }
 
 export function DayPager({
@@ -123,15 +132,27 @@ export function DayPager({
     <GestureDetector gesture={pan}>
       <View style={styles.container}>
         {hasPrevious ? (
-          <PageSlot key={previousDate} index={currentIndex - 1} width={width} position={position}>
+          <PageSlot
+            key={previousDate}
+            index={currentIndex - 1}
+            width={width}
+            position={position}
+            isCurrent={false}
+          >
             {renderPage(previousDate, false, turnPage)}
           </PageSlot>
         ) : null}
-        <PageSlot key={date} index={currentIndex} width={width} position={position}>
+        <PageSlot key={date} index={currentIndex} width={width} position={position} isCurrent>
           {renderPage(date, true, turnPage)}
         </PageSlot>
         {hasNext ? (
-          <PageSlot key={nextDate} index={currentIndex + 1} width={width} position={position}>
+          <PageSlot
+            key={nextDate}
+            index={currentIndex + 1}
+            width={width}
+            position={position}
+            isCurrent={false}
+          >
             {renderPage(nextDate, false, turnPage)}
           </PageSlot>
         ) : null}

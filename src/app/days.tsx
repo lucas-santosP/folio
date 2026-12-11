@@ -14,6 +14,7 @@ import {
   WrittenDayRow,
   type DaysListItem,
 } from "@/features/days-list";
+import { useEntriesRevision } from "@/features/entries";
 import { showDayInJournal } from "@/features/pager/journal-date-channel";
 import type { LocalDate } from "@/lib/dates";
 import { iconSize, iconStroke, uiTypography } from "@/theme/tokens";
@@ -21,7 +22,13 @@ import { iconSize, iconStroke, uiTypography } from "@/theme/tokens";
 export default function DaysScreen() {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
-  const [list] = useState(buildDaysList);
+  const revision = useEntriesRevision();
+  const [list, setList] = useState(buildDaysList);
+  const [seenRevision, setSeenRevision] = useState(revision);
+  if (seenRevision !== revision) {
+    setSeenRevision(revision);
+    setList(buildDaysList());
+  }
 
   async function openDay(date: LocalDate) {
     if (await showDayInJournal(date)) {
@@ -55,6 +62,7 @@ export default function DaysScreen() {
       <View style={styles.header}>
         <View style={styles.headerRow}>
           <Pressable
+            accessibilityRole="button"
             accessibilityLabel={t("days.back")}
             onPress={() => router.back()}
             style={styles.iconButton}
@@ -62,7 +70,11 @@ export default function DaysScreen() {
             <ArrowLeft size={iconSize} strokeWidth={iconStroke} color={theme.colors.ink} />
           </Pressable>
           <Link href="/settings" asChild>
-            <Pressable accessibilityLabel={t("journal.settings")} style={styles.iconButton}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t("journal.settings")}
+              style={styles.iconButton}
+            >
               <SlidersHorizontal
                 size={iconSize}
                 strokeWidth={iconStroke}

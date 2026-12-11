@@ -39,6 +39,7 @@
     "highlight": "Highlight",
     "color": "Text color",
     "colorNone": "No color",
+    "colorClose": "Close colors",
     "colors": {
       "rust": "Rust",
       "moss": "Moss",

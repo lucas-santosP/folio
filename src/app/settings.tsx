@@ -59,6 +59,7 @@ export default function SettingsScreen() {
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
       <View style={styles.header}>
         <Pressable
+          accessibilityRole="button"
           accessibilityLabel={t("settings.back")}
           onPress={() => router.back()}
           style={styles.iconButton}

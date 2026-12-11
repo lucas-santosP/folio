@@ -19,7 +19,12 @@ export function EmotionChip({ emotion, onPress }: EmotionChipProps) {
 
   if (!emotion) {
     return (
-      <Pressable accessibilityLabel={t("emotions.set")} onPress={onPress} style={styles.iconButton}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("emotions.set")}
+        onPress={onPress}
+        style={styles.iconButton}
+      >
         <SmilePlus size={iconSize} strokeWidth={iconStroke} color={theme.colors.inkMuted} />
       </Pressable>
     );
@@ -28,6 +33,7 @@ export function EmotionChip({ emotion, onPress }: EmotionChipProps) {
   const label = t(`emotions.${emotion}`);
   return (
     <Pressable
+      accessibilityRole="button"
       accessibilityLabel={t("emotions.current", { emotion: label })}
       onPress={onPress}
       style={styles.touchArea}

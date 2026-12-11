@@ -18,6 +18,20 @@ export function readEntryContent(date: LocalDate): string {
   return row?.content ?? "";
 }
 
+export type DayRecord = {
+  content: string;
+  emotion: EmotionKey | null;
+};
+
+export function readDayRecord(date: LocalDate): DayRecord {
+  const row = db
+    .select({ content: entries.content, emotion: entries.emotion })
+    .from(entries)
+    .where(eq(entries.date, date))
+    .get();
+  return { content: row?.content ?? "", emotion: toEmotionKey(row?.emotion) };
+}
+
 export function readEntryEmotion(date: LocalDate): EmotionKey | null {
   const row = db
     .select({ emotion: entries.emotion })

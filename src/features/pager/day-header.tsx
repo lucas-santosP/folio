@@ -63,6 +63,7 @@ export function DayHeader({
           <EmotionChip emotion={emotion} onPress={onPickEmotion} />
           {canDelete ? (
             <Pressable
+              accessibilityRole="button"
               accessibilityLabel={t("journal.deleteDay")}
               onPress={onDelete}
               style={styles.iconButton}
@@ -71,7 +72,11 @@ export function DayHeader({
             </Pressable>
           ) : null}
           <Link href="/settings" asChild>
-            <Pressable accessibilityLabel={t("journal.settings")} style={styles.iconButton}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t("journal.settings")}
+              style={styles.iconButton}
+            >
               <SlidersHorizontal
                 size={iconSize}
                 strokeWidth={iconStroke}
@@ -83,6 +88,7 @@ export function DayHeader({
       </View>
       <View style={styles.dateRow}>
         <Pressable
+          accessibilityRole="button"
           accessibilityLabel={t("journal.openDays")}
           onPress={onOpenDays}
           style={styles.dateButton}
@@ -95,7 +101,9 @@ export function DayHeader({
         </Pressable>
         <View style={styles.arrows}>
           <Pressable
+            accessibilityRole="button"
             accessibilityLabel={t("journal.previousDay")}
+            accessibilityState={{ disabled: !canGoBack }}
             disabled={!canGoBack}
             onPress={onPrevious}
             style={[styles.iconButton, canGoBack ? null : styles.disabled]}
@@ -103,7 +111,9 @@ export function DayHeader({
             <ChevronLeft size={iconSize} strokeWidth={iconStroke} color={theme.colors.ink} />
           </Pressable>
           <Pressable
+            accessibilityRole="button"
             accessibilityLabel={t("journal.nextDay")}
+            accessibilityState={{ disabled: isToday }}
             disabled={isToday}
             onPress={onNext}
             style={[styles.iconButton, isToday ? styles.disabled : null]}

@@ -8,11 +8,13 @@ export {
   importBackupRows,
   listBackupRows,
   listEntries,
+  readDayRecord,
   readEntryContent,
   readEntryEmotion,
   readExistingDates,
   saveEntryContent,
   saveEntryEmotion,
   type BackupRow,
+  type DayRecord,
   type StoredEntry,
 } from "./repository";

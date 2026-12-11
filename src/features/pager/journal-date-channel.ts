@@ -1,6 +1,6 @@
 import type { LocalDate } from "@/lib/dates";
 
-type JournalDateHandler = (date: LocalDate) => Promise<void>;
+type JournalDateHandler = (date: LocalDate) => Promise<boolean>;
 
 let handler: JournalDateHandler | null = null;
 
@@ -18,7 +18,10 @@ export async function showDayInJournal(date: LocalDate): Promise<boolean> {
   if (!handler) {
     return false;
   }
-  await handler(date);
+  const accepted = await handler(date);
+  if (!accepted) {
+    return false;
+  }
   await nextFrame();
   await nextFrame();
   return true;

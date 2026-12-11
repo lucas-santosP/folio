@@ -1,5 +1,5 @@
 import { useBridgeState } from "@10play/tentap-editor";
-import { Baseline, Highlighter, List, ListOrdered, X } from "lucide-react-native";
+import { Baseline, ChevronLeft, Highlighter, List, ListOrdered, X } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
@@ -48,13 +48,22 @@ function ToolbarButton({ label, active, onPress, children }: ToolbarButtonProps)
 type ColorPaletteProps = {
   activeKey: TextColorKey | null;
   onPick: (key: TextColorKey | null) => void;
+  onClose: () => void;
 };
 
-function ColorPalette({ activeKey, onPick }: ColorPaletteProps) {
+function ColorPalette({ activeKey, onPick, onClose }: ColorPaletteProps) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   return (
     <View accessibilityRole="toolbar" style={styles.toolbar}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t("editor.colorClose")}
+        onPress={onClose}
+        style={styles.button(false)}
+      >
+        <ChevronLeft size={iconSize} strokeWidth={iconStroke} color={theme.colors.onToolbar} />
+      </Pressable>
       {textColorKeys.map((key) => (
         <Pressable
           key={key}
@@ -91,6 +100,7 @@ export function FormattingToolbar({ editor }: FormattingToolbarProps) {
     return (
       <ColorPalette
         activeKey={activeColorKey}
+        onClose={() => setPaletteOpen(false)}
         onPick={(key) => {
           if (key) {
             editor.setColor(textColorValue(key));

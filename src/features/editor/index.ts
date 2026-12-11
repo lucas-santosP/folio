@@ -15,6 +15,7 @@ export {
 export { ContentPreview } from "./content-preview";
 export {
   DiaryEditor,
+  readEditorContent,
   useDiaryEditor,
   useEditorFocus,
   type DiaryEditorBridge,

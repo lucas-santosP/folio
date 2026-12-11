@@ -34,6 +34,7 @@ import {
 export type DiaryEditorBridge = EditorBridge;
 
 const CHANGE_DEBOUNCE_MS = 800;
+const BACKGROUND_SAVE_TIMEOUT_MS = 1500;
 const THEME_STYLE_TAG = "folio-theme";
 const ALLOWED_URL_PREFIXES = ["about:blank", "data:", EDITOR_BASE_URL];
 
@@ -106,13 +107,35 @@ export function useDiaryEditor({
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (state) => {
       if (state !== "active") {
-        editor.getJSON().then((latest) => onChangeRef.current?.(normalizeContent(latest)));
+        readEditorContent(editor, BACKGROUND_SAVE_TIMEOUT_MS).then((latest) => {
+          if (latest !== null) {
+            onChangeRef.current?.(latest);
+          }
+        });
       }
     });
     return () => subscription.remove();
   }, [editor]);
 
   return editor;
+}
+
+export async function readEditorContent(
+  editor: DiaryEditorBridge,
+  timeoutMs: number,
+): Promise<string | null> {
+  if (!editor.getEditorState().isReady) {
+    return null;
+  }
+  const timeout = new Promise<null>((resolve) => {
+    setTimeout(() => resolve(null), timeoutMs);
+  });
+  try {
+    const json = await Promise.race([editor.getJSON(), timeout]);
+    return json ? normalizeContent(json) : null;
+  } catch {
+    return null;
+  }
 }
 
 function isAllowedNavigation(request: WebViewNavigation): boolean {

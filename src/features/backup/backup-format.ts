@@ -6,7 +6,7 @@ import {
   type ContentDocument,
 } from "@/features/editor";
 import type { BackupRow } from "@/features/entries";
-import { isLocalDate } from "@/lib/dates";
+import { compareLocalDates, isLocalDate, today } from "@/lib/dates";
 import { toEmotionKey, type EmotionKey } from "@/lib/emotions";
 
 export const BACKUP_APP = "folio";
@@ -71,6 +71,7 @@ export function parseBackup(text: string, now: number = Date.now()): ParsedBacku
     return { ok: false };
   }
 
+  const latestDay = today();
   const rows: BackupRow[] = [];
   const seen = new Set<string>();
   for (const entry of data.entries) {
@@ -87,6 +88,9 @@ export function parseBackup(text: string, now: number = Date.now()): ParsedBacku
       !isRecord(entry.content)
     ) {
       return { ok: false };
+    }
+    if (compareLocalDates(entry.date, latestDay) > 0) {
+      continue;
     }
     const emotion = toEmotionKey(entry.emotion);
     const normalized = normalizeContent(entry.content);
