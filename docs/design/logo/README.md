@@ -4,13 +4,17 @@ Status: **waiting for a choice.** The app still ships the Expo placeholder icon.
 
 ![Proposals](proposals.png)
 
-| Concept        | Idea                                                         |
-| -------------- | ------------------------------------------------------------ |
-| A · Ribbon     | The Journal's bookmark ribbon alone on paper. Quietest.      |
-| B · Monogram   | Serif F (Newsreader Display) with the ribbon on its top bar. |
-| C · Open folio | Two facing pages with the ribbon in the gutter.              |
+Round 2. Round 1 (ribbon alone, serif monogram, open book) was rejected; direction is **closed notebook + ribbon**.
 
-Each folder (`ribbon/`, `monogram/`, `folio/`) holds 1024×1024 PNGs ready for `app.json`:
+| Concept      | Idea                                                                                    |
+| ------------ | --------------------------------------------------------------------------------------- |
+| D · Notebook | Navy cover, darker spine, paper label, yellow ribbon hanging below the cover.           |
+| E · Pages    | Ink cover with the page block visible on the side; navy ribbon coming out of the pages. |
+| F · Line     | Line drawing of the notebook; filled navy ribbon from the top edge past the bottom.     |
+
+Themed (monochrome) icons use the line version for all three, since filled shapes would merge into one silhouette.
+
+Each folder (`notebook/`, `pages/`, `outline/`) holds 1024×1024 PNGs ready for `app.json`:
 
 | File             | Use                                                               |
 | ---------------- | ----------------------------------------------------------------- |
@@ -19,6 +23,6 @@ Each folder (`ribbon/`, `monogram/`, `folio/`) holds 1024×1024 PNGs ready for `
 | `background.png` | `android.adaptiveIcon.backgroundImage` (paper `#F7F4EE`)          |
 | `monochrome.png` | `android.adaptiveIcon.monochromeImage` (Android 13+ themed icons) |
 
-To apply a concept, copy its files over `assets/icon.png`, `assets/android-icon-*.png` and `assets/splash-icon.png`, then rebuild the dev client (icons are native resources).
+To apply a concept, copy its files over `apps/mobile/assets/icon.png`, `apps/mobile/assets/android-icon-*.png` and `apps/mobile/assets/splash-icon.png`, then rebuild the dev client (icons are native resources).
 
 Sources: `marks.js` (shapes and colors from `tokens.ts`), `render.html` (one asset per URL, rendered with headless Chrome at 1024×1024), `index.html` (the comparison sheet). Marks are scaled to 72 % so they stay inside the adaptive-icon safe zone.

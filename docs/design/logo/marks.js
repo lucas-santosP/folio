@@ -7,38 +7,51 @@ function ribbon(x, y, width, height, fill) {
   return `<polygon points="${x},${y} ${x + width},${y} ${x + width},${y + height} ${x + width / 2},${notch} ${x},${y + height}" fill="${fill}"/>`;
 }
 
+const YELLOW = "#E8C547";
+const SPINE = "#24395F";
+
+function lineBook(color, ribbonColor) {
+  return `<rect x="312" y="212" width="400" height="560" rx="40" fill="none" stroke="${color}" stroke-width="26"/>
+    <line x1="392" y1="226" x2="392" y2="758" stroke="${color}" stroke-width="18"/>
+    ${ribbon(596, 212, 70, 660, ribbonColor)}`;
+}
+
 const concepts = {
-  ribbon: {
-    title: "A · Ribbon",
-    note: "The bookmark ribbon from the Journal header, alone on paper. Quietest option.",
+  notebook: {
+    title: "D · Notebook",
+    note: "Closed notebook: navy cover, spine, paper label, yellow ribbon hanging below.",
     mark(color) {
-      const ink = color ?? INK;
-      const nav = color ?? NAVY;
-      return `${ribbon(452, 212, 120, 500, nav)}
-        <rect x="312" y="770" width="400" height="10" rx="5" fill="${ink}" opacity="${color ? 1 : 0.85}"/>`;
+      if (color) {
+        return lineBook(color, color);
+      }
+      return `${ribbon(600, 700, 64, 200, YELLOW)}
+        <rect x="302" y="200" width="420" height="580" rx="38" fill="${NAVY}"/>
+        <rect x="302" y="200" width="70" height="580" rx="20" fill="${SPINE}"/>
+        <rect x="440" y="320" width="200" height="88" rx="10" fill="${PAPER}"/>
+        <rect x="470" y="352" width="140" height="8" rx="4" fill="${INK}" opacity="0.5"/>
+        <rect x="470" y="372" width="96" height="8" rx="4" fill="${INK}" opacity="0.5"/>`;
     },
   },
-  monogram: {
-    title: "B · Monogram",
-    note: "Serif F (Newsreader Display) with the ribbon hanging from its top bar. Most recognisable at small sizes.",
+  pages: {
+    title: "E · Pages",
+    note: "Ink cover with the page block showing on the side; the navy ribbon comes out of the pages.",
     mark(color) {
-      const ink = color ?? INK;
-      const nav = color ?? NAVY;
-      return `<text x="478" y="752" text-anchor="middle" font-family="NewsreaderDisplay" font-weight="500" font-size="620" fill="${ink}">F</text>
-        ${ribbon(618, 268, 64, 300, nav)}`;
+      if (color) {
+        return lineBook(color, color);
+      }
+      return `<rect x="342" y="226" width="404" height="568" rx="30" fill="#FFFDF8" stroke="${INK}" stroke-width="10"/>
+        <line x1="742" y1="270" x2="742" y2="750" stroke="${INK}" stroke-width="4" opacity="0.35"/>
+        <line x1="730" y1="270" x2="730" y2="750" stroke="${INK}" stroke-width="4" opacity="0.35"/>
+        ${ribbon(612, 700, 58, 200, NAVY)}
+        <rect x="290" y="206" width="420" height="568" rx="36" fill="${INK}"/>
+        <rect x="290" y="206" width="56" height="568" rx="20" fill="#000000" opacity="0.35"/>`;
     },
   },
-  folio: {
-    title: "C · Open folio",
-    note: "Two facing pages seen from above with the ribbon in the gutter. Literal reading of the name.",
+  outline: {
+    title: "F · Line",
+    note: "Line drawing of a closed notebook; the filled navy ribbon runs from the top edge past the bottom.",
     mark(color) {
-      const ink = color ?? INK;
-      const nav = color ?? NAVY;
-      const page = color ? "none" : "#FFFDF8";
-      const strokeWidth = 18;
-      return `<path d="M512 330 C 440 290 330 280 250 300 L 250 720 C 330 700 440 710 512 750 Z" fill="${page}" stroke="${ink}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>
-        <path d="M512 330 C 584 290 694 280 774 300 L 774 720 C 694 700 584 710 512 750 Z" fill="${page}" stroke="${ink}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>
-        ${ribbon(490, 330, 44, 300, nav)}`;
+      return lineBook(color ?? INK, color ?? NAVY);
     },
   },
 };
@@ -67,6 +80,7 @@ function svg(concept, variant) {
       .mark()
       .replaceAll(INK, "#ECE7DF")
       .replaceAll(NAVY, "#9DB4E0")
+      .replaceAll(SPINE, "#7088B8")
       .replaceAll("#FFFDF8", "#2E2C29")}</svg>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${PAPER}"/>${entry.mark()}</svg>`;
