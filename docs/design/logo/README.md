@@ -4,6 +4,10 @@ Status: **waiting for a choice.** The app still ships the Expo placeholder icon.
 
 ![Proposals](proposals.png)
 
+Round 3 (current): variations of D, see `proposals-round3.png` — D1 bold ribbon, D2 no label, D3 elastic band, D4 ribbon over the cover. `marks.js` now holds these; the PNG folders below are still from round 2 and are regenerated once a variation is picked.
+
+![Round 3](proposals-round3.png)
+
 Round 2. Round 1 (ribbon alone, serif monogram, open book) was rejected; direction is **closed notebook + ribbon**.
 
 | Concept      | Idea                                                                                    |

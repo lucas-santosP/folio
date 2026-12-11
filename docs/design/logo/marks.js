@@ -16,42 +16,76 @@ function lineBook(color, ribbonColor) {
     ${ribbon(596, 212, 70, 660, ribbonColor)}`;
 }
 
+function notebookCover(options) {
+  const {
+    x = 302,
+    y = 200,
+    width = 420,
+    height = 580,
+    radius = 38,
+    spine = 70,
+    label = true,
+  } = options;
+  const labelMarkup = label
+    ? `<rect x="${x + 138}" y="${y + 120}" width="200" height="88" rx="10" fill="${PAPER}"/>
+       <rect x="${x + 168}" y="${y + 152}" width="140" height="8" rx="4" fill="${INK}" opacity="0.5"/>
+       <rect x="${x + 168}" y="${y + 172}" width="96" height="8" rx="4" fill="${INK}" opacity="0.5"/>`
+    : "";
+  return `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="${NAVY}"/>
+    <rect x="${x}" y="${y}" width="${spine}" height="${height}" rx="${Math.min(radius, 20)}" fill="${SPINE}"/>
+    ${labelMarkup}`;
+}
+
 const concepts = {
   notebook: {
-    title: "D · Notebook",
-    note: "Closed notebook: navy cover, spine, paper label, yellow ribbon hanging below.",
+    title: "D · Notebook (round 2)",
+    note: "Reference: navy cover, spine, paper label, small yellow ribbon below.",
     mark(color) {
       if (color) {
         return lineBook(color, color);
       }
-      return `${ribbon(600, 700, 64, 200, YELLOW)}
-        <rect x="302" y="200" width="420" height="580" rx="38" fill="${NAVY}"/>
-        <rect x="302" y="200" width="70" height="580" rx="20" fill="${SPINE}"/>
-        <rect x="440" y="320" width="200" height="88" rx="10" fill="${PAPER}"/>
-        <rect x="470" y="352" width="140" height="8" rx="4" fill="${INK}" opacity="0.5"/>
-        <rect x="470" y="372" width="96" height="8" rx="4" fill="${INK}" opacity="0.5"/>`;
+      return `${ribbon(600, 700, 64, 200, YELLOW)}${notebookCover({})}`;
     },
   },
-  pages: {
-    title: "E · Pages",
-    note: "Ink cover with the page block showing on the side; the navy ribbon comes out of the pages.",
+  bigRibbon: {
+    title: "D1 · Bold ribbon",
+    note: "Same notebook, ribbon twice as wide and longer, so it reads at 48 px.",
     mark(color) {
       if (color) {
         return lineBook(color, color);
       }
-      return `<rect x="342" y="226" width="404" height="568" rx="30" fill="#FFFDF8" stroke="${INK}" stroke-width="10"/>
-        <line x1="742" y1="270" x2="742" y2="750" stroke="${INK}" stroke-width="4" opacity="0.35"/>
-        <line x1="730" y1="270" x2="730" y2="750" stroke="${INK}" stroke-width="4" opacity="0.35"/>
-        ${ribbon(612, 700, 58, 200, NAVY)}
-        <rect x="290" y="206" width="420" height="568" rx="36" fill="${INK}"/>
-        <rect x="290" y="206" width="56" height="568" rx="20" fill="#000000" opacity="0.35"/>`;
+      return `${ribbon(560, 680, 110, 250, YELLOW)}${notebookCover({})}`;
     },
   },
-  outline: {
-    title: "F · Line",
-    note: "Line drawing of a closed notebook; the filled navy ribbon runs from the top edge past the bottom.",
+  clean: {
+    title: "D2 · No label",
+    note: "Cover without the paper label: flatter, only spine and ribbon.",
     mark(color) {
-      return lineBook(color ?? INK, color ?? NAVY);
+      if (color) {
+        return lineBook(color, color);
+      }
+      return `${ribbon(560, 680, 110, 250, YELLOW)}${notebookCover({ label: false })}`;
+    },
+  },
+  band: {
+    title: "D3 · Elastic band",
+    note: "Notebook with an elastic band on the right and the ribbon below, like a Moleskine.",
+    mark(color) {
+      if (color) {
+        return lineBook(color, color);
+      }
+      return `${ribbon(470, 680, 110, 250, YELLOW)}${notebookCover({ label: false })}
+        <rect x="628" y="200" width="30" height="580" fill="${INK}" opacity="0.55"/>`;
+    },
+  },
+  topRibbon: {
+    title: "D4 · Ribbon over the cover",
+    note: "Ribbon runs down the front of the cover from the top, echoing the Journal header bookmark.",
+    mark(color) {
+      if (color) {
+        return lineBook(color, color);
+      }
+      return `${notebookCover({ label: false })}${ribbon(560, 200, 100, 660, YELLOW)}`;
     },
   },
 };
