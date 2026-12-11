@@ -109,6 +109,13 @@ function svg(concept, variant) {
   if (variant === "monochrome") {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">${entry.mark("#FFFFFF")}</svg>`;
   }
+  if (variant === "darkForeground") {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">${entry
+      .mark()
+      .replaceAll(INK, "#ECE7DF")
+      .replaceAll(NAVY, "#9DB4E0")
+      .replaceAll(SPINE, "#7088B8")}</svg>`;
+  }
   if (variant === "dark") {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="#1C1B1A"/>${entry
       .mark()

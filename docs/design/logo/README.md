@@ -1,6 +1,6 @@
 # Icon proposals
 
-Status: **waiting for a choice.** The app still ships the Expo placeholder icon.
+Status: **D4 chosen (2026-12-11) and applied.** Closed navy notebook with a yellow ribbon running down the cover. Final assets in `final/`; `marks.js` concept `topRibbon`. The sections below keep the history of the rounds.
 
 ![Proposals](proposals.png)
 
