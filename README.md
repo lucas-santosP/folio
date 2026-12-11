@@ -38,6 +38,7 @@ Expo Go is not supported: the app uses native modules and requires a development
 
 ```sh
 bun install
+cd apps/mobile
 bun run android   # builds the dev client and installs it on the emulator/device
 bun run start     # afterwards, just start Metro for the installed dev client
 ```

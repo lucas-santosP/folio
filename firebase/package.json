@@ -1,0 +1,19 @@
+{
+  "name": "@folio/firebase",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "emulators": "firebase emulators:start --project demo-folio",
+    "test": "firebase emulators:exec --project demo-folio --only auth,firestore \"bun test\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@folio/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "firebase-tools": "^15.0.0",
+    "typescript": "~6.0.3"
+  }
+}

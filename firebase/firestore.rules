@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validEnvelope(data) {
+      return data.v == 1
+        && data.iv is string && data.iv.size() == 16 && data.iv.matches('^[A-Za-z0-9_-]+$')
+        && data.ciphertext is string
+        && data.ciphertext.size() > 0
+        && data.ciphertext.size() <= 400000
+        && data.ciphertext.matches('^[A-Za-z0-9_-]+$');
+    }
+
+    match /shares/{shareId} {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if request.auth != null
+        && shareId.size() == 22 && shareId.matches('^[A-Za-z0-9_-]+$')
+        && request.resource.data.keys().hasOnly(['ownerUid', 'v', 'iv', 'ciphertext', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['ownerUid', 'v', 'iv', 'ciphertext', 'createdAt', 'updatedAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && validEnvelope(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['v', 'iv', 'ciphertext', 'updatedAt'])
+        && validEnvelope(request.resource.data)
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

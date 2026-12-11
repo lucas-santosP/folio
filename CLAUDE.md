@@ -4,6 +4,17 @@ Daily diary app, Android-first, React Native + Expo. Read [`docs/product.md`](do
 
 Expo-specific guidance (versioned docs, `expo install`, CNG rules): @AGENTS.md
 
+## Workspaces ([ADR 0018](docs/adr/0018-monorepo.md))
+
+| Path              | What                                                                                                     |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `apps/mobile`     | The Expo app. Every rule below about `src/` refers to `apps/mobile/src`.                                 |
+| `apps/web`        | Shared-day viewer (Vite + React + Tailwind v4). Static, no analytics, `noindex`.                         |
+| `packages/shared` | `@folio/shared`: emotion keys, content types, share envelope (AES-GCM), Firebase REST.                   |
+| `firebase`        | Firestore rules, emulator config, rules tests (`bun run --filter @folio/firebase test`, needs Java 21+). |
+
+Run Expo commands from `apps/mobile` (`cd apps/mobile && bunx expo ...`). Root `bun run lint|typecheck|test|format:check` covers every workspace. Tailwind is allowed only in `apps/web`.
+
 ## Language
 
 Everything is English: UI strings, code, identifiers, comments, docs, commit messages.
@@ -12,7 +23,7 @@ Everything is English: UI strings, code, identifiers, comments, docs, commit mes
 
 Expo (New Architecture, dev build, no Expo Go) · TypeScript strict · Bun · Expo Router · Tiptap via `@10play/tentap-editor` (editor only, in a WebView) · Unistyles 3 · `expo-sqlite` + Drizzle · `react-native-mmkv` · Gesture Handler + Reanimated · FlashList · lucide-react-native · i18next · Maestro.
 
-Not used, on purpose: WebView outside the editor, Tailwind/NativeWind, global state libraries, backend/Firebase (phase 2 only, see ADR 0002), unit test frameworks.
+Not used, on purpose (mobile): WebView outside the editor, Tailwind/NativeWind, global state libraries, the Firebase SDK (shared links talk to Firebase through REST in `@folio/shared`, ADR 0017), unit test frameworks (only `bun test` for `packages/shared` and Firestore rules).
 
 ## Architecture rules
 
