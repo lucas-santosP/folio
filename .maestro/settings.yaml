@@ -1,7 +1,6 @@
 appId: dev.lucassantosp.folio
 ---
-- launchApp:
-    clearState: true
+- runFlow: helpers/launch-fresh.yaml
 - tapOn: "Settings"
 - assertVisible: "Text size"
 - tapOn: "Extra large"

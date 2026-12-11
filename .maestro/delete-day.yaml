@@ -1,7 +1,6 @@
 appId: dev.lucassantosp.folio
 ---
-- launchApp:
-    clearState: true
+- runFlow: helpers/launch-fresh.yaml
 - tapOn: "Delete this day"
 - assertVisible: "Delete this day?"
 - tapOn: "Cancel"

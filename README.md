@@ -57,3 +57,12 @@ bun run start     # afterwards, just start Metro for the installed dev client
 | `bun run doctor`       | `expo-doctor`                                    |
 
 Always add dependencies with `bunx expo install <package>` so versions match the Expo SDK.
+
+## E2E (Maestro)
+
+The flows drive the **dev client**, so Metro must be running on port 8081 (`bun run start`) and exactly one emulator/device must be online (`adb devices`; drop stale entries with `adb disconnect`).
+
+- `helpers/launch-fresh.yaml` clears app data, picks the `:8081` server in the dev launcher, dismisses the dev-menu onboarding and turns off the floating Tools button (it overlaps the Settings icon).
+- `helpers/relaunch.yaml` restarts the app without clearing data (persistence checks).
+- Every flow wipes the app's data on the device. The dev build re-seeds sample pages on an empty database.
+- The first launch after a Metro restart bundles from scratch (~2–3 min); the helpers wait up to 3 min.

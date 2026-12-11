@@ -1,7 +1,6 @@
 appId: dev.lucassantosp.folio
 ---
-- launchApp:
-    clearState: true
+- runFlow: helpers/launch-fresh.yaml
 - tapOn: "Open days list"
 - assertVisible: "Days"
 - assertVisible: "A long page"
