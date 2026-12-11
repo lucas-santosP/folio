@@ -12,3 +12,14 @@ export const entries = sqliteTable("entries", {
 
 export type EntryRow = typeof entries.$inferSelect;
 export type NewEntryRow = typeof entries.$inferInsert;
+
+export const shares = sqliteTable("shares", {
+  date: text("date").primaryKey(),
+  shareId: text("share_id").notNull().unique(),
+  shareKey: text("share_key").notNull(),
+  entryUpdatedAt: integer("entry_updated_at").notNull(),
+  createdAt: integer("created_at").notNull(),
+  updatedAt: integer("updated_at").notNull(),
+});
+
+export type ShareRow = typeof shares.$inferSelect;

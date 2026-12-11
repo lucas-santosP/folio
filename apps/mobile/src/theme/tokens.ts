@@ -270,6 +270,7 @@ export const iconStroke = 1.6;
 
 export const opacity = {
   disabled: 0.25,
+  busy: 0.5,
   monthRule: 0.5,
   emptyDayRule: 0.35,
   settingsDivider: 0.2,

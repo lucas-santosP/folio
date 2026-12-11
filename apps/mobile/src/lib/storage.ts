@@ -9,4 +9,5 @@ export const storageKeys = {
   swipeHintSeen: "swipeHintSeen",
   devSeeded: "devSeeded",
   backupFolder: "backupFolder",
+  shareSession: "shareSession",
 } as const;

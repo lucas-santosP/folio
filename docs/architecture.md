@@ -55,6 +55,8 @@ Hard rules:
 
 ## Folder structure
 
+Monorepo ([ADR 0018](adr/0018-monorepo.md)): the tree below is `apps/mobile/`. Siblings: `apps/web` (shared-day viewer), `packages/shared` (`@folio/shared`), `firebase/` (rules, emulators, rules tests).
+
 ```
 index.ts               entry: configures Unistyles, then loads expo-router
 src/
@@ -70,7 +72,9 @@ src/
     days-list/         list rows, month headers, range computation
     settings/          preferences (theme, font scale) and the segmented control
     backup/            export/import of the single JSON backup, conflict detection
-  components/          shared UI with no feature logic (ConfirmDialog)
+    emotions/          emotion chip, tag, dot and picker (ADR 0016)
+    share/             shared day links: config, anonymous session, shares table, service, sheet, Settings section (ADR 0017)
+  components/          shared UI with no feature logic (ConfirmDialog, BottomSheet)
   db/
     schema.ts
     client.ts
@@ -155,11 +159,20 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 - Export: one file, `folio-backup-YYYY-MM-DD.json` (format in [ADR 0015](adr/0015-single-json-backup.md)). **Save to device** writes it into a folder the user picks (SAF; Android adds " (1)" on a name clash). Android 11+ refuses the root of Download and of internal storage, so the caption suggests a subfolder such as `Download/Folio`. The last folder's URI is kept in MMKV (`backupFolder`) and passed as the picker's initial location. **Share backup** writes it to `cache/backup/` (cleared before each export) and hands it to the share sheet.
 - Import: pick the file (copied to cache, deleted after reading), parse and validate the envelope, dates and duplicates, normalize every document, detect dates that already have content. If any conflict exists, ask once: **Overwrite** or **Cancel**. Import runs in a single transaction, then signals the Journal to reload its pages.
 
+### Sharing a day ([ADR 0017](adr/0017-shared-day-links.md))
+
+- Hidden unless `EXPO_PUBLIC_FIREBASE_API_KEY`, `EXPO_PUBLIC_FIREBASE_PROJECT_ID` and `EXPO_PUBLIC_SHARE_BASE_URL` are set (`apps/mobile/.env.example`). `EXPO_PUBLIC_FIREBASE_EMULATOR_HOST` points everything at the local emulators.
+- **Create:** flush the page → read the day (content, emotion, `updatedAt`) → random key, iv and share id from `expo-crypto` → AES-256-GCM via `@folio/shared` → anonymous session (sign up once, refresh token kept in MMKV `shareSession`) → Firestore `:commit` with server timestamps → row in the local `shares` table → link `BASE/s/<id>#<key>`.
+- **Update:** same key, new iv, same document. The sheet offers it when the entry's `updatedAt` differs from the one recorded at share time.
+- **Stop:** delete the document (a document already gone counts as success), then the local row. Deleting a day also stops its share, best effort; failures leave the row listed in Settings → Shared pages.
+- All Firebase traffic is REST through `@folio/shared` (no Firebase SDK in the app). The web viewer uses the same package.
+
 ## Security and privacy
 
 - **Local:** no encryption at rest. Relies on the Android app sandbox (per-app UID, private internal storage). The database must stay in internal app storage, never external/shared storage. See [ADR 0003](adr/0003-no-local-encryption.md).
 - **Android Auto Backup:** enabled. Backups go to the user's own Google account (end-to-end encrypted with the device screen lock on Android 9+ when a lock is set; behavior can vary by OEM).
 - **Exported backups are plain text.** The export flow says so in one line.
+- **Shared links:** encrypted on the device; the key travels only in the URL fragment, which browsers do not send to servers. Firestore holds `{ownerUid, v, iv, ciphertext, timestamps}`; rules allow public `get` by id, no `list`, and owner-only writes. Anyone holding the full link can read the page until it is revoked.
 - **Cloud (phase 2):** end-to-end encrypted, the backend only ever sees ciphertext. See [ADR 0002](adr/0002-cloud-sync-e2ee-firebase.md).
 - No analytics, no crash reporting SDKs in MVP. Adding any third-party SDK later requires reviewing what data it collects.
 

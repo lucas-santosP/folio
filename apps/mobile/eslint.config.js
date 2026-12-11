@@ -31,7 +31,7 @@ module.exports = defineConfig([
     },
   },
   {
-    files: ["src/features/entries/**", "src/db/**"],
+    files: ["src/features/entries/**", "src/features/share/share-repository.ts", "src/db/**"],
     rules: {
       "no-restricted-imports": [
         "error",

@@ -26,6 +26,8 @@ The diary is local-first ([0001](0001-local-first-no-backend-mvp.md)) and holds 
   - `update`: owner only, cannot change `ownerUid` or `createdAt`.
   - `delete`: owner only. Revoking deletes the document; the viewer then shows "This page is no longer shared".
 - **Local record:** a `shares` table (date, share id, key, timestamps) so the app can show the link again, detect changes and revoke. Settings lists every shared day with "Stop sharing". Deleting a day also revokes its share (best effort; if offline, the share stays listed in Settings until revoked).
+- **Client:** Firebase is reached through its REST APIs (Identity Toolkit sign-up and token refresh, Firestore `:commit`/`GET`/`DELETE`) from `@folio/shared`, used by the app, the viewer and the rules tests. No Firebase SDK in the app.
+- **Tests:** `@folio/shared` (envelope, base64url) and the Firestore rules (against the emulator) use `bun test`. This is a deliberate, narrow exception to the no-unit-tests rule of [0011](0011-testing-and-builds.md): security rules and crypto are not observable through Maestro.
 - **Viewer:** a static web page (`apps/web`, see [0018](0018-monorepo.md)) that reads the document through the Firestore REST API, decrypts in the browser and renders the Tiptap JSON with plain React elements (no `innerHTML`). `noindex`, no analytics, no cookies, no third-party fonts at runtime.
 
 ## Consequences

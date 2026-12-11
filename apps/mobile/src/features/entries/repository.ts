@@ -21,15 +21,20 @@ export function readEntryContent(date: LocalDate): string {
 export type DayRecord = {
   content: string;
   emotion: EmotionKey | null;
+  updatedAt: number | null;
 };
 
 export function readDayRecord(date: LocalDate): DayRecord {
   const row = db
-    .select({ content: entries.content, emotion: entries.emotion })
+    .select({ content: entries.content, emotion: entries.emotion, updatedAt: entries.updatedAt })
     .from(entries)
     .where(eq(entries.date, date))
     .get();
-  return { content: row?.content ?? "", emotion: toEmotionKey(row?.emotion) };
+  return {
+    content: row?.content ?? "",
+    emotion: toEmotionKey(row?.emotion),
+    updatedAt: row?.updatedAt ?? null,
+  };
 }
 
 export function readEntryEmotion(date: LocalDate): EmotionKey | null {

@@ -1,0 +1,19 @@
+# Needs the Firebase emulators (bun run --filter @folio/firebase emulators)
+# and apps/mobile/.env.local pointing at them (see .env.example).
+appId: dev.lucassantosp.folio
+---
+- runFlow: ../helpers/launch-fresh.yaml
+- tapOn: "Share this day"
+- assertVisible: "Create link"
+- tapOn: "Create link"
+- extendedWaitUntil:
+    visible: "This day is shared"
+    timeout: 20000
+- assertVisible: ".*/s/.*#.*"
+- tapOn: "Close"
+- assertVisible: "Shared. Manage link"
+- tapOn: "Shared. Manage link"
+- tapOn: "Stop sharing"
+- extendedWaitUntil:
+    visible: "Create link"
+    timeout: 20000

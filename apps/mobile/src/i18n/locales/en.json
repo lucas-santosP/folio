@@ -29,6 +29,26 @@
     "clear": "Clear",
     "close": "Close"
   },
+  "share": {
+    "open": "Share this day",
+    "openShared": "Shared. Manage link",
+    "title": "Share this day",
+    "body": "Creates a private link to this page as it is now. Anyone with the link can read it, so send it only to someone you trust. The page is encrypted on this phone before it leaves; the server can’t read it.",
+    "sharedTitle": "This day is shared",
+    "sharedBody": "Anyone with this link can read the page. Stop sharing and the link stops working right away.",
+    "create": "Create link",
+    "creating": "Creating link…",
+    "send": "Send link",
+    "update": "Update shared page",
+    "outdated": "You changed this day after sharing it. The link still shows the older version.",
+    "stop": "Stop sharing",
+    "close": "Close",
+    "failed": "Couldn’t reach the server. Check your connection and try again.",
+    "empty": "Write something or pick an emotion before sharing this day.",
+    "settingsSection": "Shared pages",
+    "settingsEmpty": "No day is shared.",
+    "settingsStop": "Stop sharing {{date}}"
+  },
   "editor": {
     "bold": "Bold",
     "italic": "Italic",

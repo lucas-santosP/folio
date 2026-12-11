@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { ChevronLeft, ChevronRight, SlidersHorizontal, Trash2 } from "lucide-react-native";
+import { ChevronLeft, ChevronRight, Link2, SlidersHorizontal, Trash2 } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -23,6 +23,9 @@ type DayHeaderProps = {
   onDelete?: () => void;
   emotion?: EmotionKey | null;
   onPickEmotion?: () => void;
+  canShare?: boolean;
+  isShared?: boolean;
+  onShare?: () => void;
 };
 
 export function DayHeader({
@@ -36,6 +39,9 @@ export function DayHeader({
   onDelete,
   emotion = null,
   onPickEmotion,
+  canShare = false,
+  isShared = false,
+  onShare,
 }: DayHeaderProps) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
@@ -61,6 +67,20 @@ export function DayHeader({
         <Text style={styles.label(isToday)}>{label}</Text>
         <View style={styles.actions}>
           <EmotionChip emotion={emotion} onPress={onPickEmotion} />
+          {canShare ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={isShared ? t("share.openShared") : t("share.open")}
+              onPress={onShare}
+              style={styles.iconButton}
+            >
+              <Link2
+                size={iconSize}
+                strokeWidth={iconStroke}
+                color={isShared ? theme.colors.accent : theme.colors.inkMuted}
+              />
+            </Pressable>
+          ) : null}
           {canDelete ? (
             <Pressable
               accessibilityRole="button"

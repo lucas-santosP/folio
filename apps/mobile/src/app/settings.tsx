@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { BackupSection } from "@/features/backup";
+import { SharedPagesSection, isSharingAvailable } from "@/features/share";
 import {
   useFontScale,
   useThemePreference,
@@ -115,6 +116,17 @@ export default function SettingsScreen() {
           <View style={styles.sectionRule} />
         </View>
         <BackupSection />
+        {isSharingAvailable() ? (
+          <>
+            <View style={styles.sectionHeader}>
+              <Text accessibilityRole="header" style={styles.section}>
+                {t("share.settingsSection")}
+              </Text>
+              <View style={styles.sectionRule} />
+            </View>
+            <SharedPagesSection />
+          </>
+        ) : null}
       </ScrollView>
       <View style={styles.footer}>
         <Text style={styles.footerTitle}>{t("settings.appName")}</Text>

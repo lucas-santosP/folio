@@ -36,6 +36,13 @@ import {
   useEntriesRevision,
 } from "@/features/entries";
 import { useFontScale } from "@/features/settings/preferences";
+import {
+  ShareSheet,
+  isSharingAvailable,
+  readDayShare,
+  stopSharingDay,
+  useSharesRevision,
+} from "@/features/share";
 import { compareLocalDates, isLocalDate, today, type LocalDate } from "@/lib/dates";
 import type { EmotionKey } from "@/lib/emotions";
 import { formatFullDate } from "@/lib/format";
@@ -143,6 +150,10 @@ export default function JournalScreen() {
   const [stored, setStored] = useState(() => readEntryContent(currentDay));
   const [emotion, setEmotion] = useState<EmotionKey | null>(() => readEntryEmotion(currentDay));
   const [pickingEmotion, setPickingEmotion] = useState(false);
+  const [sharingOpen, setSharingOpen] = useState(false);
+  useSharesRevision();
+  const sharingAvailable = isSharingAvailable();
+  const isShared = sharingAvailable && readDayShare(date) !== null;
   const params = useLocalSearchParams<{ date?: string }>();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [pageVersion, setPageVersion] = useState(0);
@@ -248,9 +259,19 @@ export default function JournalScreen() {
     setConfirmingDelete(false);
     setFocused(false);
     setPageVersion((version) => version + 1);
+    if (isShared) {
+      stopSharingDay(date).catch(() => undefined);
+    }
     deleteEntry(date);
     setStored("");
     setEmotion(null);
+  }
+
+  function openShareSheet() {
+    flushCurrentPage().finally(() => {
+      editor?.blur();
+      setSharingOpen(true);
+    });
   }
 
   function openEmotionPicker() {
@@ -297,6 +318,9 @@ export default function JournalScreen() {
           onDelete={requestDelete}
           emotion={emotion}
           onPickEmotion={openEmotionPicker}
+          canShare={sharingAvailable && (isShared || !isEmptyContent(stored) || emotion !== null)}
+          isShared={isShared}
+          onShare={openShareSheet}
         />
         <LivePage
           key={`${day}-${pageVersion}-${revision}`}
@@ -358,6 +382,9 @@ export default function JournalScreen() {
         onCancel={() => setConfirmingDelete(false)}
         onConfirm={confirmDelete}
       />
+      {sharingAvailable ? (
+        <ShareSheet date={date} visible={sharingOpen} onClose={() => setSharingOpen(false)} />
+      ) : null}
       <EmotionPicker
         visible={pickingEmotion}
         selected={emotion}
