@@ -4,7 +4,8 @@ import { Pressable, Share, Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import { BottomSheet } from "@/components/bottom-sheet";
-import type { LocalDate } from "@/lib/dates";
+import { toLocalDate, type LocalDate } from "@/lib/dates";
+import { formatFullDate } from "@/lib/format";
 import { dialog, opacity, radii, uiTypography } from "@/theme/tokens";
 
 import {
@@ -82,6 +83,13 @@ export function ShareSheet({ date, visible, onClose }: ShareSheetProps) {
           {share.url}
         </Text>
       ) : null}
+      {share ? (
+        <Text style={styles.expiry}>
+          {t("share.expires", {
+            date: formatFullDate(toLocalDate(new Date(share.record.expiresAt))),
+          })}
+        </Text>
+      ) : null}
       {share?.outdated ? <Text style={styles.note}>{t("share.outdated")}</Text> : null}
       {status === "failed" ? <Text style={styles.error}>{t("share.failed")}</Text> : null}
       {status === "empty" ? <Text style={styles.error}>{t("share.empty")}</Text> : null}
@@ -138,6 +146,10 @@ const styles = StyleSheet.create((theme) => ({
     padding: theme.spacing.md,
     borderRadius: radii.button,
     backgroundColor: theme.colors.track,
+  },
+  expiry: {
+    ...uiTypography.settingCaption,
+    color: theme.colors.inkMuted,
   },
   note: {
     ...uiTypography.settingCaption,

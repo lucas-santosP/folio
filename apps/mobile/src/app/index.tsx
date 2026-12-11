@@ -39,6 +39,7 @@ import { useFontScale } from "@/features/settings/preferences";
 import {
   ShareSheet,
   isSharingAvailable,
+  pruneExpiredShares,
   readDayShare,
   stopSharingDay,
   useSharesRevision,
@@ -221,6 +222,10 @@ export default function JournalScreen() {
   useEffect(() => {
     openDayRef.current = openRequestedDay;
   });
+
+  useEffect(() => {
+    pruneExpiredShares();
+  }, []);
 
   useEffect(() => {
     registerJournalDateHandler((requested) => openDayRef.current(requested));

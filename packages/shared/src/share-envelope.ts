@@ -9,6 +9,7 @@ export const SHARE_KEY_BYTES = 32;
 export const SHARE_IV_BYTES = 12;
 export const SHARE_ID_BYTES = 16;
 export const SHARE_MAX_CIPHERTEXT_CHARS = 400_000;
+export const SHARE_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 
 export type SharePayload = {
   date: string;

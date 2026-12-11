@@ -9,6 +9,7 @@ export type ShareRecord = {
   shareId: string;
   shareKey: string;
   entryUpdatedAt: number;
+  expiresAt: number;
   createdAt: number;
   updatedAt: number;
 };
@@ -43,6 +44,8 @@ export function saveShareRecord(record: ShareRecord): void {
         shareId: record.shareId,
         shareKey: record.shareKey,
         entryUpdatedAt: record.entryUpdatedAt,
+        expiresAt: record.expiresAt,
+        createdAt: record.createdAt,
         updatedAt: record.updatedAt,
       },
     })

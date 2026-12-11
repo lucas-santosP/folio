@@ -164,6 +164,7 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 - Hidden unless `EXPO_PUBLIC_FIREBASE_API_KEY`, `EXPO_PUBLIC_FIREBASE_PROJECT_ID` and `EXPO_PUBLIC_SHARE_BASE_URL` are set (`apps/mobile/.env.example`). `EXPO_PUBLIC_FIREBASE_EMULATOR_HOST` points everything at the local emulators.
 - **Create:** flush the page → read the day (content, emotion, `updatedAt`) → random key, iv and share id from `expo-crypto` → AES-256-GCM via `@folio/shared` → anonymous session (sign up once, refresh token kept in MMKV `shareSession`) → Firestore `:commit` with server timestamps → row in the local `shares` table → link `BASE/s/<id>#<key>`.
 - **Update:** same key, new iv, same document. The sheet offers it when the entry's `updatedAt` differs from the one recorded at share time.
+- **Expiry:** 7 days from creation, enforced by the rules; never extended by updates. Expired links are hidden and their records pruned (Journal mount, Settings).
 - **Stop:** delete the document (a document already gone counts as success), then the local row. Deleting a day also stops its share, best effort; failures leave the row listed in Settings → Shared pages.
 - All Firebase traffic is REST through `@folio/shared` (no Firebase SDK in the app). The web viewer uses the same package.
 

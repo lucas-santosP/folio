@@ -16,14 +16,15 @@ The diary is local-first ([0001](0001-local-first-no-backend-mvp.md)) and holds 
   - The payload is encrypted with AES-256-GCM (`@noble/ciphers`, audited, pure JS); the server stores only `{ v, iv, ciphertext }`.
   - Link: `https://<host>/s/<shareId>#<key>`. Browsers never send the fragment to the server, so neither Firebase nor the project owner can read shared pages. The viewer decrypts with WebCrypto.
   - Consequence: whoever holds the full link can read the page until it is revoked. The UI says so before the first share.
-- **Backend: Firebase Spark (free) plan**, Cloud Firestore in `southamerica-east1`, Anonymous Authentication, Hosting for the viewer. No Cloud Functions (they require the paid Blaze plan). Quotas are generous for this use; check current Spark limits before release.
+- **Backend: Firebase Spark (free) plan**, Cloud Firestore in `southamerica-east1` and Anonymous Authentication. The viewer is a static site on **Cloudflare Pages**, deployed by GitHub Actions (`.github/workflows/deploy-web.yml`); Firebase Hosting is not used. No Cloud Functions (they require the paid Blaze plan). Quotas are generous for this use; check current Spark limits before release.
   - The user asked to avoid anything paid; Firestore is included in Spark. If that changes, Realtime Database is the fallback (same document shape, rules rewritten).
 - **No account needed.** The app signs in anonymously the first time the user shares. The anonymous uid owns the shares; nothing in Firebase ties it to a person. If the user later signs in with Google ([0019](0019-optional-google-sign-in.md)), the anonymous account is linked so existing shares keep working.
-- **Firestore document** `shares/{shareId}`: `ownerUid`, `v` (envelope version), `iv`, `ciphertext` (base64url), `createdAt`, `updatedAt` (server timestamps).
+- **Expiry: 7 days at most.** Every link carries `expiresAt`, set by the app at creation (7 days minus a 15-minute clock margin). Rules refuse reads and updates after it, so an expired link stops working at that exact moment even if nobody revokes it; this also bounds the exposure when the anonymous session is lost. Updating a shared page never extends it; after expiry the user creates a new link. A Firestore TTL policy on `expiresAt` (`firebase/firestore.indexes.json`) deletes expired documents in the background (deletion can lag; confirm TTL availability on the chosen plan). The app hides expired links and deletes their records.
+- **Firestore document** `shares/{shareId}`: `ownerUid`, `v` (envelope version), `iv`, `ciphertext` (base64url), `createdAt`, `updatedAt` (server timestamps), `expiresAt`.
 - **Security rules** (tested against the emulator):
-  - `get`: anyone (the id is unguessable). `list`: nobody, so ids cannot be enumerated.
-  - `create`: signed-in user, `ownerUid == auth.uid`, exact field set, size caps.
-  - `update`: owner only, cannot change `ownerUid` or `createdAt`.
+  - `get`: anyone while `expiresAt` is in the future (the id is unguessable). `list`: nobody, so ids cannot be enumerated.
+  - `create`: signed-in user, `ownerUid == auth.uid`, exact field set, size caps, `expiresAt` in the future and at most 7 days ahead.
+  - `update`: owner only, before expiry, only `v`, `iv`, `ciphertext`, `updatedAt` may change.
   - `delete`: owner only. Revoking deletes the document; the viewer then shows "This page is no longer shared".
 - **Local record:** a `shares` table (date, share id, key, timestamps) so the app can show the link again, detect changes and revoke. Settings lists every shared day with "Stop sharing". Deleting a day also revokes its share (best effort; if offline, the share stays listed in Settings until revoked).
 - **Client:** Firebase is reached through its REST APIs (Identity Toolkit sign-up and token refresh, Firestore `:commit`/`GET`/`DELETE`) from `@folio/shared`, used by the app, the viewer and the rules tests. No Firebase SDK in the app.
@@ -32,11 +33,11 @@ The diary is local-first ([0001](0001-local-first-no-backend-mvp.md)) and holds 
 
 ## Consequences
 
-- First backend dependency. Needs: a Firebase project, its web config in the app and viewer, Anonymous Auth enabled, Firestore created in `southamerica-east1`, rules deployed, Hosting site. Until then the share action is hidden (`EXPO_PUBLIC_FIREBASE_*` absent) except against the local emulator.
+- First backend dependency. Needs: a Firebase project, its web config in the app and viewer, Anonymous Auth enabled, Firestore created in `southamerica-east1`, rules and the TTL policy deployed, a Cloudflare Pages project with the GitHub secrets/variables listed in the README. Until then the share action is hidden (`EXPO_PUBLIC_FIREBASE_*` absent) except against the local emulator.
 - Native dependency `expo-crypto` → dev client rebuild.
-- Privacy: shared text leaves the device, encrypted. Validate with the DPO before release: consent wording, data location, Google as processor (DPA), retention (revoked shares are deleted immediately; consider an automatic expiry).
+- Privacy: shared text leaves the device, encrypted. Validate with the DPO before release: consent wording, data location, Google as processor (DPA), retention (revoked shares are deleted immediately; every link expires after 7 days).
 - Until Google sign-in ([0019](0019-optional-google-sign-in.md), deferred) exists, the anonymous session lives only on the phone (MMKV, usually restored by Android Auto Backup). If it is lost (reinstall, cleared data, new phone without restore), existing links stay readable but can no longer be updated or revoked from the app. Settings → Shared pages should be emptied before switching phones.
-- A link forwarded by the recipient works for anyone until revoked. Optional expiry is a backlog item.
+- A link forwarded by the recipient works for anyone until it is revoked or expires (7 days at most).
 
 ## Alternatives rejected
 

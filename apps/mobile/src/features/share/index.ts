@@ -3,6 +3,7 @@ export { useSharesRevision } from "./share-events";
 export {
   NothingToShareError,
   listDayShares,
+  pruneExpiredShares,
   readDayShare,
   refreshDayShare,
   shareDay,

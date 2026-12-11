@@ -13,6 +13,7 @@ export {
   SHARE_ID_BYTES,
   SHARE_IV_BYTES,
   SHARE_KEY_BYTES,
+  SHARE_LIFETIME_MS,
   SHARE_MAX_CIPHERTEXT_CHARS,
   decryptShare,
   encryptShare,

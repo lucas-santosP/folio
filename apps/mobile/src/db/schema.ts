@@ -18,6 +18,7 @@ export const shares = sqliteTable("shares", {
   shareId: text("share_id").notNull().unique(),
   shareKey: text("share_key").notNull(),
   entryUpdatedAt: integer("entry_updated_at").notNull(),
+  expiresAt: integer("expires_at").notNull().default(0),
   createdAt: integer("created_at").notNull(),
   updatedAt: integer("updated_at").notNull(),
 });

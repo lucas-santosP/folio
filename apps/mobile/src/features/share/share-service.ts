@@ -2,6 +2,7 @@ import {
   SHARE_ID_BYTES,
   SHARE_IV_BYTES,
   SHARE_KEY_BYTES,
+  SHARE_LIFETIME_MS,
   ShareApiError,
   createShareDocument,
   decodeBase64Url,
@@ -35,6 +36,12 @@ export type DayShare = {
   url: string;
   outdated: boolean;
 };
+
+const EXPIRY_CLOCK_MARGIN_MS = 15 * 60 * 1000;
+
+function isExpired(record: ShareRecord, now: number = Date.now()): boolean {
+  return record.expiresAt <= now;
+}
 
 export class NothingToShareError extends Error {}
 
@@ -70,12 +77,37 @@ function toDayShare(config: ShareConfig, record: ShareRecord): DayShare {
 export function readDayShare(date: LocalDate): DayShare | null {
   const config = readShareConfig();
   const record = readShareRecord(date);
-  return config && record ? toDayShare(config, record) : null;
+  return config && record && !isExpired(record) ? toDayShare(config, record) : null;
 }
 
 export function listDayShares(): DayShare[] {
   const config = readShareConfig();
-  return config ? listShareRecords().map((record) => toDayShare(config, record)) : [];
+  if (!config) {
+    return [];
+  }
+  return listShareRecords()
+    .filter((record) => !isExpired(record))
+    .map((record) => toDayShare(config, record));
+}
+
+export async function pruneExpiredShares(): Promise<void> {
+  const config = readShareConfig();
+  const expired = config ? listShareRecords().filter((record) => isExpired(record)) : [];
+  if (!config || expired.length === 0) {
+    return;
+  }
+  for (const record of expired) {
+    deleteShareRecord(record.date);
+  }
+  notifySharesChanged();
+  try {
+    const session = await ensureSession(config);
+    await Promise.allSettled(
+      expired.map((record) => deleteShareDocument(config.firebase, session, record.shareId)),
+    );
+  } catch {
+    return;
+  }
 }
 
 export async function shareDay(date: LocalDate): Promise<DayShare> {
@@ -85,13 +117,15 @@ export async function shareDay(date: LocalDate): Promise<DayShare> {
   const shareId = encodeBase64Url(getRandomBytes(SHARE_ID_BYTES));
   const envelope = encryptShare(payload, { key, iv: getRandomBytes(SHARE_IV_BYTES) });
   const session = await ensureSession(config);
-  await createShareDocument(config.firebase, session, shareId, envelope);
+  const expiresAt = Date.now() + SHARE_LIFETIME_MS - EXPIRY_CLOCK_MARGIN_MS;
+  await createShareDocument(config.firebase, session, shareId, envelope, new Date(expiresAt));
   const now = Date.now();
   const record: ShareRecord = {
     date,
     shareId,
     shareKey: encodeBase64Url(key),
     entryUpdatedAt,
+    expiresAt,
     createdAt: now,
     updatedAt: now,
   };
@@ -104,7 +138,7 @@ export async function refreshDayShare(date: LocalDate): Promise<DayShare> {
   const config = requireConfig();
   const record = readShareRecord(date);
   const key = record ? decodeBase64Url(record.shareKey) : null;
-  if (!record || !key) {
+  if (!record || !key || isExpired(record)) {
     return shareDay(date);
   }
   const { payload, entryUpdatedAt } = payloadFor(date);

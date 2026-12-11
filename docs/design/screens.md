@@ -80,10 +80,10 @@ States:
 - **Journal header:** `Link2` icon button between the emotion chip and delete. Muted when the day is not shared, `accent` when it is. Shown when the day has text, an emotion, or an active share.
 - **Share sheet** (same bottom sheet as the emotion picker):
   - Not shared: title "Share this day", body explaining that anyone with the link can read it and that the page is encrypted on the phone; primary "Create link" (ink, full width), "Close".
-  - Shared: title "This day is shared", the link in a `track` box (selectable), primary "Send link" (system share sheet), "Update shared page" when the day changed after sharing (with an accent note), "Stop sharing" (danger text), "Close".
+  - Shared: title "This day is shared", the link in a `track` box (selectable), "Expires {full date}" (sans 13, muted), primary "Send link" (system share sheet), "Update shared page" when the day changed after sharing (with an accent note), "Stop sharing" (danger text), "Close".
   - Errors inline in `danger` (network, or nothing to share).
-- **Settings → Shared pages:** one row per shared day (full date) with "Stop sharing" in `danger`. "No day is shared." when empty.
-- **Web viewer** (`apps/web`): same paper/ink palette and fonts, light/dark by `prefers-color-scheme`, max width 680. Day number (display serif 84), weekday italic, month/year sans; emotion pill; content with the editor's formats; footer "Shared privately from Folio. The writer can stop sharing at any time." States: incomplete link, no longer shared, connection error.
+- **Settings → Shared pages:** one row per active link (full date, "Expires …" caption) with "Stop sharing" in `danger`. "No day is shared." when empty.
+- **Web viewer** (`apps/web`): same paper/ink palette and fonts, light/dark by `prefers-color-scheme`, max width 680. Day number (display serif 84), weekday italic, month/year sans; emotion pill; content with the editor's formats; footer "Shared privately from Folio. The writer can stop sharing at any time." States: incomplete link, no longer available (expired or revoked), connection error.
 
 ## Days
 

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import {
   SHARE_ID_BYTES,
+  SHARE_LIFETIME_MS,
   ShareApiError,
   createShareDocument,
   decryptShare,
@@ -27,6 +28,14 @@ const documents = `http://127.0.0.1:8080/v1/projects/${config.projectId}/databas
 
 function randomBytes(length: number): Uint8Array {
   return crypto.getRandomValues(new Uint8Array(length));
+}
+
+function inOneWeek(): Date {
+  return new Date(Date.now() + SHARE_LIFETIME_MS - 60_000);
+}
+
+function expiresField(offsetMs: number) {
+  return { timestampValue: new Date(Date.now() + offsetMs).toISOString() };
 }
 
 function newShareId(): string {
@@ -88,7 +97,7 @@ describe("shares", () => {
     const session = await signUpAnonymously(config);
     const shareId = newShareId();
     const { key, envelope: sealed } = envelope();
-    await createShareDocument(config, session, shareId, sealed);
+    await createShareDocument(config, session, shareId, sealed, inOneWeek());
 
     const fetched = await fetchShareDocument(config, shareId);
     expect(fetched).not.toBeNull();
@@ -98,7 +107,7 @@ describe("shares", () => {
   test("owner updates and revokes; a revoked link reads as gone", async () => {
     const session = await signUpAnonymously(config);
     const shareId = newShareId();
-    await createShareDocument(config, session, shareId, envelope().envelope);
+    await createShareDocument(config, session, shareId, envelope().envelope, inOneWeek());
     await updateShareDocument(config, session, shareId, envelope().envelope);
     await deleteShareDocument(config, session, shareId);
     expect(await fetchShareDocument(config, shareId)).toBeNull();
@@ -108,7 +117,7 @@ describe("shares", () => {
     const owner = await signUpAnonymously(config);
     const stranger = await signUpAnonymously(config);
     const shareId = newShareId();
-    await createShareDocument(config, owner, shareId, envelope().envelope);
+    await createShareDocument(config, owner, shareId, envelope().envelope, inOneWeek());
     await expectDenied(updateShareDocument(config, stranger, shareId, envelope().envelope));
     await expectDenied(deleteShareDocument(config, stranger, shareId));
     expect(await fetchShareDocument(config, shareId)).not.toBeNull();
@@ -122,6 +131,7 @@ describe("shares", () => {
   test("unauthenticated create is denied", async () => {
     const sealed = envelope().envelope;
     const status = await rawWrite(null, newShareId(), {
+      expiresAt: expiresField(SHARE_LIFETIME_MS / 2),
       ownerUid: { stringValue: "someone" },
       v: { integerValue: "1" },
       iv: { stringValue: sealed.iv },
@@ -134,6 +144,7 @@ describe("shares", () => {
     const session = await signUpAnonymously(config);
     const sealed = envelope().envelope;
     const base = {
+      expiresAt: expiresField(SHARE_LIFETIME_MS / 2),
       v: { integerValue: "1" },
       iv: { stringValue: sealed.iv },
       ciphertext: { stringValue: sealed.ciphertext },
@@ -153,10 +164,62 @@ describe("shares", () => {
     ).toBe(403);
   });
 
+  test("a valid create passes through the raw path too", async () => {
+    const session = await signUpAnonymously(config);
+    const sealed = envelope().envelope;
+    expect(
+      await rawWrite(session, newShareId(), {
+        expiresAt: expiresField(SHARE_LIFETIME_MS / 2),
+        ownerUid: { stringValue: session.uid },
+        v: { integerValue: "1" },
+        iv: { stringValue: sealed.iv },
+        ciphertext: { stringValue: sealed.ciphertext },
+      }),
+    ).toBe(200);
+  });
+
+  test("expiry longer than a week, in the past, or missing is denied", async () => {
+    const session = await signUpAnonymously(config);
+    const sealed = envelope().envelope;
+    const base = {
+      ownerUid: { stringValue: session.uid },
+      v: { integerValue: "1" },
+      iv: { stringValue: sealed.iv },
+      ciphertext: { stringValue: sealed.ciphertext },
+    };
+    expect(
+      await rawWrite(session, newShareId(), {
+        ...base,
+        expiresAt: expiresField(SHARE_LIFETIME_MS + 3_600_000),
+      }),
+    ).toBe(403);
+    expect(
+      await rawWrite(session, newShareId(), { ...base, expiresAt: expiresField(-60_000) }),
+    ).toBe(403);
+    expect(await rawWrite(session, newShareId(), base)).toBe(403);
+  });
+
+  test("an expired link can no longer be read or updated, but the owner can delete it", async () => {
+    const session = await signUpAnonymously(config);
+    const shareId = newShareId();
+    await createShareDocument(
+      config,
+      session,
+      shareId,
+      envelope().envelope,
+      new Date(Date.now() + 2_000),
+    );
+    expect(await fetchShareDocument(config, shareId)).not.toBeNull();
+    await Bun.sleep(3_000);
+    expect(await fetchShareDocument(config, shareId)).toBeNull();
+    await expectDenied(updateShareDocument(config, session, shareId, envelope().envelope));
+    await deleteShareDocument(config, session, shareId);
+  });
+
   test("plaintext never reaches the server", async () => {
     const session = await signUpAnonymously(config);
     const shareId = newShareId();
-    await createShareDocument(config, session, shareId, envelope().envelope);
+    await createShareDocument(config, session, shareId, envelope().envelope, inOneWeek());
     const response = await fetch(`${documents}/shares/${shareId}`);
     const body = await response.text();
     expect(body).not.toContain("Fictitious");

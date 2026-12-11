@@ -126,11 +126,16 @@ export async function createShareDocument(
   session: AnonymousSession,
   shareId: string,
   envelope: ShareEnvelope,
+  expiresAt: Date,
 ): Promise<void> {
   await commit(config, session, {
     update: {
       name: documentName(config, shareId),
-      fields: { ...envelopeFields(envelope), ownerUid: { stringValue: session.uid } },
+      fields: {
+        ...envelopeFields(envelope),
+        ownerUid: { stringValue: session.uid },
+        expiresAt: { timestampValue: expiresAt.toISOString() },
+      },
     },
     currentDocument: { exists: false },
     updateTransforms: [

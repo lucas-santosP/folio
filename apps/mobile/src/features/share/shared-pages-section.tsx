@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
-import type { LocalDate } from "@/lib/dates";
+import { toLocalDate, type LocalDate } from "@/lib/dates";
 import { formatFullDate } from "@/lib/format";
 import { opacity, settingsLayout, uiTypography } from "@/theme/tokens";
 
 import { useSharesRevision } from "./share-events";
-import { listDayShares, stopSharingDay } from "./share-service";
+import { listDayShares, pruneExpiredShares, stopSharingDay } from "./share-service";
 
 export function SharedPagesSection() {
   const { t } = useTranslation();
@@ -16,6 +16,10 @@ export function SharedPagesSection() {
   const shares = listDayShares();
   const [busyDate, setBusyDate] = useState<LocalDate | null>(null);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    pruneExpiredShares();
+  }, []);
 
   async function stop(date: LocalDate) {
     setBusyDate(date);
@@ -42,7 +46,14 @@ export function SharedPagesSection() {
           <View key={share.record.date}>
             {index > 0 ? <View style={styles.divider} /> : null}
             <View style={styles.row}>
-              <Text style={styles.date}>{label}</Text>
+              <View style={styles.text}>
+                <Text style={styles.date}>{label}</Text>
+                <Text style={styles.caption}>
+                  {t("share.expires", {
+                    date: formatFullDate(toLocalDate(new Date(share.record.expiresAt))),
+                  })}
+                </Text>
+              </View>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={t("share.settingsStop", { date: label })}
@@ -70,10 +81,17 @@ const styles = StyleSheet.create((theme) => ({
     justifyContent: "space-between",
     gap: theme.spacing.md,
   },
+  text: {
+    flex: 1,
+    gap: theme.spacing.xxs,
+  },
   date: {
     ...uiTypography.settingTitle,
-    flex: 1,
     color: theme.colors.ink,
+  },
+  caption: {
+    ...uiTypography.settingCaption,
+    color: theme.colors.inkMuted,
   },
   stop: {
     minHeight: theme.spacing.touchTarget,

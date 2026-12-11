@@ -1,4 +1,9 @@
-import { refreshSession, signUpAnonymously, type AnonymousSession } from "@folio/shared";
+import {
+  ShareApiError,
+  refreshSession,
+  signUpAnonymously,
+  type AnonymousSession,
+} from "@folio/shared";
 
 import { storage, storageKeys } from "@/lib/storage";
 
@@ -25,10 +30,24 @@ function readStoredSession(): AnonymousSession | null {
   return null;
 }
 
+async function refreshOrReplace(
+  config: ShareConfig,
+  stored: AnonymousSession,
+): Promise<AnonymousSession> {
+  try {
+    return await refreshSession(config.firebase, stored);
+  } catch (error) {
+    if (error instanceof ShareApiError && error.status === 400) {
+      return signUpAnonymously(config.firebase);
+    }
+    throw error;
+  }
+}
+
 export async function ensureSession(config: ShareConfig): Promise<AnonymousSession> {
   const stored = readStoredSession();
   const session = stored
-    ? await refreshSession(config.firebase, stored)
+    ? await refreshOrReplace(config, stored)
     : await signUpAnonymously(config.firebase);
   if (session !== stored) {
     storage.set(storageKeys.shareSession, JSON.stringify(session));

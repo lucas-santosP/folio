@@ -67,3 +67,17 @@ The flows drive the **dev client**, so Metro must be running on port 8081 (`bun 
 - `helpers/relaunch.yaml` restarts the app without clearing data (persistence checks).
 - Every flow wipes the app's data on the device. The dev build re-seeds sample pages on an empty database.
 - The first launch after a Metro restart bundles from scratch (~2–3 min); the helpers wait up to 3 min.
+
+## Shared-day viewer deploy (Cloudflare Pages)
+
+`.github/workflows/deploy-web.yml` builds `apps/web` and publishes it with `wrangler pages deploy` on every push to `main` that touches the viewer or `packages/shared` (or manually). Configure in the GitHub repo (environment `production`):
+
+| Kind     | Name                       | Value                                        |
+| -------- | -------------------------- | -------------------------------------------- |
+| Secret   | `CLOUDFLARE_API_TOKEN`     | API token with "Cloudflare Pages: Edit" only |
+| Secret   | `CLOUDFLARE_ACCOUNT_ID`    | Cloudflare account id                        |
+| Variable | `CLOUDFLARE_PAGES_PROJECT` | Pages project name                           |
+| Variable | `VITE_FIREBASE_API_KEY`    | Firebase web API key (public by design)      |
+| Variable | `VITE_FIREBASE_PROJECT_ID` | Firebase project id                          |
+
+Security headers and the `/s/*` fallback live in `apps/web/public/_headers` and `_redirects`. Firestore rules and the TTL policy are deployed separately with `firebase deploy --only firestore` from `firebase/`.

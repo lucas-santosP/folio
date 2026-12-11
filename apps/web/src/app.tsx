@@ -64,8 +64,8 @@ function SharedPage({ state }: { state: SharedDayState }) {
   if (state.kind === "gone") {
     return (
       <Message
-        title="This page is no longer shared"
-        body="The person who wrote it stopped sharing this day."
+        title="This page is no longer available"
+        body="The link expired or the person who wrote it stopped sharing this day."
       />
     );
   }
@@ -143,8 +143,8 @@ export function App() {
     <main className="mx-auto min-h-dvh max-w-[680px] px-6 pb-24">
       <SharedPage state={current} />
       <footer className="mt-16 border-t border-rule/20 pt-4 font-sans text-[12px] text-ink-muted">
-        Shared privately from <span className="font-serif text-[14px] italic">Folio</span>. The
-        writer can stop sharing at any time.
+        Shared privately from <span className="font-serif text-[14px] italic">Folio</span>. Links
+        expire after 7 days, and the writer can stop sharing at any time.
       </footer>
     </main>
   );
