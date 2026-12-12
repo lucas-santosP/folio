@@ -1,6 +1,6 @@
 # Needs the Firebase emulators (bun run --filter @folio/firebase emulators)
 # and apps/mobile/.env.local pointing at them (see .env.example).
-appId: dev.lucassantosp.folio
+appId: dev.lucassantosp.folio.dev
 ---
 - runFlow: ../helpers/launch-fresh.yaml
 - tapOn: "Share this day"

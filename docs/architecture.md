@@ -22,7 +22,7 @@
 | Lint / format        | ESLint (flat config, `eslint-config-expo`) + Prettier                                                                      | [0011](adr/0011-testing-and-builds.md)                                               |
 | Backend              | None for the diary. Shared links only: Firebase (Spark) over REST + viewer on Cloudflare Pages                             | [0001](adr/0001-local-first-no-backend-mvp.md), [0017](adr/0017-shared-day-links.md) |
 
-Android `applicationId`: `dev.lucassantosp.folio` (immutable after first Play Store publish).
+Android `applicationId`: `dev.lucassantosp.folio` for production (immutable after first Play Store publish); `.staging` and `.dev` for the other variants, set in `app.config.ts` ([ADR 0022](adr/0022-eas-build-and-app-variants.md)).
 
 ## Layers and boundaries
 

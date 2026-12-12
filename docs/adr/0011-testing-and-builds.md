@@ -1,6 +1,6 @@
 # 0011 — E2E-only testing, local builds
 
-Status: Accepted · 2026-09-28
+Status: Accepted · 2026-09-28 · Builds line superseded by [0022](0022-eas-build-and-app-variants.md)
 
 ## Decision
 

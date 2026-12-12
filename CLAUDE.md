@@ -58,6 +58,7 @@ Not used, on purpose (mobile): WebView outside the editor, Tailwind/NativeWind, 
 
 - Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`). No co-author trailers.
 - Branches: PRs target `staging`; `staging` → `main` releases to production (ADR 0021).
+- App name, application id and scheme per variant live in `apps/mobile/app.config.ts` (ADR 0022); do not put them back in `app.json`.
 - Before finishing: `bun run lint`, `bun run typecheck`, `bun run format:check`. CI runs the same.
 - After editing `src/db/schema.ts`: `bun run db:generate`.
 - Run the Maestro flows locally for anything touching editor, pager, persistence or backup.

@@ -1,19 +1,15 @@
 {
   "expo": {
-    "name": "Folio",
     "slug": "folio",
-    "scheme": "folio",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#F7F4EE",
     "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "dev.lucassantosp.folio"
+      "supportsTablet": false
     },
     "android": {
-      "package": "dev.lucassantosp.folio",
       "allowBackup": true,
       "adaptiveIcon": {
         "backgroundColor": "#F7F4EE",
@@ -110,6 +106,13 @@
           }
         }
       ]
-    ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "0484015a-bfe6-4f70-9418-754ea4f389b1"
+      }
+    },
+    "owner": "policarpo-org"
   }
 }
