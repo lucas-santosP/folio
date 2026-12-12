@@ -1,5 +1,6 @@
 import {
   SHARE_ID_BYTES,
+  SHARE_LIFETIME_MS,
   createShareDocument,
   encodeBase64Url,
   encryptShare,
@@ -87,6 +88,7 @@ await createShareDocument(
     },
     { key, iv: crypto.getRandomValues(new Uint8Array(12)) },
   ),
+  new Date(Date.now() + SHARE_LIFETIME_MS - 60_000),
 );
 
 console.log(shareUrl(process.argv[2] ?? "http://localhost:5173", shareId, key));

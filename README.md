@@ -28,7 +28,7 @@ Next step: [spike 0002](docs/spikes/0002-tentap-editor.md) — TenTap editor + n
 ## Requirements
 
 - Bun 1.3+
-- JDK 17 (`JAVA_HOME` pointing to it)
+- JDK 21 (`JAVA_HOME` pointing to it). Builds the Android app and runs the Firebase emulators (firebase-tools 15 needs 21+)
 - Android Studio with the Android SDK (`ANDROID_HOME` set), plus an emulator or a device with USB debugging
 - Maestro CLI for E2E flows
 
