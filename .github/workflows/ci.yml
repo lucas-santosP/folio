@@ -22,4 +22,3 @@ jobs:
       - run: bun run format:check
       - run: bun run --filter @folio/shared test
       - run: bun run --filter @folio/web build
-
