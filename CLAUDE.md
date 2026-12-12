@@ -60,4 +60,5 @@ Not used, on purpose (mobile): WebView outside the editor, Tailwind/NativeWind, 
 - Before finishing: `bun run lint`, `bun run typecheck`, `bun run format:check`. CI runs the same.
 - After editing `src/db/schema.ts`: `bun run db:generate`.
 - Run the Maestro flows locally for anything touching editor, pager, persistence or backup.
+- Run `bun run --filter @folio/firebase test` locally after changing `firebase/firestore.rules` or the share envelope. CI does not run it.
 - New dependency with native code → confirm New Architecture support and Expo SDK compatibility first.

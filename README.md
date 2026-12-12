@@ -95,7 +95,7 @@ For local work without the real project, run `bun run --filter @folio/firebase e
 
 ## Shared-day viewer deploy (Cloudflare Pages)
 
-`.github/workflows/deploy-web.yml` builds `apps/web` and publishes it with `wrangler pages deploy` on every push to `main` that touches the viewer or `packages/shared`, or manually. Only `main` deploys: the job is skipped on any other ref. Other branches get CI only.
+`.github/workflows/deploy-web.yml` builds `apps/web` and publishes it with `wrangler pages deploy` on every push to `main` that touches the viewer or `packages/shared`, or manually. Only `main` deploys: the job is skipped on any other ref. Other branches get CI only (lint, typecheck, format, `@folio/shared` tests, web build). The Firestore rules tests are not in CI; run them locally after changing the rules.
 
 Create the Pages project as **Direct Upload**, never connected to Git (a Git-connected project builds a preview for every branch):
 
