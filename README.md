@@ -111,7 +111,7 @@ Configure in the GitHub repo, Settings → Environments → `production` (set "D
 | Secret   | `CLOUDFLARE_API_TOKEN`     | API token with "Cloudflare Pages: Edit" only |
 | Secret   | `CLOUDFLARE_ACCOUNT_ID`    | Cloudflare account id                        |
 | Variable | `CLOUDFLARE_PAGES_PROJECT` | Pages project name                           |
-| Variable | `VITE_FIREBASE_API_KEY`    | Firebase web API key (public by design)      |
+| Secret   | `VITE_FIREBASE_API_KEY`    | Firebase web API key (ends up in the bundle) |
 | Variable | `VITE_FIREBASE_PROJECT_ID` | Firebase project id                          |
 
 Security headers and the `/s/*` fallback live in `apps/web/public/_headers` and `_redirects`. Firestore rules are deployed separately (see [Firebase](#firebase-shared-links)).
