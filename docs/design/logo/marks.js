@@ -92,13 +92,23 @@ const concepts = {
 
 const SAFE_SCALE = 0.72;
 
-function fit(markup) {
-  return `<g transform="translate(512 512) scale(${SAFE_SCALE}) translate(-512 -512)">${markup}</g>`;
+const SPLASH_SCALE = 0.9;
+
+function fit(markup, scale) {
+  return `<g transform="translate(512 512) scale(${scale}) translate(-512 -512)">${markup}</g>`;
 }
 
-function svg(concept, variant) {
+function svg(concept, requested) {
   const source = concepts[concept];
-  const entry = { mark: (color) => fit(source.mark(color)) };
+  const splash = requested === "splash" || requested === "splashDark";
+  const variant =
+    requested === "splash"
+      ? "foreground"
+      : requested === "splashDark"
+        ? "darkForeground"
+        : requested;
+  const scale = splash ? SPLASH_SCALE : SAFE_SCALE;
+  const entry = { mark: (color) => fit(source.mark(color), scale) };
   const size = 1024;
   if (variant === "background") {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${PAPER}"/></svg>`;
