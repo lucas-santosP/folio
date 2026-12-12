@@ -13,7 +13,7 @@ Expo-specific guidance (versioned docs, `expo install`, CNG rules): @AGENTS.md
 | `packages/shared` | `@folio/shared`: emotion keys, content types, share envelope (AES-GCM), Firebase REST.                   |
 | `firebase`        | Firestore rules, emulator config, rules tests (`bun run --filter @folio/firebase test`, needs Java 21+). |
 
-Run Expo commands from `apps/mobile` (`cd apps/mobile && bunx expo ...`). Root `bun run lint|typecheck|test|format:check` covers every workspace. Tailwind is allowed only in `apps/web`.
+Common tasks run from the root (`bun run start|android|mobile:prebuild|web|emulators|e2e|db:generate`, see README). Other Expo commands run from `apps/mobile` (`cd apps/mobile && bunx expo ...`). Root `bun run lint|typecheck|test|format:check` covers every workspace. Tailwind is allowed only in `apps/web`.
 
 ## Language
 

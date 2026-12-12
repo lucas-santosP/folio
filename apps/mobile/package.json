@@ -55,7 +55,8 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "e2e": "maestro test .maestro",
-    "doctor": "expo-doctor"
+    "doctor": "expo-doctor",
+    "prebuild:android": "expo prebuild -p android --no-install"
   },
   "private": true
 }

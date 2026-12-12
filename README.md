@@ -38,26 +38,29 @@ Expo Go is not supported: the app uses native modules and requires a development
 
 ```sh
 bun install
-cd apps/mobile
 bun run android   # builds the dev client and installs it on the emulator/device
 bun run start     # afterwards, just start Metro for the installed dev client
 ```
 
 ## Scripts
 
-| Command                | Does                                             |
-| ---------------------- | ------------------------------------------------ |
-| `bun run android`      | Build and run the dev build (`expo run:android`) |
-| `bun run start`        | Start Metro for the dev client                   |
-| `bun run lint`         | ESLint (`expo lint`)                             |
-| `bun run typecheck`    | `tsc --noEmit`                                   |
-| `bun run format`       | Prettier write                                   |
-| `bun run format:check` | Prettier check (CI)                              |
-| `bun run db:generate`  | Generate Drizzle migrations after schema edits   |
-| `bun run e2e`          | Maestro flows in `.maestro/`                     |
-| `bun run doctor`       | `expo-doctor`                                    |
+Run from the repository root (they forward to the right workspace):
 
-Always add dependencies with `bunx expo install <package>` so versions match the Expo SDK.
+| Command                           | Does                                                                         |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| `bun run start`                   | Metro for the dev client (`apps/mobile`, interactive)                        |
+| `bun run android`                 | Build and install the dev build (`expo run:android`)                         |
+| `bun run mobile:prebuild`         | Regenerate `apps/mobile/android` (needed after icon/splash/app.json changes) |
+| `bun run web`                     | Shared-day viewer dev server (`apps/web`, Vite)                              |
+| `bun run web:build`               | Static build of the viewer                                                   |
+| `bun run emulators`               | Firebase Auth + Firestore emulators (Java 21+)                               |
+| `bun run e2e`                     | Maestro flows (`apps/mobile/.maestro`)                                       |
+| `bun run db:generate`             | Drizzle migrations after `apps/mobile/src/db/schema.ts` edits                |
+| `bun run doctor`                  | `expo-doctor`                                                                |
+| `bun run lint`                    | Lint every workspace                                                         |
+| `bun run typecheck`               | Typecheck every workspace                                                    |
+| `bun run test`                    | `bun test` in `packages/shared` and the Firestore rules tests                |
+| `bun run format` / `format:check` | Prettier                                                                     |
 
 ## E2E (Maestro)
 
