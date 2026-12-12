@@ -95,7 +95,16 @@ For local work without the real project, run `bun run --filter @folio/firebase e
 
 ## Shared-day viewer deploy (Cloudflare Pages)
 
-`.github/workflows/deploy-web.yml` builds `apps/web` and publishes it with `wrangler pages deploy` on every push to `main` that touches the viewer or `packages/shared` (or manually). Configure in the GitHub repo (environment `production`):
+`.github/workflows/deploy-web.yml` builds `apps/web` and publishes it with `wrangler pages deploy` on every push to `main` that touches the viewer or `packages/shared`, or manually. Only `main` deploys: the job is skipped on any other ref. Other branches get CI only.
+
+Create the Pages project as **Direct Upload**, never connected to Git (a Git-connected project builds a preview for every branch):
+
+```sh
+bunx wrangler login
+bunx wrangler pages project create <project-name> --production-branch=main
+```
+
+Configure in the GitHub repo, Settings → Environments → `production` (set "Deployment branches" to `main` only):
 
 | Kind     | Name                       | Value                                        |
 | -------- | -------------------------- | -------------------------------------------- |
