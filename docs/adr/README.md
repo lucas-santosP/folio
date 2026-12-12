@@ -22,6 +22,6 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0014](0014-tiptap-json-content-format.md)          | Tiptap JSON as canonical content format       | Accepted           |
 | [0015](0015-single-json-backup.md)                  | Backup as a single JSON file                  | Accepted           |
 | [0016](0016-emotion-of-the-day-plutchik.md)         | Emotion of the day (Plutchik's 8 primaries)   | Accepted           |
-| [0017](0017-shared-day-links.md)                    | Share a day by link, end-to-end encrypted     | Proposed           |
-| [0018](0018-monorepo.md)                            | Monorepo: mobile, web viewer, shared package  | Proposed           |
+| [0017](0017-shared-day-links.md)                    | Share a day by link, end-to-end encrypted     | Accepted           |
+| [0018](0018-monorepo.md)                            | Monorepo: mobile, web viewer, shared package  | Accepted           |
 | [0019](0019-optional-google-sign-in.md)             | Optional Google sign-in, guest mode stays     | Deferred           |

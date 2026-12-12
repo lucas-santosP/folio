@@ -1,6 +1,6 @@
 # 0017 — Share a day by link, end-to-end encrypted
 
-Status: Proposed · 2026-12-10 · Implemented on branch `share-link` (needs a real Firebase project to go live)
+Status: Accepted · 2026-12-10 · Live since 2026-12-12 (Firebase project on Spark, viewer on Cloudflare Pages)
 
 ## Context
 
@@ -35,7 +35,7 @@ The diary is local-first ([0001](0001-local-first-no-backend-mvp.md)) and holds 
 
 - First backend dependency. Needs: a Firebase project, its web config in the app and viewer, Anonymous Auth enabled, Firestore created in `southamerica-east1`, rules deployed, a Cloudflare Pages project with the GitHub secrets/variables listed in the README. Until then the share action is hidden (`EXPO_PUBLIC_FIREBASE_*` absent) except against the local emulator.
 - Native dependency `expo-crypto` → dev client rebuild.
-- Privacy: shared text leaves the device, encrypted. Validate with the DPO before release: consent wording, data location, Google as processor (DPA), retention (revoked shares are deleted immediately; every link expires after 7 days).
+- Privacy: shared text leaves the device, encrypted. The share sheet explains it before the first link (7 days, anyone with the link, server can't read it). What is processed and by whom is in the [privacy policy draft](../privacy-policy.md); publish it and review it before the Play Store release (consent wording, data location, Google and Cloudflare as processors, retention).
 - Until Google sign-in ([0019](0019-optional-google-sign-in.md), deferred) exists, the anonymous session lives only on the phone (MMKV, usually restored by Android Auto Backup). If it is lost (reinstall, cleared data, new phone without restore), existing links stay readable but can no longer be updated or revoked from the app. Settings → Shared pages should be emptied before switching phones.
 - A link forwarded by the recipient works for anyone until it is revoked or expires (7 days at most).
 - Without TTL, an expired document stays stored (unreadable, encrypted) when the app cannot delete it: the anonymous session was lost, or the delete failed. Accepted limitation; the volume is far below the 1 GiB Spark quota. Moving to Blaze would allow adding the TTL policy back.

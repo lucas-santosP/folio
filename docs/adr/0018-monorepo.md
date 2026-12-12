@@ -1,6 +1,6 @@
 # 0018 — Monorepo: mobile app, web viewer, shared package
 
-Status: Proposed · 2026-12-10 · Implemented on branch `share-link`
+Status: Accepted · 2026-12-10 · On `main` since 2026-12-12
 
 ## Context
 
