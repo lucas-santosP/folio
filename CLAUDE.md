@@ -57,6 +57,7 @@ Not used, on purpose (mobile): WebView outside the editor, Tailwind/NativeWind, 
 ## Workflow
 
 - Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`). No co-author trailers.
+- Branches: PRs target `staging`; `staging` → `main` releases to production (ADR 0021).
 - Before finishing: `bun run lint`, `bun run typecheck`, `bun run format:check`. CI runs the same.
 - After editing `src/db/schema.ts`: `bun run db:generate`.
 - Run the Maestro flows locally for anything touching editor, pager, persistence or backup.
