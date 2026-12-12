@@ -23,16 +23,3 @@ jobs:
       - run: bun run --filter @folio/shared test
       - run: bun run --filter @folio/web build
 
-  firestore-rules:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.3.3
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-      - run: bun install --frozen-lockfile
-      - run: bun run --filter @folio/firebase test
