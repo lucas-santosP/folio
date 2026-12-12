@@ -95,7 +95,8 @@
     "textSizeExtraLarge": "Extra large",
     "textSizeGlyph": "Aa",
     "textSizePreview": "The kettle clicked off, and the morning finally felt like mine.",
-    "appName": "Folio"
+    "appName": "Folio",
+    "privacyPolicy": "Privacy policy"
   },
   "debug": {
     "showJson": "Show stored JSON",

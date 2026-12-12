@@ -214,6 +214,8 @@ export const uiTypography = {
     lineHeight: 29,
   },
   dialogBody: { fontFamily: fontFamilies.serif, fontWeight: "400", fontSize: 16, lineHeight: 24 },
+  policyBody: { fontFamily: fontFamilies.serif, fontWeight: "400", fontSize: 16, lineHeight: 24 },
+  policyLead: { fontFamily: fontFamilies.serif, fontWeight: "700", fontSize: 16, lineHeight: 24 },
   button: { fontFamily: fontFamilies.sans, fontWeight: "600", fontSize: 15 },
   emotionLabel: { fontFamily: fontFamilies.sans, fontWeight: "600", fontSize: 13 },
   hint: { fontFamily: fontFamilies.sans, fontWeight: "500", fontSize: 14 },

@@ -18,17 +18,17 @@ Next step: EAS Build ([backlog](docs/backlog.md)). Then pt-BR and the daily remi
 
 ## Documentation
 
-| Doc                                      | Content                                               |
-| ---------------------------------------- | ----------------------------------------------------- |
-| [Product](docs/product.md)               | Vision, principles, MVP scope, rules                  |
-| [Architecture](docs/architecture.md)     | Stack, layers, boundaries, data model, flows          |
-| [ADRs](docs/adr/)                        | Every decision with context and rejected alternatives |
-| [Screen specs](docs/design/screens.md)   | Approved visual design, per screen                    |
-| [Fonts](docs/design/fonts.md)            | Font cuts, embedding and regeneration                 |
-| [Design brief](docs/design/brief.md)     | Input given to the visual design                      |
-| [Spikes](docs/spikes/)                   | Technical validations and their results               |
-| [Backlog](docs/backlog.md)               | Near future and later ideas                           |
-| [Privacy policy](docs/privacy-policy.md) | Draft; what leaves the device and who processes it    |
+| Doc                                      | Content                                                       |
+| ---------------------------------------- | ------------------------------------------------------------- |
+| [Product](docs/product.md)               | Vision, principles, MVP scope, rules                          |
+| [Architecture](docs/architecture.md)     | Stack, layers, boundaries, data model, flows                  |
+| [ADRs](docs/adr/)                        | Every decision with context and rejected alternatives         |
+| [Screen specs](docs/design/screens.md)   | Approved visual design, per screen                            |
+| [Fonts](docs/design/fonts.md)            | Font cuts, embedding and regeneration                         |
+| [Design brief](docs/design/brief.md)     | Input given to the visual design                              |
+| [Spikes](docs/spikes/)                   | Technical validations and their results                       |
+| [Backlog](docs/backlog.md)               | Near future and later ideas                                   |
+| [Privacy policy](docs/privacy-policy.md) | Where the policy text lives and how to change or translate it |
 
 ## Requirements
 

@@ -129,6 +129,13 @@ export default function SettingsScreen() {
         ) : null}
       </ScrollView>
       <View style={styles.footer}>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => router.push("/privacy")}
+          style={styles.footerLink}
+        >
+          <Text style={styles.footerLinkText}>{t("settings.privacyPolicy")}</Text>
+        </Pressable>
         <Text style={styles.footerTitle}>{t("settings.appName")}</Text>
         <Text style={styles.footerVersion}>{t("settings.version", { version })}</Text>
       </View>
@@ -202,6 +209,16 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.spacing.xxs,
     paddingVertical: theme.spacing.lg,
+  },
+  footerLink: {
+    minHeight: theme.spacing.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.md,
+  },
+  footerLinkText: {
+    ...uiTypography.hint,
+    color: theme.colors.accent,
+    textDecorationLine: "underline",
   },
   footerTitle: {
     ...settingsLayout.footerTitle,
