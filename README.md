@@ -4,7 +4,7 @@ A daily diary for Android. Every day is a blank page: open the app, land on toda
 
 - Local-first: no account. Data stays on the device (with Android Auto Backup and manual export).
 - Optional sharing of one day by link, end-to-end encrypted, read in the browser.
-- Public source: anyone can check how data is handled. The app and the viewer link here.
+- Open source (GPL-3.0-or-later): anyone can check how data is handled. The app and the viewer link here.
 - Native app with a rich-text editor (Tiptap in a WebView) and a minimal set of formats, stored as Tiptap JSON.
 - Paper-notebook look, light and dark.
 
@@ -121,3 +121,7 @@ Configure in the GitHub repo, Settings → Environments → `production` (set "D
 | Variable | `VITE_FIREBASE_PROJECT_ID` | Firebase project id                          |
 
 Security headers and the `/s/*` fallback live in `apps/web/public/_headers` and `_redirects`. Firestore rules are deployed separately (see [Firebase](#firebase-shared-links)).
+
+## License
+
+[GPL-3.0-or-later](LICENSE). Contributions are welcome under the same license; see [CONTRIBUTING.md](CONTRIBUTING.md). Bundled fonts (Newsreader, Instrument Sans) are under the SIL Open Font License 1.1, next to each font file.

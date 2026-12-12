@@ -83,11 +83,11 @@ export const privacyPolicyEn: PrivacyPolicy = {
       ],
     },
     {
-      heading: "Public source code",
+      heading: "Open source",
       blocks: [
         {
           kind: "paragraph",
-          text: "Folio’s source code is public. Anyone can read exactly how the app and the web page handle your data, and how this policy matches it.",
+          text: "Folio is open source under the GNU General Public License v3.0. Anyone can read exactly how the app and the web page handle your data, and check that this policy matches it.",
         },
         { kind: "link", text: "github.com/lucas-santosP/folio", url: SOURCE_CODE_URL },
       ],
