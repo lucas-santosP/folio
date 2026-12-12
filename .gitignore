@@ -45,3 +45,6 @@ android/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+
+# wrangler local dev state
+.wrangler/

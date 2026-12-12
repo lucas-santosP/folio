@@ -13,7 +13,7 @@ A daily diary for Android. Every day is a blank page: open the app, land on toda
 MVP feature-complete on `main`, built locally as a dev build (not on the Play Store yet).
 
 - **App:** Journal with the rich-text editor and day pager, Days list, delete a day, emotion of the day, Settings (theme, text size, backup save/share/import, shared pages), app icon and splash.
-- **Shared links:** live. Firebase project on the Spark plan (Anonymous Auth, Firestore in `southamerica-east1`, rules deployed) and the viewer on Cloudflare Pages at `https://folio-7rv.pages.dev`, deployed from `main` by GitHub Actions.
+- **Shared links:** live in production (`https://folio-7rv.pages.dev`) and staging (`https://staging.folio-7rv.pages.dev`), each with its own Firebase project on the Spark plan, deployed by GitHub Actions ([Environments](#environments)).
 
 Next step: EAS Build ([backlog](docs/backlog.md)). Then pt-BR and the daily reminder (GitHub issues).
 
@@ -77,31 +77,44 @@ The flows drive the **dev client**, so Metro must be running on port 8081 (`bun 
 - Every flow wipes the app's data on the device. The dev build re-seeds sample pages on an empty database.
 - The first launch after a Metro restart bundles from scratch (~2–3 min); the helpers wait up to 3 min.
 
+## Environments
+
+The shared-links backend and the viewer run in two separate environments ([ADR 0021](docs/adr/0021-staging-and-production.md)):
+
+|                    | Staging                               | Production                    |
+| ------------------ | ------------------------------------- | ----------------------------- |
+| Git branch         | `staging`                             | `main`                        |
+| Firebase project   | separate Spark project                | `folio-b3379` (Spark)         |
+| Viewer             | `https://staging.folio-7rv.pages.dev` | `https://folio-7rv.pages.dev` |
+| GitHub environment | `staging`                             | `production`                  |
+
+Flow: feature branch → PR into `staging` (deploys the staging viewer) → PR `staging` → `main` (deploys production). Point your local `.env.local` files at staging.
+
 ## Firebase (shared links)
 
-Sharing needs a Firebase project ([ADR 0017](docs/adr/0017-shared-day-links.md)). Apps talk to it over REST, so only a **Web** app is registered; no `google-services.json`.
+Sharing needs a Firebase project per environment ([ADR 0017](docs/adr/0017-shared-day-links.md)). Apps talk to it over REST, so only a **Web** app is registered; no `google-services.json`. For each project:
 
 1. Firebase console → add a Web app and copy `apiKey` and `projectId`.
 2. Authentication → Sign-in method → enable **Anonymous**.
 3. Firestore → create the database in **Native mode**, location `southamerica-east1` (cannot be changed later), production rules.
-4. Deploy the rules from `firebase/`. `.firebaserc` points at the real project; the emulator and rules-test scripts pass `--project demo-folio` themselves.
+4. Deploy the rules from `firebase/`, staging first. `.firebaserc` defaults to production; the emulator and rules-test scripts pass `--project demo-folio` themselves.
 
    ```sh
    cd firebase
    bunx firebase login
-   bunx firebase deploy --only firestore:rules
+   bunx firebase deploy --only firestore:rules --project <staging-project-id>
+   bunx firebase deploy --only firestore:rules --project folio-b3379
    ```
 
-   There is no TTL policy: it needs billing and the project stays on Spark. The app deletes expired share documents itself ([ADR 0017](docs/adr/0017-shared-day-links.md)).
+   There is no TTL policy: it needs billing and the projects stay on Spark. The app deletes expired share documents itself ([ADR 0017](docs/adr/0017-shared-day-links.md)).
 
 5. Google Cloud console → Credentials: restrict the API key to Identity Toolkit API, Token Service API and Cloud Firestore API. Do not add an HTTP referrer restriction to a key the mobile app also uses.
-6. Local values go in `apps/mobile/.env.local` and `apps/web/.env.local` (see each `.env.example`). Restart Metro with `bun run start -- --clear` after changing `EXPO_PUBLIC_*`.
 
-For local work without the real project, run `bun run --filter @folio/firebase emulators` and set the `*_FIREBASE_EMULATOR_HOST` variable in `.env.local`.
+Local values go in `apps/mobile/.env.local` and `apps/web/.env.local` (see each `.env.example`). Restart Metro with `bun run start -- --clear` after changing `EXPO_PUBLIC_*`. For local work without any project, run `bun run emulators` and set the `*_FIREBASE_EMULATOR_HOST` variable in `.env.local`.
 
 ## Shared-day viewer deploy (Cloudflare Pages)
 
-`.github/workflows/deploy-web.yml` builds `apps/web` and publishes it with `wrangler pages deploy` on every push to `main` that touches the viewer or `packages/shared`, or manually. Only `main` deploys: the job is skipped on any other ref. Other branches get CI only (lint, typecheck, format, `@folio/shared` tests, web build). The Firestore rules tests are not in CI; run them locally after changing the rules.
+`.github/workflows/deploy-web.yml` builds `apps/web` and publishes it with `wrangler pages deploy` on pushes to `staging` and `main` that touch the viewer, `packages/shared` or the workflow, or manually. `main` deploys production; `staging` deploys the Pages branch alias `staging.<project>.pages.dev`. Any other ref skips the job and gets CI only (lint, typecheck, format, `@folio/shared` tests, web build). The Firestore rules tests are not in CI; run them locally after changing the rules.
 
 Create the Pages project as **Direct Upload**, never connected to Git (a Git-connected project builds a preview for every branch):
 
@@ -110,17 +123,19 @@ bunx wrangler login
 bunx wrangler pages project create <project-name> --production-branch=main
 ```
 
-Configure in the GitHub repo, Settings → Environments → `production` (set "Deployment branches" to `main` only):
+Values shared by both environments live at repository level (Settings → Secrets and variables → Actions). Anything that can publish the site or differs per environment lives in the GitHub environments `production` and `staging` (Settings → Environments), each restricted to its branch under "Deployment branches":
 
-| Kind     | Name                       | Value                                        |
-| -------- | -------------------------- | -------------------------------------------- |
-| Secret   | `CLOUDFLARE_API_TOKEN`     | API token with "Cloudflare Pages: Edit" only |
-| Secret   | `CLOUDFLARE_ACCOUNT_ID`    | Cloudflare account id                        |
-| Variable | `CLOUDFLARE_PAGES_PROJECT` | Pages project name                           |
-| Secret   | `VITE_FIREBASE_API_KEY`    | Firebase web API key (ends up in the bundle) |
-| Variable | `VITE_FIREBASE_PROJECT_ID` | Firebase project id                          |
+| Where              | Kind     | Name                       | Value                                                    |
+| ------------------ | -------- | -------------------------- | -------------------------------------------------------- |
+| Repository         | Secret   | `CLOUDFLARE_ACCOUNT_ID`    | Cloudflare account id                                    |
+| Repository         | Variable | `CLOUDFLARE_PAGES_PROJECT` | Pages project name                                       |
+| Environment (each) | Secret   | `CLOUDFLARE_API_TOKEN`     | API token with "Cloudflare Pages: Edit" only             |
+| Environment (each) | Secret   | `VITE_FIREBASE_API_KEY`    | Firebase web API key of that environment (in the bundle) |
+| Environment (each) | Variable | `VITE_FIREBASE_PROJECT_ID` | Firebase project id of that environment                  |
 
-Security headers and the `/s/*` fallback live in `apps/web/public/_headers` and `_redirects`. Firestore rules are deployed separately (see [Firebase](#firebase-shared-links)).
+The API token stays per environment on purpose: repository secrets reach any workflow on any branch, environment secrets only reach jobs on `main` or `staging`.
+
+Security headers and the `/s/*` and `/privacy` rewrites live in `apps/web/public/_headers` and `_redirects`.
 
 ## License
 

@@ -26,3 +26,4 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0018](0018-monorepo.md)                            | Monorepo: mobile, web viewer, shared package         | Accepted           |
 | [0019](0019-optional-google-sign-in.md)             | Optional Google sign-in, guest mode stays            | Deferred           |
 | [0020](0020-privacy-policy-shared-source.md)        | Privacy policy: one translatable source, app and web | Accepted           |
+| [0021](0021-staging-and-production.md)              | Staging and production environments                  | Accepted           |
