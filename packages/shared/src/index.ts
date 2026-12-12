@@ -9,6 +9,16 @@ export {
 } from "./content";
 export { emotionKeys, emotionPairs, isEmotionKey, toEmotionKey, type EmotionKey } from "./emotions";
 export {
+  privacyPolicies,
+  privacyPolicyFor,
+  type PolicyBlock,
+  type PolicyListItem,
+  type PolicySection,
+  type PrivacyPolicy,
+  type PrivacyPolicyLocale,
+} from "./privacy-policy";
+export { SOURCE_CODE_URL } from "./project";
+export {
   SHARE_ENVELOPE_VERSION,
   SHARE_ID_BYTES,
   SHARE_IV_BYTES,

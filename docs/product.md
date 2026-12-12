@@ -84,7 +84,17 @@ Behavior:
 - Global font size: S / M / L / XL
 - Export diary: save the backup to a folder on the device, or share it to another app (a single JSON file, lossless, used by import; see ADR 0015)
 - Import backup — if any date already exists, ask once: **Overwrite** or **Cancel** (no merging)
+- Shared pages: every shared day, with "Stop sharing"
+- Privacy policy, readable offline (also on the web at `/privacy`)
 - About / version
+
+### Share a day
+
+- Optional. From the Journal, share one day as a private web link ([ADR 0017](adr/0017-shared-day-links.md)).
+- The page is encrypted on the phone; the key travels only in the link. The server cannot read it.
+- The link shows the day as it was when shared; "Update shared page" refreshes it.
+- Every link expires after 7 days. "Stop sharing" ends it at once.
+- No account: the app uses an anonymous session the first time the user shares.
 
 ### Backup
 

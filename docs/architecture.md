@@ -2,25 +2,25 @@
 
 ## Stack
 
-| Concern              | Choice                                                                                                                     | ADR                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Framework            | React Native + Expo (latest stable SDK at setup; SDK 57 as of Sep 2026), New Architecture, dev build (`expo-dev-client`)   | —                                                       |
-| Language             | TypeScript, strict                                                                                                         | —                                                       |
-| Package manager      | Bun                                                                                                                        | —                                                       |
-| Routing              | Expo Router                                                                                                                | [0008](adr/0008-expo-router-feature-first-structure.md) |
-| Editor               | Tiptap v3 in a WebView via `@10play/tentap-editor` (only WebView in the app); native read-only preview                     | [0013](adr/0013-hybrid-editor-tentap.md)                |
-| Content format       | Tiptap JSON (restricted schema, colors as palette keys)                                                                    | [0014](adr/0014-tiptap-json-content-format.md)          |
-| Styling              | Unistyles 3                                                                                                                | [0006](adr/0006-unistyles.md)                           |
-| Database             | `expo-sqlite` + Drizzle ORM                                                                                                | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)            |
-| Preferences          | `react-native-mmkv`                                                                                                        | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)            |
-| Global state         | None                                                                                                                       | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)            |
-| Gestures / animation | `react-native-gesture-handler` + `react-native-reanimated`                                                                 | [0010](adr/0010-day-navigation.md)                      |
-| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md)                |
-| E2E tests            | Maestro                                                                                                                    | [0011](adr/0011-testing-and-builds.md)                  |
-| Icons                | `lucide-react-native` + `react-native-svg` (stroke 1.6)                                                                    | —                                                       |
-| Fonts                | Newsreader (generated optical-size cuts) + Instrument Sans, embedded via `expo-font` plugin — see [fonts](design/fonts.md) | —                                                       |
-| Lint / format        | ESLint (flat config, `eslint-config-expo`) + Prettier                                                                      | [0011](adr/0011-testing-and-builds.md)                  |
-| Backend              | None in MVP                                                                                                                | [0001](adr/0001-local-first-no-backend-mvp.md)          |
+| Concern              | Choice                                                                                                                     | ADR                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Framework            | React Native + Expo (latest stable SDK at setup; SDK 57 as of Sep 2026), New Architecture, dev build (`expo-dev-client`)   | —                                                                                    |
+| Language             | TypeScript, strict                                                                                                         | —                                                                                    |
+| Package manager      | Bun                                                                                                                        | —                                                                                    |
+| Routing              | Expo Router                                                                                                                | [0008](adr/0008-expo-router-feature-first-structure.md)                              |
+| Editor               | Tiptap v3 in a WebView via `@10play/tentap-editor` (only WebView in the app); native read-only preview                     | [0013](adr/0013-hybrid-editor-tentap.md)                                             |
+| Content format       | Tiptap JSON (restricted schema, colors as palette keys)                                                                    | [0014](adr/0014-tiptap-json-content-format.md)                                       |
+| Styling              | Unistyles 3                                                                                                                | [0006](adr/0006-unistyles.md)                                                        |
+| Database             | `expo-sqlite` + Drizzle ORM                                                                                                | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
+| Preferences          | `react-native-mmkv`                                                                                                        | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
+| Global state         | None                                                                                                                       | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
+| Gestures / animation | `react-native-gesture-handler` + `react-native-reanimated`                                                                 | [0010](adr/0010-day-navigation.md)                                                   |
+| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md)                                             |
+| E2E tests            | Maestro                                                                                                                    | [0011](adr/0011-testing-and-builds.md)                                               |
+| Icons                | `lucide-react-native` + `react-native-svg` (stroke 1.6)                                                                    | —                                                                                    |
+| Fonts                | Newsreader (generated optical-size cuts) + Instrument Sans, embedded via `expo-font` plugin — see [fonts](design/fonts.md) | —                                                                                    |
+| Lint / format        | ESLint (flat config, `eslint-config-expo`) + Prettier                                                                      | [0011](adr/0011-testing-and-builds.md)                                               |
+| Backend              | None for the diary. Shared links only: Firebase (Spark) over REST + viewer on Cloudflare Pages                             | [0001](adr/0001-local-first-no-backend-mvp.md), [0017](adr/0017-shared-day-links.md) |
 
 Android `applicationId`: `dev.lucassantosp.folio` (immutable after first Play Store publish).
 

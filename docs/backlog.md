@@ -4,12 +4,12 @@ Items move to GitHub Issues once implementation starts.
 
 ## Near future
 
-| Item              | Notes                                                                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Search            | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet |
-| Daily reminder    | Local scheduled notification via `expo-notifications`, off by default, user picks the time. No server                                    |
-| pt-BR translation | Add `pt-BR.json`; i18n structure already in place                                                                                        |
-| EAS Build         | Free plan. Local builds until then                                                                                                       |
+| Item              | Notes                                                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Search            | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet                     |
+| Daily reminder    | Local scheduled notification via `expo-notifications`, off by default, user picks the time. No server. [#4](https://github.com/lucas-santosP/folio/issues/4) |
+| pt-BR translation | Add `pt-BR.json`; i18n structure already in place. [#3](https://github.com/lucas-santosP/folio/issues/3)                                                     |
+| EAS Build         | Free plan. Local builds until then. Next up                                                                                                                  |
 
 ## Later
 

@@ -1,8 +1,9 @@
-import type { EmotionKey } from "@folio/shared";
+import { SOURCE_CODE_URL, type EmotionKey } from "@folio/shared";
 import { useEffect, useState } from "react";
 
 import { readFirebaseConfig } from "./config";
 import { ContentView } from "./content-view";
+import { PrivacyPage } from "./privacy-page";
 import { loadSharedDay, readLink, type SharedDayState } from "./shared-day";
 
 const emotionLabels: Record<EmotionKey, string> = {
@@ -115,7 +116,43 @@ function SharedPage({ state }: { state: SharedDayState }) {
   );
 }
 
+function Footer({ onPrivacyPage }: { onPrivacyPage: boolean }) {
+  return (
+    <footer className="mt-16 border-t border-rule/20 pt-4 font-sans text-[12px] text-ink-muted">
+      {onPrivacyPage ? null : (
+        <>
+          Shared privately from <span className="font-serif text-[14px] italic">Folio</span>. Links
+          expire after 7 days, and the writer can stop sharing at any time.{" "}
+          <a href="/privacy" className="underline underline-offset-2">
+            Privacy policy
+          </a>
+          {" · "}
+        </>
+      )}
+      <a href={SOURCE_CODE_URL} rel="noopener noreferrer" className="underline underline-offset-2">
+        Source code
+      </a>
+    </footer>
+  );
+}
+
+function isPrivacyPath(pathname: string): boolean {
+  return pathname.replace(/\/+$/, "") === "/privacy";
+}
+
 export function App() {
+  if (isPrivacyPath(window.location.pathname)) {
+    return (
+      <main className="mx-auto min-h-dvh max-w-[680px] px-6 pb-24">
+        <PrivacyPage />
+        <Footer onPrivacyPage />
+      </main>
+    );
+  }
+  return <SharedDayApp />;
+}
+
+function SharedDayApp() {
   const [{ state, link }] = useState(initialState);
   const [current, setCurrent] = useState<SharedDayState>(state);
 
@@ -142,10 +179,7 @@ export function App() {
   return (
     <main className="mx-auto min-h-dvh max-w-[680px] px-6 pb-24">
       <SharedPage state={current} />
-      <footer className="mt-16 border-t border-rule/20 pt-4 font-sans text-[12px] text-ink-muted">
-        Shared privately from <span className="font-serif text-[14px] italic">Folio</span>. Links
-        expire after 7 days, and the writer can stop sharing at any time.
-      </footer>
+      <Footer onPrivacyPage={false} />
     </main>
   );
 }

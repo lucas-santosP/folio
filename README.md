@@ -2,28 +2,34 @@
 
 A daily diary for Android. Every day is a blank page: open the app, land on today, write.
 
-- Local-first: no account, no backend. Data stays on the device (with Android Auto Backup and manual export).
+- Local-first: no account. Data stays on the device (with Android Auto Backup and manual export).
+- Optional sharing of one day by link, end-to-end encrypted, read in the browser.
+- Open source (GPL-3.0-or-later): anyone can check how data is handled. The app and the viewer link here.
 - Native app with a rich-text editor (Tiptap in a WebView) and a minimal set of formats, stored as Tiptap JSON.
 - Paper-notebook look, light and dark.
 
 ## Status
 
-Scaffolded. Product, architecture, decisions and visual design are documented; the app shell (routes, theme, fonts, i18n, database, preferences) is in place. No features yet.
+MVP feature-complete on `main`, built locally as a dev build (not on the Play Store yet).
 
-Next step: [spike 0002](docs/spikes/0002-tentap-editor.md) — TenTap editor + native preview + day pager on the Android emulator ([ADR 0013](docs/adr/0013-hybrid-editor-tentap.md), [ADR 0014](docs/adr/0014-tiptap-json-content-format.md), [ADR 0010](docs/adr/0010-day-navigation.md)).
+- **App:** Journal with the rich-text editor and day pager, Days list, delete a day, emotion of the day, Settings (theme, text size, backup save/share/import, shared pages), app icon and splash.
+- **Shared links:** live. Firebase project on the Spark plan (Anonymous Auth, Firestore in `southamerica-east1`, rules deployed) and the viewer on Cloudflare Pages at `https://folio-7rv.pages.dev`, deployed from `main` by GitHub Actions.
+
+Next step: EAS Build ([backlog](docs/backlog.md)). Then pt-BR and the daily reminder (GitHub issues).
 
 ## Documentation
 
-| Doc                                    | Content                                               |
-| -------------------------------------- | ----------------------------------------------------- |
-| [Product](docs/product.md)             | Vision, principles, MVP scope, rules                  |
-| [Architecture](docs/architecture.md)   | Stack, layers, boundaries, data model, flows          |
-| [ADRs](docs/adr/)                      | Every decision with context and rejected alternatives |
-| [Screen specs](docs/design/screens.md) | Approved visual design, per screen                    |
-| [Fonts](docs/design/fonts.md)          | Font cuts, embedding and regeneration                 |
-| [Design brief](docs/design/brief.md)   | Input given to the visual design                      |
-| [Spikes](docs/spikes/)                 | Technical validations and their results               |
-| [Backlog](docs/backlog.md)             | Near future and later ideas                           |
+| Doc                                      | Content                                                       |
+| ---------------------------------------- | ------------------------------------------------------------- |
+| [Product](docs/product.md)               | Vision, principles, MVP scope, rules                          |
+| [Architecture](docs/architecture.md)     | Stack, layers, boundaries, data model, flows                  |
+| [ADRs](docs/adr/)                        | Every decision with context and rejected alternatives         |
+| [Screen specs](docs/design/screens.md)   | Approved visual design, per screen                            |
+| [Fonts](docs/design/fonts.md)            | Font cuts, embedding and regeneration                         |
+| [Design brief](docs/design/brief.md)     | Input given to the visual design                              |
+| [Spikes](docs/spikes/)                   | Technical validations and their results                       |
+| [Backlog](docs/backlog.md)               | Near future and later ideas                                   |
+| [Privacy policy](docs/privacy-policy.md) | Where the policy text lives and how to change or translate it |
 
 ## Requirements
 
@@ -115,3 +121,7 @@ Configure in the GitHub repo, Settings → Environments → `production` (set "D
 | Variable | `VITE_FIREBASE_PROJECT_ID` | Firebase project id                          |
 
 Security headers and the `/s/*` fallback live in `apps/web/public/_headers` and `_redirects`. Firestore rules are deployed separately (see [Firebase](#firebase-shared-links)).
+
+## License
+
+[GPL-3.0-or-later](LICENSE). Contributions are welcome under the same license; see [CONTRIBUTING.md](CONTRIBUTING.md). Bundled fonts (Newsreader, Instrument Sans) are under the SIL Open Font License 1.1, next to each font file.

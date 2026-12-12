@@ -108,7 +108,14 @@ States:
   - Share backup (`Share2`): caption "Send the file to Drive, email or another app".
   - Import backup (`Upload`): icon + title + caption "Restore pages from a Folio backup file".
   - Rows min height 56, separated by a hairline (rule at 20%).
-- Footer: "Folio" (serif italic 18) over version (sans 12), muted, centered at the bottom.
+- Footer: "Privacy policy" and "Source code" links side by side, centered, wrapping on narrow screens (sans 14 weight 500, `accent`, underlined, 44 touch target; "Source code" opens the GitHub repository in the browser), then "Folio" (serif italic 18) over version (sans 12), muted, centered at the bottom.
+
+## Privacy policy
+
+- Same header as Settings: back arrow, title (serif 40) from the policy.
+- Last-updated line (sans 13, muted), then the summary.
+- Sections: label header with hairline (same as Settings sections); paragraphs and list items in serif 16, line height 24, `ink`; list items spaced 16, optional bold lead (serif 700). Link blocks in `accent`, underlined, open in the browser. Text is selectable. No bullets.
+- Text comes from `@folio/shared` ([ADR 0020](../adr/0020-privacy-policy-shared-source.md)).
 
 ## Dialogs
 

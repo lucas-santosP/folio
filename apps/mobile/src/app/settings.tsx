@@ -1,8 +1,9 @@
+import { SOURCE_CODE_URL } from "@folio/shared";
 import Constants from "expo-constants";
 import { router } from "expo-router";
 import { ArrowLeft } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
@@ -129,6 +130,22 @@ export default function SettingsScreen() {
         ) : null}
       </ScrollView>
       <View style={styles.footer}>
+        <View style={styles.footerLinks}>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => router.push("/privacy")}
+            style={styles.footerLink}
+          >
+            <Text style={styles.footerLinkText}>{t("settings.privacyPolicy")}</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => Linking.openURL(SOURCE_CODE_URL)}
+            style={styles.footerLink}
+          >
+            <Text style={styles.footerLinkText}>{t("settings.sourceCode")}</Text>
+          </Pressable>
+        </View>
         <Text style={styles.footerTitle}>{t("settings.appName")}</Text>
         <Text style={styles.footerVersion}>{t("settings.version", { version })}</Text>
       </View>
@@ -202,6 +219,21 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.spacing.xxs,
     paddingVertical: theme.spacing.lg,
+  },
+  footerLinks: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+  },
+  footerLink: {
+    minHeight: theme.spacing.touchTarget,
+    justifyContent: "center",
+    paddingHorizontal: theme.spacing.md,
+  },
+  footerLinkText: {
+    ...uiTypography.hint,
+    color: theme.colors.accent,
+    textDecorationLine: "underline",
   },
   footerTitle: {
     ...settingsLayout.footerTitle,

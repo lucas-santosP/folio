@@ -58,5 +58,6 @@
     "doctor": "expo-doctor",
     "prebuild:android": "expo prebuild -p android --no-install"
   },
-  "private": true
+  "private": true,
+  "license": "GPL-3.0-or-later"
 }
