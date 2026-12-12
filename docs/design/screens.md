@@ -108,7 +108,7 @@ States:
   - Share backup (`Share2`): caption "Send the file to Drive, email or another app".
   - Import backup (`Upload`): icon + title + caption "Restore pages from a Folio backup file".
   - Rows min height 56, separated by a hairline (rule at 20%).
-- Footer: "Privacy policy" and "Source code" links (sans 14 weight 500, `accent`, underlined, 44 touch target; "Source code" opens the GitHub repository in the browser), then "Folio" (serif italic 18) over version (sans 12), muted, centered at the bottom.
+- Footer: "Privacy policy" and "Source code" links side by side, centered, wrapping on narrow screens (sans 14 weight 500, `accent`, underlined, 44 touch target; "Source code" opens the GitHub repository in the browser), then "Folio" (serif italic 18) over version (sans 12), muted, centered at the bottom.
 
 ## Privacy policy
 

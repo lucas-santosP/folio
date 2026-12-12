@@ -130,20 +130,22 @@ export default function SettingsScreen() {
         ) : null}
       </ScrollView>
       <View style={styles.footer}>
-        <Pressable
-          accessibilityRole="link"
-          onPress={() => router.push("/privacy")}
-          style={styles.footerLink}
-        >
-          <Text style={styles.footerLinkText}>{t("settings.privacyPolicy")}</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="link"
-          onPress={() => Linking.openURL(SOURCE_CODE_URL)}
-          style={styles.footerLink}
-        >
-          <Text style={styles.footerLinkText}>{t("settings.sourceCode")}</Text>
-        </Pressable>
+        <View style={styles.footerLinks}>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => router.push("/privacy")}
+            style={styles.footerLink}
+          >
+            <Text style={styles.footerLinkText}>{t("settings.privacyPolicy")}</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => Linking.openURL(SOURCE_CODE_URL)}
+            style={styles.footerLink}
+          >
+            <Text style={styles.footerLinkText}>{t("settings.sourceCode")}</Text>
+          </Pressable>
+        </View>
         <Text style={styles.footerTitle}>{t("settings.appName")}</Text>
         <Text style={styles.footerVersion}>{t("settings.version", { version })}</Text>
       </View>
@@ -217,6 +219,11 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.spacing.xxs,
     paddingVertical: theme.spacing.lg,
+  },
+  footerLinks: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
   },
   footerLink: {
     minHeight: theme.spacing.touchTarget,
