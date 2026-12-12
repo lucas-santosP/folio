@@ -2,13 +2,24 @@ import { privacyPolicyFor, type PolicyBlock } from "@folio/shared";
 import { router } from "expo-router";
 import { ArrowLeft } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { iconSize, iconStroke, opacity, uiTypography } from "@/theme/tokens";
 
 function PolicyBlockView({ block }: { block: PolicyBlock }) {
+  if (block.kind === "link") {
+    return (
+      <Text
+        accessibilityRole="link"
+        onPress={() => Linking.openURL(block.url)}
+        style={[styles.body, styles.link]}
+      >
+        {block.text}
+      </Text>
+    );
+  }
   if (block.kind === "paragraph") {
     return (
       <Text style={styles.body} selectable>
@@ -123,6 +134,10 @@ const styles = StyleSheet.create((theme) => ({
   lead: {
     ...uiTypography.policyLead,
     color: theme.colors.ink,
+  },
+  link: {
+    color: theme.colors.accent,
+    textDecorationLine: "underline",
   },
   list: {
     gap: theme.spacing.md,

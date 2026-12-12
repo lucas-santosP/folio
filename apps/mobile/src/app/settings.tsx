@@ -1,8 +1,9 @@
+import { SOURCE_CODE_URL } from "@folio/shared";
 import Constants from "expo-constants";
 import { router } from "expo-router";
 import { ArrowLeft } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
@@ -135,6 +136,13 @@ export default function SettingsScreen() {
           style={styles.footerLink}
         >
           <Text style={styles.footerLinkText}>{t("settings.privacyPolicy")}</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="link"
+          onPress={() => Linking.openURL(SOURCE_CODE_URL)}
+          style={styles.footerLink}
+        >
+          <Text style={styles.footerLinkText}>{t("settings.sourceCode")}</Text>
         </Pressable>
         <Text style={styles.footerTitle}>{t("settings.appName")}</Text>
         <Text style={styles.footerVersion}>{t("settings.version", { version })}</Text>

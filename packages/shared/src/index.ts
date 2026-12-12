@@ -17,6 +17,7 @@ export {
   type PrivacyPolicy,
   type PrivacyPolicyLocale,
 } from "./privacy-policy";
+export { SOURCE_CODE_URL } from "./project";
 export {
   SHARE_ENVELOPE_VERSION,
   SHARE_ID_BYTES,

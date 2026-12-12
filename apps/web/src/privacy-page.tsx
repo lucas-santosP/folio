@@ -5,6 +5,19 @@ function Block({ block }: { block: PolicyBlock }) {
   if (block.kind === "paragraph") {
     return <p>{block.text}</p>;
   }
+  if (block.kind === "link") {
+    return (
+      <p>
+        <a
+          href={block.url}
+          rel="noopener noreferrer"
+          className="text-accent underline underline-offset-2"
+        >
+          {block.text}
+        </a>
+      </p>
+    );
+  }
   return (
     <ul className="list-disc space-y-2 pl-7">
       {block.items.map((item) => (

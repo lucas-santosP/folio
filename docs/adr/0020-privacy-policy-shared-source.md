@@ -8,10 +8,11 @@ Sharing ([0017](0017-shared-day-links.md)) sends encrypted data to Google Fireba
 
 ## Decision
 
-- **One source:** the policy text lives in `@folio/shared` (`packages/shared/src/privacy-policy/`), one typed file per locale (`en.ts`). Structure: title, last-updated line, summary, sections of paragraphs and lists (optional bold lead per item). No markup, no HTML.
+- **One source:** the policy text lives in `@folio/shared` (`packages/shared/src/privacy-policy/`), one typed file per locale (`en.ts`). Structure: title, last-updated line, summary, sections of paragraphs, lists (optional bold lead per item) and links. No markup, no HTML.
 - **Locale choice:** `privacyPolicyFor(tag)` matches the exact tag, then the language (`pt-PT` → `pt-BR` when only `pt-BR` exists), then falls back to English.
 - **In the app:** Settings footer → "Privacy policy" → `/privacy` route, rendered with native `Text` and theme tokens. Works offline. Uses the app's active language (`i18n.language`).
 - **On the web:** the viewer serves the same text at `/privacy` (Pages rewrite), using `navigator.language`. The viewer footer links to it. This is the URL for the Play Console.
+- **Public source:** the repository is public, and the policy says so with a link (`SOURCE_CODE_URL` in `@folio/shared`), so anyone can check how data is handled. Settings and the viewer footer link to it too.
 - **Exception to "no user-facing string outside `en.json`":** the policy text is the only one. Screen chrome (the Settings link, back button) stays in `en.json`.
 - **Adding a language:** add `<locale>.ts` typed as `PrivacyPolicy`, register it in `privacyPolicies`. The type and the shared tests catch missing parts. Translations are reviewed like the original; English stays the reference version.
 

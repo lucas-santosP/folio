@@ -4,6 +4,7 @@ A daily diary for Android. Every day is a blank page: open the app, land on toda
 
 - Local-first: no account. Data stays on the device (with Android Auto Backup and manual export).
 - Optional sharing of one day by link, end-to-end encrypted, read in the browser.
+- Public source: anyone can check how data is handled. The app and the viewer link here.
 - Native app with a rich-text editor (Tiptap in a WebView) and a minimal set of formats, stored as Tiptap JSON.
 - Paper-notebook look, light and dark.
 

@@ -4,7 +4,9 @@ export type PolicyListItem = {
 };
 
 export type PolicyBlock =
-  { kind: "paragraph"; text: string } | { kind: "list"; items: readonly PolicyListItem[] };
+  | { kind: "paragraph"; text: string }
+  | { kind: "list"; items: readonly PolicyListItem[] }
+  | { kind: "link"; text: string; url: string };
 
 export type PolicySection = {
   heading: string;

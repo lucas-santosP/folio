@@ -1,3 +1,4 @@
+import { SOURCE_CODE_URL } from "../project";
 import type { PrivacyPolicy } from "./types";
 
 export const privacyPolicyEn: PrivacyPolicy = {
@@ -82,11 +83,21 @@ export const privacyPolicyEn: PrivacyPolicy = {
       ],
     },
     {
+      heading: "Public source code",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Folio’s source code is public. Anyone can read exactly how the app and the web page handle your data, and how this policy matches it.",
+        },
+        { kind: "link", text: "github.com/lucas-santosP/folio", url: SOURCE_CODE_URL },
+      ],
+    },
+    {
       heading: "Changes",
       blocks: [
         {
           kind: "paragraph",
-          text: "Changes to this policy are published in the app and on this page with a new date.",
+          text: "Changes to this policy are published in the app and on this page with a new date. Every change is also visible in the repository history.",
         },
       ],
     },
