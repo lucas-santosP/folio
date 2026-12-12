@@ -15,7 +15,7 @@ MVP feature-complete on `main`, built locally as a dev build (not on the Play St
 - **App:** Journal with the rich-text editor and day pager, Days list, delete a day, emotion of the day, Settings (theme, text size, backup save/share/import, shared pages), app icon and splash.
 - **Shared links:** live in production (`https://folio-7rv.pages.dev`) and staging (`https://staging.folio-7rv.pages.dev`), each with its own Firebase project on the Spark plan, deployed by GitHub Actions ([Environments](#environments)).
 
-Next step: EAS Build ([backlog](docs/backlog.md)). Then pt-BR and the daily reminder (GitHub issues).
+Next step: first EAS builds (staging APK, then production AAB) and the Play Store listing ([App builds](#app-builds-eas)). Then pt-BR and the daily reminder (GitHub issues).
 
 ## Documentation
 
@@ -79,7 +79,7 @@ The flows drive the **dev client**, so Metro must be running on port 8081 (`bun 
 
 ## Environments
 
-The shared-links backend and the viewer run in two separate environments ([ADR 0021](docs/adr/0021-staging-and-production.md)):
+The shared-links backend, the viewer and the app run in two separate environments ([ADR 0021](docs/adr/0021-staging-and-production.md), [ADR 0022](docs/adr/0022-eas-build-and-app-variants.md)):
 
 |                    | Staging                               | Production                    |
 | ------------------ | ------------------------------------- | ----------------------------- |
@@ -87,8 +87,10 @@ The shared-links backend and the viewer run in two separate environments ([ADR 0
 | Firebase project   | separate Spark project                | `folio-b3379` (Spark)         |
 | Viewer             | `https://staging.folio-7rv.pages.dev` | `https://folio-7rv.pages.dev` |
 | GitHub environment | `staging`                             | `production`                  |
+| EAS environment    | `preview` (build profile `staging`)   | `production`                  |
+| App                | `Folio Staging` (`.staging`)          | `Folio`                       |
 
-Flow: feature branch → PR into `staging` (deploys the staging viewer) → PR `staging` → `main` (deploys production). Point your local `.env.local` files at staging.
+Flow: feature branch → PR into `staging` (deploys the staging viewer) → PR `staging` → `main` (deploys production). Point your local `.env.local` files at staging. Local dev builds are the `Folio Dev` variant (`dev.lucassantosp.folio.dev`).
 
 ## Firebase (shared links)
 
@@ -111,6 +113,34 @@ Sharing needs a Firebase project per environment ([ADR 0017](docs/adr/0017-share
 5. Google Cloud console → Credentials: restrict the API key to Identity Toolkit API, Token Service API and Cloud Firestore API. Do not add an HTTP referrer restriction to a key the mobile app also uses.
 
 Local values go in `apps/mobile/.env.local` and `apps/web/.env.local` (see each `.env.example`). Restart Metro with `bun run start -- --clear` after changing `EXPO_PUBLIC_*`. For local work without any project, run `bun run emulators` and set the `*_FIREBASE_EMULATOR_HOST` variable in `.env.local`.
+
+## App builds (EAS)
+
+The EAS project belongs to the personal `policarpo-org` account ([ADR 0022](docs/adr/0022-eas-build-and-app-variants.md)). Profiles live in `apps/mobile/eas.json`; run EAS from `apps/mobile`. Name, application id and scheme per variant come from `apps/mobile/app.config.ts` (`APP_VARIANT`).
+
+| Profile       | Output                  | EAS environment | Variant         | Backend    |
+| ------------- | ----------------------- | --------------- | --------------- | ---------- |
+| `development` | Dev client (internal)   | `development`   | `Folio Dev`     | staging    |
+| `staging`     | APK to install directly | `preview`       | `Folio Staging` | staging    |
+| `production`  | AAB for the Play Store  | `production`    | `Folio`         | production |
+
+Configuration comes from EAS environment variables, not from `.env.local` (it is not uploaded). Set them once per environment (`plaintext`: the values ship inside the app anyway):
+
+```sh
+cd apps/mobile
+bunx eas-cli env:set --environment preview --name EXPO_PUBLIC_FIREBASE_API_KEY --value <staging-api-key> --visibility plaintext
+bunx eas-cli env:set --environment preview --name EXPO_PUBLIC_FIREBASE_PROJECT_ID --value <staging-project-id> --visibility plaintext
+bunx eas-cli env:set --environment preview --name EXPO_PUBLIC_SHARE_BASE_URL --value https://staging.folio-7rv.pages.dev --visibility plaintext
+```
+
+Repeat with `--environment production` and the production values (`folio-b3379`, `https://folio-7rv.pages.dev`), and with `--environment development` (staging values) if you build the dev client on EAS. Check with `bunx eas-cli env:list --environment preview`.
+
+```sh
+bunx eas-cli build --profile staging --platform android      # APK, install from the link EAS prints
+bunx eas-cli build --profile production --platform android   # AAB, version code bumped by EAS
+```
+
+The first build of each variant creates its Android keystore on EAS. Back it up with `bunx eas-cli credentials` and keep it outside the repo. Store submission (`eas submit`) needs the Play Console app and a service account first; not set up yet.
 
 ## Shared-day viewer deploy (Cloudflare Pages)
 
