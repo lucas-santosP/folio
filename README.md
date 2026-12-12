@@ -68,6 +68,27 @@ The flows drive the **dev client**, so Metro must be running on port 8081 (`bun 
 - Every flow wipes the app's data on the device. The dev build re-seeds sample pages on an empty database.
 - The first launch after a Metro restart bundles from scratch (~2–3 min); the helpers wait up to 3 min.
 
+## Firebase (shared links)
+
+Sharing needs a Firebase project ([ADR 0017](docs/adr/0017-shared-day-links.md)). Apps talk to it over REST, so only a **Web** app is registered; no `google-services.json`.
+
+1. Firebase console → add a Web app and copy `apiKey` and `projectId`.
+2. Authentication → Sign-in method → enable **Anonymous**.
+3. Firestore → create the database in **Native mode**, location `southamerica-east1` (cannot be changed later), production rules.
+4. Deploy from `firebase/`. `.firebaserc` points at the emulator-only `demo-folio`, so always pass the real project. On the Spark plan deploy only the rules: TTL policies require billing and the full deploy fails with `403 ... billing disabled`.
+
+   ```sh
+   cd firebase
+   bunx firebase login
+   bunx firebase deploy --only firestore:rules --project <your-project-id>
+   ```
+
+5. With billing enabled (Blaze), also deploy the TTL policy with `--only firestore` and confirm `shares.expiresAt` under Firestore → TTL. Without it, expired documents stay stored but unreadable (the rules refuse reads after `expiresAt`).
+6. Google Cloud console → Credentials: restrict the API key to Identity Toolkit API, Token Service API and Cloud Firestore API. Do not add an HTTP referrer restriction to a key the mobile app also uses.
+7. Local values go in `apps/mobile/.env.local` and `apps/web/.env.local` (see each `.env.example`). Restart Metro with `bun run start -- --clear` after changing `EXPO_PUBLIC_*`.
+
+For local work without the real project, run `bun run --filter @folio/firebase emulators` and set the `*_FIREBASE_EMULATOR_HOST` variable in `.env.local`.
+
 ## Shared-day viewer deploy (Cloudflare Pages)
 
 `.github/workflows/deploy-web.yml` builds `apps/web` and publishes it with `wrangler pages deploy` on every push to `main` that touches the viewer or `packages/shared` (or manually). Configure in the GitHub repo (environment `production`):
@@ -80,4 +101,4 @@ The flows drive the **dev client**, so Metro must be running on port 8081 (`bun 
 | Variable | `VITE_FIREBASE_API_KEY`    | Firebase web API key (public by design)      |
 | Variable | `VITE_FIREBASE_PROJECT_ID` | Firebase project id                          |
 
-Security headers and the `/s/*` fallback live in `apps/web/public/_headers` and `_redirects`. Firestore rules and the TTL policy are deployed separately with `firebase deploy --only firestore` from `firebase/`.
+Security headers and the `/s/*` fallback live in `apps/web/public/_headers` and `_redirects`. Firestore rules and the TTL policy are deployed separately (see [Firebase](#firebase-shared-links)).
