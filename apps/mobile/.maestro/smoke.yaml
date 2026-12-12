@@ -1,0 +1,9 @@
+appId: dev.lucassantosp.folio
+---
+- runFlow: helpers/launch-fresh.yaml
+- assertVisible: "Today"
+- tapOn: "Open days list"
+- assertVisible: "Days"
+- tapOn: "Back to journal"
+- tapOn: "Settings"
+- assertVisible: "Appearance"

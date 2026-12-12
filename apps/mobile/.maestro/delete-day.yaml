@@ -1,0 +1,11 @@
+appId: dev.lucassantosp.folio
+---
+- runFlow: helpers/launch-fresh.yaml
+- tapOn: "Delete this day"
+- assertVisible: "Delete this day?"
+- tapOn: "Cancel"
+- assertVisible: "Rain, finally"
+- tapOn: "Delete this day"
+- tapOn: "Delete"
+- assertVisible: "How was your day?"
+- assertNotVisible: "Delete this day"

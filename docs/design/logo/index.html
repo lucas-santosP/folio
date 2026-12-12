@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Folio — icon proposals</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 40px;
+        background: #ede8df;
+        font-family: InstrumentSans, sans-serif;
+        color: #1c1b19;
+      }
+      h1 {
+        font-family: NewsreaderDisplay;
+        font-weight: 500;
+        font-size: 44px;
+        margin: 0 0 8px;
+      }
+      .concept {
+        display: grid;
+        grid-template-columns: 260px repeat(5, auto);
+        gap: 28px;
+        align-items: center;
+        margin: 36px 0;
+      }
+      .concept h2 {
+        font-family: NewsreaderDisplay;
+        font-weight: 500;
+        font-size: 28px;
+        margin: 0 0 8px;
+      }
+      .concept p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.45;
+        color: #6a655d;
+      }
+      .tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #6a655d;
+      }
+      .tile svg {
+        display: block;
+      }
+      .circle,
+      .squircle,
+      .mono,
+      .small {
+        overflow: hidden;
+      }
+      .circle {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+      }
+      .squircle {
+        width: 160px;
+        height: 160px;
+        border-radius: 38px;
+      }
+      .mono {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: #2e3a52;
+      }
+      .circle svg,
+      .squircle svg,
+      .mono svg {
+        width: 240px;
+        height: 240px;
+        margin: -40px;
+      }
+      .small {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+      }
+      .small svg {
+        width: 72px;
+        height: 72px;
+        margin: -12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Folio icon proposals · round 3 (D variations)</h1>
+    <p>
+      Each row: adaptive icon (circle and squircle masks), dark preview, Android 13+ themed
+      (monochrome), launcher size 48 px.
+    </p>
+    <div id="rows"></div>
+    <script src="marks.js"></script>
+    <script>
+      document.fonts.load('500 100px "NewsreaderDisplay"').then(() => {
+        const rows = document.getElementById("rows");
+        for (const key of Object.keys(concepts)) {
+          const entry = concepts[key];
+          rows.insertAdjacentHTML(
+            "beforeend",
+            `
+            <section class="concept">
+              <div><h2>${entry.title}</h2><p>${entry.note}</p></div>
+              <div class="tile"><div class="circle">${svg(key, "icon")}</div>Circle</div>
+              <div class="tile"><div class="squircle">${svg(key, "icon")}</div>Squircle</div>
+              <div class="tile"><div class="squircle">${svg(key, "dark")}</div>Dark preview</div>
+              <div class="tile"><div class="mono">${svg(key, "monochrome")}</div>Themed</div>
+              <div class="tile"><div class="small">${svg(key, "icon")}</div>48 px</div>
+            </section>`,
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

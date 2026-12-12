@@ -1,0 +1,51 @@
+import { useMMKVString } from "react-native-mmkv";
+import { UnistylesRuntime } from "react-native-unistyles";
+
+import { storage, storageKeys } from "@/lib/storage";
+import type { FontScaleKey, ThemeName } from "@/theme/tokens";
+
+export type ThemePreference = "system" | ThemeName;
+
+const themePreferences: readonly ThemePreference[] = ["system", "light", "dark"];
+const fontScales: readonly FontScaleKey[] = ["s", "m", "l", "xl"];
+
+function isThemePreference(value: string | undefined): value is ThemePreference {
+  return themePreferences.includes(value as ThemePreference);
+}
+
+function isFontScale(value: string | undefined): value is FontScaleKey {
+  return fontScales.includes(value as FontScaleKey);
+}
+
+export function readThemePreference(): ThemePreference {
+  const value = storage.getString(storageKeys.theme);
+  return isThemePreference(value) ? value : "system";
+}
+
+export function readFontScale(): FontScaleKey {
+  const value = storage.getString(storageKeys.fontScale);
+  return isFontScale(value) ? value : "m";
+}
+
+export function applyThemePreference(preference: ThemePreference): void {
+  if (preference === "system") {
+    UnistylesRuntime.setAdaptiveThemes(true);
+    return;
+  }
+  UnistylesRuntime.setAdaptiveThemes(false);
+  UnistylesRuntime.setTheme(preference);
+}
+
+export function useThemePreference(): [ThemePreference, (preference: ThemePreference) => void] {
+  const [value, setValue] = useMMKVString(storageKeys.theme, storage);
+  function update(preference: ThemePreference) {
+    setValue(preference);
+    applyThemePreference(preference);
+  }
+  return [isThemePreference(value) ? value : "system", update];
+}
+
+export function useFontScale(): [FontScaleKey, (scale: FontScaleKey) => void] {
+  const [value, setValue] = useMMKVString(storageKeys.fontScale, storage);
+  return [isFontScale(value) ? value : "m", setValue];
+}

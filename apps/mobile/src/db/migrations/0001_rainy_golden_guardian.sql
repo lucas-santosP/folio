@@ -1,0 +1,1 @@
+ALTER TABLE `entries` ADD `format_version` integer DEFAULT 1 NOT NULL;

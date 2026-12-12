@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="fonts.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+      }
+      #out svg {
+        width: 1024px;
+        height: 1024px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="out"></div>
+    <script src="marks.js"></script>
+    <script>
+      const params = new URLSearchParams(location.search);
+      document.fonts.load('500 100px "NewsreaderDisplay"').then(() => {
+        document.getElementById("out").innerHTML = svg(
+          params.get("concept"),
+          params.get("variant"),
+        );
+      });
+    </script>
+  </body>
+</html>

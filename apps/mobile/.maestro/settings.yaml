@@ -1,0 +1,10 @@
+appId: dev.lucassantosp.folio
+---
+- runFlow: helpers/launch-fresh.yaml
+- tapOn: "Settings"
+- assertVisible: "Text size"
+- tapOn: "Extra large"
+- assertVisible: "The kettle clicked off, and the morning finally felt like mine."
+- tapOn: "Dark"
+- tapOn: "Back"
+- assertVisible: "Today"

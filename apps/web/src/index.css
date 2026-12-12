@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Newsreader-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("/fonts/Newsreader-Italic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Newsreader-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Newsreader-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("/fonts/Newsreader-BoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "NewsreaderSubhead";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/NewsreaderSubhead-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "NewsreaderDisplay";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/NewsreaderDisplay-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "InstrumentSans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/InstrumentSans-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "InstrumentSans";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/InstrumentSans-SemiBold.ttf") format("truetype");
+}
+
+@theme {
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-subhead: "NewsreaderSubhead", "Newsreader", Georgia, serif;
+  --font-display: "NewsreaderDisplay", "Newsreader", Georgia, serif;
+  --font-sans: "InstrumentSans", system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-rule: var(--rule);
+  --color-track: var(--track);
+}
+
+:root {
+  --paper: #f7f4ee;
+  --ink: #1c1b19;
+  --ink-muted: #6a655d;
+  --accent: #2f4a7a;
+  --rule: #1c1b19;
+  --track: rgba(28, 27, 25, 0.07);
+  --highlight: #f6e27a;
+  --on-highlight: #1c1b19;
+  --text-rust: #a2452e;
+  --text-moss: #4e6b37;
+  --text-ocean: #2c5f7c;
+  --text-plum: #74406c;
+  --emotion-joy: #9a7400;
+  --emotion-trust: #5e8526;
+  --emotion-fear: #2c7048;
+  --emotion-surprise: #20788a;
+  --emotion-sadness: #3159a0;
+  --emotion-disgust: #77479a;
+  --emotion-anger: #b8382a;
+  --emotion-anticipation: #b85f14;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1b1a;
+    --ink: #ece7df;
+    --ink-muted: #a39d93;
+    --accent: #9db4e0;
+    --rule: #8a857c;
+    --track: rgba(236, 231, 223, 0.08);
+    --highlight: #e8d166;
+    --on-highlight: #1c1b1a;
+    --text-rust: #e5a08a;
+    --text-moss: #aac690;
+    --text-ocean: #8ec1dc;
+    --text-plum: #d6a0cb;
+    --emotion-joy: #e8c547;
+    --emotion-trust: #b3d36a;
+    --emotion-fear: #6fc28f;
+    --emotion-surprise: #6cc6d4;
+    --emotion-sadness: #8daae6;
+    --emotion-disgust: #c49de2;
+    --emotion-anger: #ef8778;
+    --emotion-anticipation: #f0a45c;
+  }
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+mark {
+  background: var(--highlight);
+  color: var(--on-highlight);
+  padding: 0 0.1em;
+}

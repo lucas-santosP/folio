@@ -1,0 +1,12 @@
+appId: dev.lucassantosp.folio
+---
+- stopApp
+- launchApp
+- runFlow:
+    when:
+      visible: ".*:8081"
+    commands:
+      - tapOn: ".*:8081"
+- extendedWaitUntil:
+    visible: "Open days list"
+    timeout: 180000

@@ -1,0 +1,115 @@
+{
+  "expo": {
+    "name": "Folio",
+    "slug": "folio",
+    "scheme": "folio",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F7F4EE",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "dev.lucassantosp.folio"
+    },
+    "android": {
+      "package": "dev.lucassantosp.folio",
+      "allowBackup": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F4EE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-sqlite",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "backgroundColor": "#F7F4EE",
+          "dark": {
+            "backgroundColor": "#1C1B1A",
+            "image": "./assets/splash-icon-dark.png"
+          }
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Newsreader",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/newsreader/Newsreader-Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/newsreader/Newsreader-Italic.ttf",
+                    "weight": 400,
+                    "style": "italic"
+                  },
+                  {
+                    "path": "./assets/fonts/newsreader/Newsreader-Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/newsreader/Newsreader-Bold.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "./assets/fonts/newsreader/Newsreader-BoldItalic.ttf",
+                    "weight": 700,
+                    "style": "italic"
+                  }
+                ]
+              },
+              {
+                "fontFamily": "NewsreaderSubhead",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/newsreader/NewsreaderSubhead-Medium.ttf",
+                    "weight": 500
+                  }
+                ]
+              },
+              {
+                "fontFamily": "NewsreaderDisplay",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/newsreader/NewsreaderDisplay-Medium.ttf",
+                    "weight": 500
+                  }
+                ]
+              },
+              {
+                "fontFamily": "InstrumentSans",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/instrument-sans/InstrumentSans-Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/instrument-sans/InstrumentSans-SemiBold.ttf",
+                    "weight": 600
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    ]
+  }
+}

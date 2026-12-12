@@ -1,0 +1,13 @@
+import { createMMKV } from "react-native-mmkv";
+
+export const storage = createMMKV({ id: "folio-preferences" });
+
+export const storageKeys = {
+  theme: "theme",
+  fontScale: "fontScale",
+  firstOpenDate: "firstOpenDate",
+  swipeHintSeen: "swipeHintSeen",
+  devSeeded: "devSeeded",
+  backupFolder: "backupFolder",
+  shareSession: "shareSession",
+} as const;

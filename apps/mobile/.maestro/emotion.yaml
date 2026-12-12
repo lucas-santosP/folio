@@ -1,0 +1,15 @@
+appId: dev.lucassantosp.folio
+---
+- runFlow: helpers/launch-fresh.yaml
+- tapOn: "Set the emotion of the day"
+- assertVisible: "What stood out most?"
+- tapOn: "Anticipation"
+- assertVisible: "Anticipation"
+- runFlow: helpers/relaunch.yaml
+- assertVisible: "Anticipation"
+- tapOn: "Open days list"
+- assertVisible: "Anticipation"
+- back
+- tapOn: "Emotion of the day: Anticipation. Tap to change"
+- tapOn: "Clear"
+- assertVisible: "Set the emotion of the day"

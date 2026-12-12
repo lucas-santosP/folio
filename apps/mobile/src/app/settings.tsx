@@ -1,0 +1,214 @@
+import Constants from "expo-constants";
+import { router } from "expo-router";
+import { ArrowLeft } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
+
+import { BackupSection } from "@/features/backup";
+import { SharedPagesSection, isSharingAvailable } from "@/features/share";
+import {
+  useFontScale,
+  useThemePreference,
+  type ThemePreference,
+} from "@/features/settings/preferences";
+import { SegmentedControl } from "@/features/settings/segmented-control";
+import {
+  editorTypography,
+  fontFamilies,
+  fontScaleGlyph,
+  iconSize,
+  iconStroke,
+  opacity,
+  settingsLayout,
+  uiTypography,
+  type FontScaleKey,
+} from "@/theme/tokens";
+
+const themeOptions: {
+  value: ThemePreference;
+  labelKey: "settings.themeSystem" | "settings.themeLight" | "settings.themeDark";
+}[] = [
+  { value: "system", labelKey: "settings.themeSystem" },
+  { value: "light", labelKey: "settings.themeLight" },
+  { value: "dark", labelKey: "settings.themeDark" },
+];
+
+const fontScaleOptions: {
+  value: FontScaleKey;
+  labelKey:
+    | "settings.textSizeSmall"
+    | "settings.textSizeMedium"
+    | "settings.textSizeLarge"
+    | "settings.textSizeExtraLarge";
+}[] = [
+  { value: "s", labelKey: "settings.textSizeSmall" },
+  { value: "m", labelKey: "settings.textSizeMedium" },
+  { value: "l", labelKey: "settings.textSizeLarge" },
+  { value: "xl", labelKey: "settings.textSizeExtraLarge" },
+];
+
+export default function SettingsScreen() {
+  const { t } = useTranslation();
+  const { theme } = useUnistyles();
+  const [themePreference, setThemePreference] = useThemePreference();
+  const [fontScale, setFontScale] = useFontScale();
+  const version = Constants.expoConfig?.version ?? "";
+
+  return (
+    <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
+      <View style={styles.header}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("settings.back")}
+          onPress={() => router.back()}
+          style={styles.iconButton}
+        >
+          <ArrowLeft size={iconSize} strokeWidth={iconStroke} color={theme.colors.ink} />
+        </Pressable>
+        <Text accessibilityRole="header" style={styles.title}>
+          {t("settings.title")}
+        </Text>
+      </View>
+      <ScrollView contentContainerStyle={styles.body}>
+        <View style={styles.sectionHeader}>
+          <Text accessibilityRole="header" style={styles.section}>
+            {t("settings.appearance")}
+          </Text>
+          <View style={styles.sectionRule} />
+        </View>
+        <View style={styles.setting}>
+          <Text style={styles.settingTitle}>{t("settings.theme")}</Text>
+          <SegmentedControl
+            value={themePreference}
+            onChange={setThemePreference}
+            options={themeOptions.map((option) => ({
+              value: option.value,
+              accessibilityLabel: t(option.labelKey),
+              render: (selected: boolean) => (
+                <Text style={styles.segmentLabel(selected)}>{t(option.labelKey)}</Text>
+              ),
+            }))}
+          />
+        </View>
+        <View style={styles.setting}>
+          <Text style={styles.settingTitle}>{t("settings.textSize")}</Text>
+          <SegmentedControl
+            value={fontScale}
+            onChange={setFontScale}
+            options={fontScaleOptions.map((option) => ({
+              value: option.value,
+              accessibilityLabel: t(option.labelKey),
+              render: (selected: boolean) => (
+                <Text style={styles.glyph(selected, fontScaleGlyph[option.value])}>
+                  {t("settings.textSizeGlyph")}
+                </Text>
+              ),
+            }))}
+          />
+          <Text style={styles.preview(fontScale)}>{t("settings.textSizePreview")}</Text>
+        </View>
+        <View style={styles.sectionHeader}>
+          <Text accessibilityRole="header" style={styles.section}>
+            {t("settings.backup")}
+          </Text>
+          <View style={styles.sectionRule} />
+        </View>
+        <BackupSection />
+        {isSharingAvailable() ? (
+          <>
+            <View style={styles.sectionHeader}>
+              <Text accessibilityRole="header" style={styles.section}>
+                {t("share.settingsSection")}
+              </Text>
+              <View style={styles.sectionRule} />
+            </View>
+            <SharedPagesSection />
+          </>
+        ) : null}
+      </ScrollView>
+      <View style={styles.footer}>
+        <Text style={styles.footerTitle}>{t("settings.appName")}</Text>
+        <Text style={styles.footerVersion}>{t("settings.version", { version })}</Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create((theme) => ({
+  screen: {
+    flex: 1,
+    backgroundColor: theme.colors.paper,
+  },
+  header: {
+    paddingLeft: theme.spacing.md,
+    paddingRight: theme.spacing.lg,
+    paddingBottom: theme.spacing.sm,
+    gap: theme.spacing.xs,
+  },
+  iconButton: {
+    width: theme.spacing.touchTarget,
+    height: theme.spacing.touchTarget,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  title: {
+    ...uiTypography.screenTitle,
+    paddingLeft: theme.spacing.md,
+    color: theme.colors.ink,
+  },
+  body: {
+    paddingHorizontal: theme.spacing.screen,
+    paddingTop: theme.spacing.md,
+    paddingBottom: theme.spacing.xl,
+    gap: theme.spacing.xl,
+  },
+  sectionHeader: {
+    gap: theme.spacing.sm,
+  },
+  section: {
+    ...uiTypography.label,
+    color: theme.colors.accent,
+  },
+  sectionRule: {
+    height: 1,
+    backgroundColor: theme.colors.rule,
+    opacity: opacity.monthRule,
+  },
+  setting: {
+    gap: theme.spacing.sm,
+  },
+  settingTitle: {
+    ...uiTypography.settingTitle,
+    color: theme.colors.ink,
+  },
+  segmentLabel: (selected: boolean) => ({
+    ...uiTypography.button,
+    color: selected ? theme.colors.onSegmentSelected : theme.colors.ink,
+  }),
+  glyph: (selected: boolean, size: number) => ({
+    ...uiTypography.button,
+    fontFamily: fontFamilies.serif,
+    fontSize: size,
+    color: selected ? theme.colors.onSegmentSelected : theme.colors.ink,
+  }),
+  preview: (scale: FontScaleKey) => ({
+    ...editorTypography(scale).body,
+    color: theme.colors.ink,
+    paddingTop: theme.spacing.xs,
+  }),
+  footer: {
+    alignItems: "center",
+    gap: theme.spacing.xxs,
+    paddingVertical: theme.spacing.lg,
+  },
+  footerTitle: {
+    ...settingsLayout.footerTitle,
+    color: theme.colors.inkMuted,
+  },
+  footerVersion: {
+    ...settingsLayout.footerVersion,
+    color: theme.colors.inkMuted,
+  },
+}));

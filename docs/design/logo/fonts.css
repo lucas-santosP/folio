@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "NewsreaderDisplay";
+  font-weight: 500;
+  src: url("../../../apps/mobile/assets/fonts/newsreader/NewsreaderDisplay-Medium.ttf");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  src: url("../../../apps/mobile/assets/fonts/newsreader/Newsreader-Italic.ttf");
+}
+@font-face {
+  font-family: "InstrumentSans";
+  font-weight: 500;
+  src: url("../../../apps/mobile/assets/fonts/instrument-sans/InstrumentSans-Medium.ttf");
+}
