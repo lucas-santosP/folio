@@ -29,3 +29,4 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0021](0021-staging-and-production.md)              | Staging and production environments                  | Accepted                             |
 | [0022](0022-eas-build-and-app-variants.md)          | EAS Build and app variants                           | Accepted                             |
 | [0023](0023-apk-releases-on-github.md)              | Android releases as APKs on GitHub Releases          | Accepted                             |
+| [0024](0024-automated-deploys-and-ota-updates.md)   | Automated deploys and OTA updates                    | Accepted                             |
