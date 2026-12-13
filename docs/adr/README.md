@@ -30,3 +30,4 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0022](0022-eas-build-and-app-variants.md)          | EAS Build and app variants                           | Accepted                             |
 | [0023](0023-apk-releases-on-github.md)              | Android releases as APKs on GitHub Releases          | Accepted                             |
 | [0024](0024-pt-br-translation.md)                   | pt-BR translation, device language decides           | Accepted                             |
+| [0025](0025-daily-reminder-local-notification.md)   | Daily reminder as a local notification               | Accepted                             |

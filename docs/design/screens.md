@@ -103,6 +103,12 @@ States:
 - **Appearance**
   - Theme: segmented control (System / Light / Dark). Track `track`, radius 12, padding 4; selected segment inverted (`segmentSelected` / `onSegmentSelected`), radius 9, height 44.
   - Text size: segmented control of four "Aa" glyphs sized 14/17/20/24 (S/M/L/XL), accessible names Small/Medium/Large/Extra large. Live preview sentence below at the selected body size.
+- **Reminder** ([ADR 0025](../adr/0025-daily-reminder-local-notification.md))
+  - Daily reminder (`Bell`): icon + title "Daily reminder" + caption "A quiet note once a day, if you’d like one" and a switch on the right (track `inkMuted` off / `accent` on, thumb `paper`). The whole row toggles; switch semantics. Off by default.
+  - Time (`Clock`, only while on): icon + title "Time" + caption "Tap to change"; the chosen time on the right (sans 15 weight 600, `accent`), formatted for the device locale (21:00 or 9:00 PM). Tapping opens the system time picker. Default 21:00.
+  - Turning it on asks for notification permission (Android 13+) only at that moment. If permission is refused, the switch stays off and a note appears under the row (sans 13, muted): "Notifications are off for Folio. To get the reminder, allow notifications for Folio in Android settings." followed by an "Open Android settings" link (`accent`, underlined, 44 touch target). The note disappears once the reminder is on.
+  - Rows min height 56, separated by a hairline (rule at 20%), same as Backup.
+  - The notification: title "How was your day?", body "A few lines are enough, whenever you feel like it." Channel "Daily reminder", default importance, no sound. Tapping it opens the Journal on today. No streaks, no counts, no guilt.
 - **Backup**
   - Save to device (`FolderDown`): caption "Pick or create a folder, like Download/Folio. One plain-text file with every page. Not encrypted — keep it somewhere safe." Success dialog "Backup saved".
   - Share backup (`Share2`): caption "Send the file to Drive, email or another app".
