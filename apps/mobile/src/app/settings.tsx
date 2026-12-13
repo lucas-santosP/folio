@@ -12,10 +12,12 @@ import { ReminderSection } from "@/features/reminder";
 import { SharedPagesSection, isSharingAvailable } from "@/features/share";
 import {
   useFontScale,
+  useLanguagePreference,
   useThemePreference,
   type ThemePreference,
 } from "@/features/settings/preferences";
 import { SegmentedControl } from "@/features/settings/segmented-control";
+import type { LanguagePreference } from "@/i18n";
 import {
   editorTypography,
   fontFamilies,
@@ -37,6 +39,15 @@ const themeOptions: {
   { value: "dark", labelKey: "settings.themeDark" },
 ];
 
+const languageOptions: {
+  value: LanguagePreference;
+  labelKey: "settings.languageSystem" | "settings.languageEnglish" | "settings.languagePortuguese";
+}[] = [
+  { value: "system", labelKey: "settings.languageSystem" },
+  { value: "en", labelKey: "settings.languageEnglish" },
+  { value: "pt-BR", labelKey: "settings.languagePortuguese" },
+];
+
 const fontScaleOptions: {
   value: FontScaleKey;
   labelKey:
@@ -56,6 +67,7 @@ export default function SettingsScreen() {
   const { theme } = useUnistyles();
   const [themePreference, setThemePreference] = useThemePreference();
   const [fontScale, setFontScale] = useFontScale();
+  const [languagePreference, setLanguagePreference] = useLanguagePreference();
   const version = Constants.expoConfig?.version ?? "";
 
   return (
@@ -110,6 +122,21 @@ export default function SettingsScreen() {
             }))}
           />
           <Text style={styles.preview(fontScale)}>{t("settings.textSizePreview")}</Text>
+        </View>
+        <View style={styles.setting}>
+          <Text style={styles.settingTitle}>{t("settings.language")}</Text>
+          <SegmentedControl
+            value={languagePreference}
+            onChange={setLanguagePreference}
+            options={languageOptions.map((option) => ({
+              value: option.value,
+              accessibilityLabel: t(option.labelKey),
+              render: (selected: boolean) => (
+                <Text style={styles.segmentLabel(selected)}>{t(option.labelKey)}</Text>
+              ),
+            }))}
+          />
+          <Text style={styles.caption}>{t("settings.languageCaption")}</Text>
         </View>
         <View style={styles.sectionHeader}>
           <Text accessibilityRole="header" style={styles.section}>
@@ -212,6 +239,10 @@ const styles = StyleSheet.create((theme) => ({
     ...uiTypography.button,
     color: selected ? theme.colors.onSegmentSelected : theme.colors.ink,
   }),
+  caption: {
+    ...uiTypography.hint,
+    color: theme.colors.inkMuted,
+  },
   glyph: (selected: boolean, size: number) => ({
     ...uiTypography.button,
     fontFamily: fontFamilies.serif,

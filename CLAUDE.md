@@ -17,7 +17,7 @@ Common tasks run from the root (`bun run start|android|mobile:prebuild|web|emula
 
 ## Language
 
-Everything is English: code, identifiers, comments, docs, commit messages. UI strings are English in `en.json` and translated to pt-BR in `pt-BR.json`; the device language picks one ([ADR 0025](docs/adr/0025-pt-br-translation.md)).
+Everything is English: code, identifiers, comments, docs, commit messages. UI strings are English in `en.json` and translated to pt-BR in `pt-BR.json`; the device language picks one unless Settings overrides it ([ADR 0025](docs/adr/0025-pt-br-translation.md), [ADR 0027](docs/adr/0027-in-app-language-choice.md)).
 
 ## Stack (do not swap without an ADR)
 

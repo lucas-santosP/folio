@@ -5,6 +5,7 @@ export const storage = createMMKV({ id: "folio-preferences" });
 export const storageKeys = {
   theme: "theme",
   fontScale: "fontScale",
+  language: "language",
   firstOpenDate: "firstOpenDate",
   swipeHintSeen: "swipeHintSeen",
   devSeeded: "devSeeded",

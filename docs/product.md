@@ -15,7 +15,7 @@ Folio is a daily diary for Android. Every day is a blank page. Open the app, you
 ## Target
 
 - Platform: Android first. iOS possible later (no architectural blocker).
-- Language: English UI, Brazilian Portuguese when the device language is Portuguese ([ADR 0025](adr/0025-pt-br-translation.md)). No in-app switch.
+- Language: English UI, Brazilian Portuguese when the device language is Portuguese ([ADR 0025](adr/0025-pt-br-translation.md)). Settings can override it with English or Português ([ADR 0027](adr/0027-in-app-language-choice.md)).
 
 ## Core rules (day model)
 

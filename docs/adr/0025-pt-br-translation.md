@@ -1,6 +1,6 @@
 # 0025 — pt-BR translation, device language decides
 
-Status: Accepted · 2026-12-13 · Amends [0012](0012-english-default-i18n.md)
+Status: Accepted · 2026-12-13 · Amends [0012](0012-english-default-i18n.md) · Amended by [0027](0027-in-app-language-choice.md) (in-app language choice)
 
 ## Context
 

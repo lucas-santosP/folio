@@ -103,6 +103,7 @@ States:
 - **Appearance**
   - Theme: segmented control (System / Light / Dark). Track `track`, radius 12, padding 4; selected segment inverted (`segmentSelected` / `onSegmentSelected`), radius 9, height 44.
   - Text size: segmented control of four "Aa" glyphs sized 14/17/20/24 (S/M/L/XL), accessible names Small/Medium/Large/Extra large. Live preview sentence below at the selected body size.
+  - Language: segmented control (System / English / Português), same style as Theme. Caption below in `hint` / `inkMuted`: "System follows your phone’s language." Language names are endonyms; only "System" is translated ([ADR 0027](../adr/0027-in-app-language-choice.md)).
 - **Reminder** ([ADR 0026](../adr/0026-daily-reminder-local-notification.md))
   - Daily reminder (`Bell`): icon + title "Daily reminder" + caption "A quiet note once a day, if you’d like one" and a switch on the right (track `inkMuted` off / `accent` on, thumb `paper`). The whole row toggles; switch semantics. Off by default.
   - Time (`Clock`, only while on): icon + title "Time" + caption "Tap to change"; the chosen time on the right (sans 15 weight 600, `accent`), formatted for the device locale (21:00 or 9:00 PM). Tapping opens the system time picker. Default 21:00.
