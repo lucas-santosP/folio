@@ -28,3 +28,4 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0020](0020-privacy-policy-shared-source.md)        | Privacy policy: one translatable source, app and web | Accepted                             |
 | [0021](0021-staging-and-production.md)              | Staging and production environments                  | Accepted                             |
 | [0022](0022-eas-build-and-app-variants.md)          | EAS Build and app variants                           | Accepted                             |
+| [0023](0023-apk-releases-on-github.md)              | Android releases as APKs on GitHub Releases          | Accepted                             |

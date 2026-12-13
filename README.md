@@ -10,12 +10,12 @@ A daily diary for Android. Every day is a blank page: open the app, land on toda
 
 ## Status
 
-MVP feature-complete on `main`, built locally as a dev build (not on the Play Store yet).
+MVP feature-complete on `main`. Android builds come from EAS; releases are APKs on [GitHub Releases](https://github.com/lucas-santosP/folio/releases), no store for now ([ADR 0023](docs/adr/0023-apk-releases-on-github.md)).
 
 - **App:** Journal with the rich-text editor and day pager, Days list, delete a day, emotion of the day, Settings (theme, text size, backup save/share/import, shared pages), app icon and splash.
 - **Shared links:** live in production (`https://folio-7rv.pages.dev`) and staging (`https://staging.folio-7rv.pages.dev`), each with its own Firebase project on the Spark plan, deployed by GitHub Actions ([Environments](#environments)).
 
-Next step: first EAS builds (staging APK, then production AAB) and the Play Store listing ([App builds](#app-builds-eas)). Then pt-BR and the daily reminder (GitHub issues).
+Next step: first production release `v0.1.0` ([Releases](#releases-apk)). Then pt-BR and the daily reminder (GitHub issues).
 
 ## Documentation
 
@@ -122,7 +122,7 @@ The EAS project belongs to the personal `policarpo-org` account ([ADR 0022](docs
 | ------------- | ----------------------- | --------------- | --------------- | ---------- |
 | `development` | Dev client (internal)   | `development`   | `Folio Dev`     | staging    |
 | `staging`     | APK to install directly | `preview`       | `Folio Staging` | staging    |
-| `production`  | AAB for the Play Store  | `production`    | `Folio`         | production |
+| `production`  | APK for GitHub Releases | `production`    | `Folio`         | production |
 
 Configuration comes from EAS environment variables, not from `.env.local` (it is not uploaded). Set them once per environment (`plaintext`: the values ship inside the app anyway):
 
@@ -137,10 +137,21 @@ Repeat with `--environment production` and the production values (`folio-b3379`,
 
 ```sh
 bunx eas-cli build --profile staging --platform android      # APK, install from the link EAS prints
-bunx eas-cli build --profile production --platform android   # AAB, version code bumped by EAS
+bunx eas-cli build --profile production --platform android   # APK, version code bumped by EAS
 ```
 
-The first build of each variant creates its Android keystore on EAS. Back it up with `bunx eas-cli credentials` and keep it outside the repo. Store submission (`eas submit`) needs the Play Console app and a service account first; not set up yet.
+The first build of each variant creates its Android keystore on EAS. Back it up with `bunx eas-cli credentials` and keep it outside the repo. The production key is the one a future Play release would use.
+
+## Releases (APK)
+
+Production ships as an APK on GitHub Releases, no store ([ADR 0023](docs/adr/0023-apk-releases-on-github.md)). From an up-to-date `main`:
+
+1. Bump `version` in `apps/mobile/app.json` (semver) in the PR that prepares the release, and promote it `staging` → `main`.
+2. Build: `cd apps/mobile && bunx eas-cli build --profile production --platform android`. Download the APK from the build page and name it `folio-<version>.apk`.
+3. Get the checksum (`sha256sum folio-<version>.apk`) and the signing certificate SHA-256 (`bunx eas-cli credentials` → Android → `production`).
+4. Publish: `gh release create v<version> folio-<version>.apk --target main --title "Folio <version>" --notes-file <notes>`, with what changed, the APK SHA-256 and the certificate SHA-256.
+
+Users install it after allowing their browser to install unknown apps, and verify it with `apksigner verify --print-certs folio-<version>.apk` against the published fingerprint.
 
 ## Shared-day viewer deploy (Cloudflare Pages)
 
