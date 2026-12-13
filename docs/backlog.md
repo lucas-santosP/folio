@@ -4,12 +4,9 @@ Items move to GitHub Issues once implementation starts.
 
 ## Near future
 
-| Item                  | Notes                                                                                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Search                | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet                     |
-| Daily reminder        | Local scheduled notification via `expo-notifications`, off by default, user picks the time. No server. [#4](https://github.com/lucas-santosP/folio/issues/4) |
-| pt-BR translation     | Add `pt-BR.json`; i18n structure already in place. [#3](https://github.com/lucas-santosP/folio/issues/3)                                                     |
-| Automate APK releases | GitHub Actions builds the APK on EAS and attaches it to a GitHub Release ([ADR 0023](adr/0023-apk-releases-on-github.md))                                    |
+| Item   | Notes                                                                                                                                    |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Search | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet |
 
 ## Later
 

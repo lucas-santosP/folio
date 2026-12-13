@@ -15,12 +15,14 @@
 | Preferences          | `react-native-mmkv`                                                                                                        | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
 | Global state         | None                                                                                                                       | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
 | Gestures / animation | `react-native-gesture-handler` + `react-native-reanimated`                                                                 | [0010](adr/0010-day-navigation.md)                                                   |
-| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md)                                             |
+| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md), [0025](adr/0025-pt-br-translation.md)      |
 | E2E tests            | Maestro                                                                                                                    | [0011](adr/0011-testing-and-builds.md)                                               |
 | Icons                | `lucide-react-native` + `react-native-svg` (stroke 1.6)                                                                    | —                                                                                    |
 | Fonts                | Newsreader (generated optical-size cuts) + Instrument Sans, embedded via `expo-font` plugin — see [fonts](design/fonts.md) | —                                                                                    |
 | Lint / format        | ESLint (flat config, `eslint-config-expo`) + Prettier                                                                      | [0011](adr/0011-testing-and-builds.md)                                               |
 | Backend              | None for the diary. Shared links only: Firebase (Spark) over REST + viewer on Cloudflare Pages                             | [0001](adr/0001-local-first-no-backend-mvp.md), [0017](adr/0017-shared-day-links.md) |
+
+OTA updates: `expo-updates` with `runtimeVersion` policy `fingerprint`, channels `staging` and `production`, checked on launch and applied on the next launch ([ADR 0024](adr/0024-automated-deploys-and-ota-updates.md)).
 
 Android `applicationId`: `dev.lucassantosp.folio` for production (never change it: installs only update with the same id and signing key); `.staging` and `.dev` for the other variants, set in `app.config.ts` ([ADR 0022](adr/0022-eas-build-and-app-variants.md)).
 
@@ -74,6 +76,7 @@ src/
     backup/            export/import of the single JSON backup, conflict detection
     emotions/          emotion chip, tag, dot and picker (ADR 0016)
     share/             shared day links: config, anonymous session, shares table, service, sheet, Settings section (ADR 0017)
+    reminder/          daily reminder: MMKV preferences, local notification scheduling, Settings section, tap handling (ADR 0026)
   components/          shared UI with no feature logic (ConfirmDialog, BottomSheet)
   db/
     schema.ts
@@ -84,7 +87,8 @@ src/
     unistyles.ts       Unistyles themes/config built from tokens
   i18n/
     index.ts
-    locales/en.json
+    locales/en.json    reference strings
+    locales/pt-BR.json same keys, typed against en.json (ADR 0025)
   lib/
     dates.ts           LocalDate type + all date math
     storage.ts         MMKV instance + typed keys
@@ -116,13 +120,15 @@ entries
 
 MMKV keys (preferences, read synchronously at boot so the first frame has the right theme):
 
-| Key             | Type                            |
-| --------------- | ------------------------------- |
-| `theme`         | `'system' \| 'light' \| 'dark'` |
-| `fontScale`     | `'s' \| 'm' \| 'l' \| 'xl'`     |
-| `firstOpenDate` | `LocalDate`                     |
-| `swipeHintSeen` | `boolean`                       |
-| `devSeeded`     | `boolean` (dev builds only)     |
+| Key               | Type                            |
+| ----------------- | ------------------------------- |
+| `theme`           | `'system' \| 'light' \| 'dark'` |
+| `fontScale`       | `'s' \| 'm' \| 'l' \| 'xl'`     |
+| `firstOpenDate`   | `LocalDate`                     |
+| `swipeHintSeen`   | `boolean`                       |
+| `devSeeded`       | `boolean` (dev builds only)     |
+| `reminderEnabled` | `boolean` (default off)         |
+| `reminderTime`    | `'HH:MM'` (default `21:00`)     |
 
 ## Key flows
 
@@ -167,6 +173,14 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 - **Expiry:** 7 days from creation, enforced by the rules; never extended by updates. Expired links are hidden; on Journal mount and in Settings the app deletes their local rows and their Firestore documents. There is no Firestore TTL policy (it needs billing; the project stays on Spark).
 - **Stop:** delete the document (a document already gone counts as success), then the local row. Deleting a day also stops its share, best effort; failures leave the row listed in Settings → Shared pages.
 - All Firebase traffic is REST through `@folio/shared` (no Firebase SDK in the app). The web viewer uses the same package.
+
+### Daily reminder ([ADR 0026](adr/0026-daily-reminder-local-notification.md))
+
+- **On:** create the `daily-reminder` channel → ask `POST_NOTIFICATIONS` if not granted → schedule one `DAILY` local notification (identifier `daily-reminder`) at `reminderTime` → set `reminderEnabled`. Refused permission leaves it off and shows how to allow it.
+- **Time change:** cancel and schedule again. **Off:** cancel.
+- **Launch:** when `reminderEnabled` is set, reschedule (refreshes the text language); if permission is gone, turn the preference off.
+- **Tap:** the Journal listens for notification responses with `data.kind = "daily-reminder"` and opens `/?date=<today>`; a cold start already lands on today, so the launch response is only cleared.
+- Reboot: `expo-notifications` restores scheduled notifications through its `BOOT_COMPLETED` receiver.
 
 ## Security and privacy
 

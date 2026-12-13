@@ -1,7 +1,15 @@
 {
   "expo": {
     "slug": "folio",
-    "version": "0.1.0",
+    "version": "0.2.0",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/0484015a-bfe6-4f70-9418-754ea4f389b1",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -27,6 +35,14 @@
       "expo-status-bar",
       "expo-sqlite",
       "expo-localization",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#2F4A7A"
+        }
+      ],
+      "@react-native-community/datetimepicker",
       [
         "expo-splash-screen",
         {

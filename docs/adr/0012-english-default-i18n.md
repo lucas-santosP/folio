@@ -1,6 +1,6 @@
 # 0012 — English by default, i18n from day one
 
-Status: Accepted · 2026-09-28
+Status: Accepted (amended by [0025](0025-pt-br-translation.md)) · 2026-09-28
 
 ## Decision
 

@@ -80,6 +80,11 @@
     "themeSystem": "System",
     "themeLight": "Light",
     "themeDark": "Dark",
+    "language": "Language",
+    "languageSystem": "System",
+    "languageEnglish": "English",
+    "languagePortuguese": "Português",
+    "languageCaption": "System follows your phone’s language.",
     "textSize": "Text size",
     "backup": "Backup",
     "saveToDevice": "Save to device",
@@ -98,6 +103,20 @@
     "appName": "Folio",
     "privacyPolicy": "Privacy policy",
     "sourceCode": "Source code"
+  },
+  "reminder": {
+    "section": "Reminder",
+    "title": "Daily reminder",
+    "caption": "A quiet note once a day, if you’d like one",
+    "time": "Time",
+    "timeCaption": "Tap to change",
+    "timeLabel": "Reminder time, {{time}}. Tap to change",
+    "permissionDenied": "Notifications are off for Folio. To get the reminder, allow notifications for Folio in Android settings.",
+    "openSettings": "Open Android settings",
+    "failed": "Couldn’t set the reminder. Try again.",
+    "channelName": "Daily reminder",
+    "notificationTitle": "How was your day?",
+    "notificationBody": "A few lines are enough, whenever you feel like it."
   },
   "debug": {
     "showJson": "Show stored JSON",

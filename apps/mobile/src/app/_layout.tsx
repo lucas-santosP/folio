@@ -11,13 +11,17 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { ensureFirstOpenDate, seedDevEntries, useDatabaseMigrations } from "@/features/entries";
+import { syncReminder } from "@/features/reminder";
+import { useFollowSystemLanguage } from "@/features/settings/preferences";
 
 SplashScreen.preventAutoHideAsync();
 ensureFirstOpenDate();
+syncReminder().catch(() => undefined);
 
 export default function RootLayout() {
   const { success, error } = useDatabaseMigrations();
   const { rt } = useUnistyles();
+  useFollowSystemLanguage();
 
   useEffect(() => {
     if (success || error) {

@@ -4,7 +4,7 @@ import type { PrivacyPolicy } from "./types";
 export const privacyPolicyEn: PrivacyPolicy = {
   locale: "en",
   title: "Privacy policy",
-  lastUpdated: "Last updated December 12, 2026",
+  lastUpdated: "Last updated December 13, 2026",
   summary:
     "Your diary stays on your phone. Only a day you choose to share leaves it, and it leaves encrypted.",
   sections: [
@@ -18,6 +18,10 @@ export const privacyPolicyEn: PrivacyPolicy = {
               text: "Pages, emotions and settings are stored only on your phone, in the app’s private storage. Folio has no account and no server for your diary.",
             },
             { text: "Folio has no analytics, ads, crash reporting or tracking." },
+            {
+              label: "App updates.",
+              text: "When the app opens, it asks Expo (EAS Update) whether a newer version of the app code is available and downloads it if so. That request carries technical data such as the IP address, the app version and the device platform, never your diary. Expo processes it under its own terms as a service provider.",
+            },
             {
               label: "Android backup.",
               text: "Android may back up the app’s data to your own Google account (Android Auto Backup). That copy is handled by Google under your Google account; Folio cannot read it. You can turn it off in Android settings.",
