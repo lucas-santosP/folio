@@ -1,8 +1,16 @@
+import { useEffect } from "react";
+import { AppState } from "react-native";
 import { useMMKVString } from "react-native-mmkv";
 import { UnistylesRuntime } from "react-native-unistyles";
 
 import { syncReminder } from "@/features/reminder";
-import { applyLanguagePreference, isLanguagePreference, type LanguagePreference } from "@/i18n";
+import i18n, {
+  applyLanguagePreference,
+  isLanguagePreference,
+  readLanguagePreference,
+  resolveLanguage,
+  type LanguagePreference,
+} from "@/i18n";
 import { storage, storageKeys } from "@/lib/storage";
 import type { FontScaleKey, ThemeName } from "@/theme/tokens";
 
@@ -64,4 +72,22 @@ export function useLanguagePreference(): [
       .catch(() => undefined);
   }
   return [isLanguagePreference(value) ? value : "system", update];
+}
+
+export function useFollowSystemLanguage(): void {
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state !== "active") {
+        return;
+      }
+      const preference = readLanguagePreference();
+      if (preference !== "system" || resolveLanguage(preference) === i18n.language) {
+        return;
+      }
+      applyLanguagePreference(preference)
+        .then(() => syncReminder())
+        .catch(() => undefined);
+    });
+    return () => subscription.remove();
+  }, []);
 }

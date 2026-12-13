@@ -17,7 +17,7 @@ Status: Accepted · 2026-12-13 · Amends [0025](0025-pt-br-translation.md)
 ## Consequences
 
 - The privacy policy still falls back to English for pt-BR ([0025](0025-pt-br-translation.md)).
-- System mode follows the device language as read at launch; a device language change while the app is running applies on the next launch.
+- **Device language changes while the app runs:** Android changes locale without restarting apps, so `useFollowSystemLanguage` (mounted in the root layout) re-reads the device language with `getLocales()` whenever the app returns to the foreground and, in System mode, switches language and reschedules the reminder. Changing the device language means leaving the app, so the new language shows as soon as the user comes back; no restart is needed. This follows the Expo SDK 57 `expo-localization` guidance (re-read `getLocales()` on foreground through `AppState`). iOS resets the app on a device language change.
 
 ## Alternatives rejected
 
