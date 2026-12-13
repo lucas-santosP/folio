@@ -4,7 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import { toLocalDate, type LocalDate } from "@/lib/dates";
-import { formatFullDate } from "@/lib/format";
+import { formatFullDate, formatFullDateTitle } from "@/lib/format";
 import { opacity, settingsLayout, uiTypography } from "@/theme/tokens";
 
 import { useSharesRevision } from "./share-events";
@@ -40,7 +40,7 @@ export function SharedPagesSection() {
   return (
     <View>
       {shares.map((share, index) => {
-        const label = formatFullDate(share.record.date);
+        const label = formatFullDateTitle(share.record.date);
         const busy = busyDate === share.record.date;
         return (
           <View key={share.record.date}>

@@ -8,7 +8,6 @@ Items move to GitHub Issues once implementation starts.
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Search                     | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet                               |
 | Daily reminder             | Local scheduled notification via `expo-notifications`, off by default, user picks the time. No server. [#4](https://github.com/lucas-santosP/folio/issues/4)           |
-| pt-BR translation          | Add `pt-BR.json`; i18n structure already in place. [#3](https://github.com/lucas-santosP/folio/issues/3)                                                               |
 | Draft APK releases from CI | When the deploy workflow builds a production APK, create a draft GitHub Release with the APK and checksums ([ADR 0024](adr/0024-automated-deploys-and-ota-updates.md)) |
 
 ## Later

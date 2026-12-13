@@ -15,7 +15,7 @@
 | Preferences          | `react-native-mmkv`                                                                                                        | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
 | Global state         | None                                                                                                                       | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
 | Gestures / animation | `react-native-gesture-handler` + `react-native-reanimated`                                                                 | [0010](adr/0010-day-navigation.md)                                                   |
-| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md)                                             |
+| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md), [0025](adr/0025-pt-br-translation.md)      |
 | E2E tests            | Maestro                                                                                                                    | [0011](adr/0011-testing-and-builds.md)                                               |
 | Icons                | `lucide-react-native` + `react-native-svg` (stroke 1.6)                                                                    | —                                                                                    |
 | Fonts                | Newsreader (generated optical-size cuts) + Instrument Sans, embedded via `expo-font` plugin — see [fonts](design/fonts.md) | —                                                                                    |
@@ -86,7 +86,8 @@ src/
     unistyles.ts       Unistyles themes/config built from tokens
   i18n/
     index.ts
-    locales/en.json
+    locales/en.json    reference strings
+    locales/pt-BR.json same keys, typed against en.json (ADR 0025)
   lib/
     dates.ts           LocalDate type + all date math
     storage.ts         MMKV instance + typed keys

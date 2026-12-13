@@ -15,7 +15,7 @@ MVP feature-complete on `main`. Android builds come from EAS; releases are APKs 
 - **App:** Journal with the rich-text editor and day pager, Days list, delete a day, emotion of the day, Settings (theme, text size, backup save/share/import, shared pages), app icon and splash.
 - **Shared links:** live in production (`https://folio-7rv.pages.dev`) and staging (`https://staging.folio-7rv.pages.dev`), each with its own Firebase project on the Spark plan, deployed by GitHub Actions ([Environments](#environments)).
 
-Next step: first production release `v0.1.0` ([Releases](#releases-apk)). Then pt-BR and the daily reminder (GitHub issues).
+Next step: first production release `v0.1.0` ([Releases](#releases-apk)). Then the daily reminder (GitHub issue).
 
 ## Documentation
 

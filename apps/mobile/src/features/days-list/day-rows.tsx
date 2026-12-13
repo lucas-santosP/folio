@@ -163,7 +163,6 @@ const styles = StyleSheet.create((theme) => ({
   rowWeekday: {
     ...uiTypography.rowWeekday,
     color: theme.colors.inkMuted,
-    textTransform: "capitalize",
   },
   textColumn: {
     flex: 1,
@@ -194,7 +193,6 @@ const styles = StyleSheet.create((theme) => ({
   emptyWeekday: {
     ...uiTypography.rowWeekday,
     color: theme.colors.inkMuted,
-    textTransform: "capitalize",
   },
   dashed: {
     flex: 1,
