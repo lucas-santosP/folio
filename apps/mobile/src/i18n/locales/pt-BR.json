@@ -99,6 +99,20 @@
     "privacyPolicy": "Política de privacidade",
     "sourceCode": "Código-fonte"
   },
+  "reminder": {
+    "section": "Lembrete",
+    "title": "Lembrete diário",
+    "caption": "Um aviso tranquilo por dia, se você quiser",
+    "time": "Horário",
+    "timeCaption": "Toque para alterar",
+    "timeLabel": "Horário do lembrete, {{time}}. Toque para alterar",
+    "permissionDenied": "As notificações do Folio estão desativadas. Para receber o lembrete, permita as notificações do Folio nas configurações do Android.",
+    "openSettings": "Abrir configurações do Android",
+    "failed": "Não foi possível definir o lembrete. Tente de novo.",
+    "channelName": "Lembrete diário",
+    "notificationTitle": "Como foi o seu dia?",
+    "notificationBody": "Algumas linhas já bastam, quando você tiver vontade."
+  },
   "debug": {
     "showJson": "Mostrar JSON salvo",
     "showMarkdown": "Mostrar exportação em Markdown",
