@@ -113,7 +113,7 @@ Sharing needs a Firebase project per environment ([ADR 0017](docs/adr/0017-share
 
 5. Google Cloud console → Credentials: restrict the API key to Identity Toolkit API, Token Service API and Cloud Firestore API. Do not add an HTTP referrer restriction to a key the mobile app also uses.
 
-Local values go in `apps/mobile/.env.local` and `apps/web/.env.local` (see each `.env.example`). Restart Metro with `bun run start -- --clear` after changing `EXPO_PUBLIC_*`. For local work without any project, run `bun run emulators` and set the `*_FIREBASE_EMULATOR_HOST` variable in `.env.local`.
+Local values go in `apps/mobile/.env.local` and `apps/web/.env.local` (see each `.env.example`). Every `.env*` file except `.env.example` is gitignored. Worktrees created by Claude Code (`claude --worktree`, subagents with worktree isolation) get the `.env*` files of `apps/mobile` and `apps/web` copied from the main checkout through [`.worktreeinclude`](.worktreeinclude); worktrees created any other way need them copied by hand. Restart Metro with `bun run start -- --clear` after changing `EXPO_PUBLIC_*`. For local work without any project, run `bun run emulators` and set the `*_FIREBASE_EMULATOR_HOST` variable in `.env.local`.
 
 ## App builds (EAS)
 
