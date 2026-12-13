@@ -1,6 +1,6 @@
 # 0023 — Android releases as APKs on GitHub Releases
 
-Status: Accepted · 2026-12-13 · Changes the `production` output of [0022](0022-eas-build-and-app-variants.md) from AAB to APK
+Status: Accepted · 2026-12-13 · Changes the `production` output of [0022](0022-eas-build-and-app-variants.md) from AAB to APK · Builds and OTA updates automated by [0024](0024-automated-deploys-and-ota-updates.md)
 
 ## Context
 

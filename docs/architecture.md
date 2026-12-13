@@ -15,12 +15,14 @@
 | Preferences          | `react-native-mmkv`                                                                                                        | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
 | Global state         | None                                                                                                                       | [0007](adr/0007-drizzle-expo-sqlite-mmkv.md)                                         |
 | Gestures / animation | `react-native-gesture-handler` + `react-native-reanimated`                                                                 | [0010](adr/0010-day-navigation.md)                                                   |
-| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md), [0024](adr/0024-pt-br-translation.md)      |
+| i18n                 | `i18next` + `react-i18next` + `expo-localization`                                                                          | [0012](adr/0012-english-default-i18n.md), [0025](adr/0025-pt-br-translation.md)      |
 | E2E tests            | Maestro                                                                                                                    | [0011](adr/0011-testing-and-builds.md)                                               |
 | Icons                | `lucide-react-native` + `react-native-svg` (stroke 1.6)                                                                    | —                                                                                    |
 | Fonts                | Newsreader (generated optical-size cuts) + Instrument Sans, embedded via `expo-font` plugin — see [fonts](design/fonts.md) | —                                                                                    |
 | Lint / format        | ESLint (flat config, `eslint-config-expo`) + Prettier                                                                      | [0011](adr/0011-testing-and-builds.md)                                               |
 | Backend              | None for the diary. Shared links only: Firebase (Spark) over REST + viewer on Cloudflare Pages                             | [0001](adr/0001-local-first-no-backend-mvp.md), [0017](adr/0017-shared-day-links.md) |
+
+OTA updates: `expo-updates` with `runtimeVersion` policy `fingerprint`, channels `staging` and `production`, checked on launch and applied on the next launch ([ADR 0024](adr/0024-automated-deploys-and-ota-updates.md)).
 
 Android `applicationId`: `dev.lucassantosp.folio` for production (never change it: installs only update with the same id and signing key); `.staging` and `.dev` for the other variants, set in `app.config.ts` ([ADR 0022](adr/0022-eas-build-and-app-variants.md)).
 
@@ -85,7 +87,7 @@ src/
   i18n/
     index.ts
     locales/en.json    reference strings
-    locales/pt-BR.json same keys, typed against en.json (ADR 0024)
+    locales/pt-BR.json same keys, typed against en.json (ADR 0025)
   lib/
     dates.ts           LocalDate type + all date math
     storage.ts         MMKV instance + typed keys
