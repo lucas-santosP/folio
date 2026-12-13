@@ -145,12 +145,14 @@ The first build of each variant creates its Android keystore on EAS. Back it up 
 
 ## Releases (APK)
 
-Production ships as an APK on GitHub Releases, no store ([ADR 0023](docs/adr/0023-apk-releases-on-github.md)). JavaScript-only changes reach installed apps as OTA updates and need no release; a release is needed when the deploy workflow builds a new production APK ([Deploys](#deploys)). From an up-to-date `main`:
+Production ships as an APK on GitHub Releases, no store ([ADR 0023](docs/adr/0023-apk-releases-on-github.md)). JavaScript-only changes reach installed apps as OTA updates and need no release; a release is needed when the deploy workflow builds a new production APK ([Deploys](#deploys)).
 
-1. Bump `version` in `apps/mobile/app.json` (semver) in the PR that prepares the release, and promote it `staging` → `main`.
-2. Get the APK: the deploy workflow builds it on merge when the native fingerprint changed (or build by hand: `cd apps/mobile && bunx eas-cli build --profile production --platform android`). Download it from the build page and name it `folio-<version>.apk`.
-3. Get the checksum (`sha256sum folio-<version>.apk`) and the signing certificate SHA-256 (`bunx eas-cli credentials` → Android → `production`).
-4. Publish: `gh release create v<version> folio-<version>.apk --target main --title "Folio <version>" --notes-file <notes>`, with what changed, the APK SHA-256 and the certificate SHA-256.
+1. Bump `version` in `apps/mobile/app.json` (semver) in a PR to `staging`.
+2. Open the release PR `staging` → `main` with a `## Changelog` section in its description (user-facing changes).
+3. On merge, the deploy workflow builds the production APK and the `release` job creates a **draft** release `v<version>`: `folio-<version>.apk` attached, notes taken from the release PR's `## Changelog`, plus the APK SHA-256 and the signing certificate SHA-256 ([ADR 0024](docs/adr/0024-automated-deploys-and-ota-updates.md)).
+4. Review the draft on GitHub (Releases) and publish it.
+
+Manual fallback (no draft created, e.g. the job failed): build with `cd apps/mobile && bunx eas-cli build --profile production --platform android`, download it as `folio-<version>.apk`, get `sha256sum folio-<version>.apk` and the certificate SHA-256 (`apksigner verify --print-certs folio-<version>.apk`), then `gh release create v<version> folio-<version>.apk --target main --title "Folio <version>" --notes-file <notes>`.
 
 Users install it after allowing their browser to install unknown apps, and verify it with `apksigner verify --print-certs folio-<version>.apk` against the published fingerprint.
 
