@@ -191,12 +191,10 @@ const styles = StyleSheet.create((theme) => ({
   weekday: {
     ...uiTypography.weekday,
     color: theme.colors.ink,
-    textTransform: "capitalize",
   },
   monthYear: {
     ...uiTypography.monthYear,
     color: theme.colors.inkMuted,
-    textTransform: "capitalize",
   },
   arrows: {
     flexDirection: "row",
