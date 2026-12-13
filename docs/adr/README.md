@@ -17,7 +17,7 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0009](0009-day-model.md)                           | Day model                                            | Accepted                             |
 | [0010](0010-day-navigation.md)                      | Day navigation: conditional swipe + Days list        | Accepted                             |
 | [0011](0011-testing-and-builds.md)                  | E2E-only testing, local builds                       | Accepted (builds superseded by 0022) |
-| [0012](0012-english-default-i18n.md)                | English by default, i18n from day one                | Accepted                             |
+| [0012](0012-english-default-i18n.md)                | English by default, i18n from day one                | Accepted (amended by 0024)           |
 | [0013](0013-hybrid-editor-tentap.md)                | Hybrid editor: Tiptap in a WebView via TenTap        | Accepted                             |
 | [0014](0014-tiptap-json-content-format.md)          | Tiptap JSON as canonical content format              | Accepted                             |
 | [0015](0015-single-json-backup.md)                  | Backup as a single JSON file                         | Accepted                             |
@@ -29,3 +29,4 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0021](0021-staging-and-production.md)              | Staging and production environments                  | Accepted                             |
 | [0022](0022-eas-build-and-app-variants.md)          | EAS Build and app variants                           | Accepted                             |
 | [0023](0023-apk-releases-on-github.md)              | Android releases as APKs on GitHub Releases          | Accepted                             |
+| [0024](0024-pt-br-translation.md)                   | pt-BR translation, device language decides           | Accepted                             |
