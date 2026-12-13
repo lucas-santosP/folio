@@ -59,6 +59,7 @@ Not used, on purpose (mobile): WebView outside the editor, Tailwind/NativeWind, 
 - Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`). No co-author trailers.
 - Branches: PRs target `staging`; `staging` → `main` releases to production (ADR 0021).
 - App name, application id and scheme per variant live in `apps/mobile/app.config.ts` (ADR 0022); do not put them back in `app.json`.
+- Merges to `staging`/`main` deploy only what changed: viewer, app (OTA update, or a new APK when the native fingerprint changes), both or nothing (ADR 0024). Native changes (native dependency, config plugin, SDK, `app.config.ts`) mean users must install a new APK; say so in the PR.
 - Before finishing: `bun run lint`, `bun run typecheck`, `bun run format:check`. CI runs the same.
 - After editing `src/db/schema.ts`: `bun run db:generate`.
 - Run the Maestro flows locally for anything touching editor, pager, persistence or backup.
