@@ -8,6 +8,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { BackupSection } from "@/features/backup";
+import { ReminderSection } from "@/features/reminder";
 import { SharedPagesSection, isSharingAvailable } from "@/features/share";
 import {
   useFontScale,
@@ -110,6 +111,13 @@ export default function SettingsScreen() {
           />
           <Text style={styles.preview(fontScale)}>{t("settings.textSizePreview")}</Text>
         </View>
+        <View style={styles.sectionHeader}>
+          <Text accessibilityRole="header" style={styles.section}>
+            {t("reminder.section")}
+          </Text>
+          <View style={styles.sectionRule} />
+        </View>
+        <ReminderSection />
         <View style={styles.sectionHeader}>
           <Text accessibilityRole="header" style={styles.section}>
             {t("settings.backup")}

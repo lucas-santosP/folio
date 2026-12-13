@@ -47,3 +47,9 @@ export function formatFullDate(value: LocalDate): string {
 export function formatFullDateTitle(value: LocalDate): string {
   return formatCapitalized(fromLocalDate(value), fullDateOptions);
 }
+
+export function formatTimeOfDay(hour: number, minute: number): string {
+  return new Intl.DateTimeFormat(i18n.language, { hour: "numeric", minute: "2-digit" }).format(
+    new Date(2000, 0, 1, hour, minute),
+  );
+}

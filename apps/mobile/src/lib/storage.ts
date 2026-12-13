@@ -10,4 +10,6 @@ export const storageKeys = {
   devSeeded: "devSeeded",
   backupFolder: "backupFolder",
   shareSession: "shareSession",
+  reminderEnabled: "reminderEnabled",
+  reminderTime: "reminderTime",
 } as const;

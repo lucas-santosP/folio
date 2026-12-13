@@ -31,3 +31,4 @@ Status values: `Accepted`, `Proposed`, `Superseded by NNNN`.
 | [0023](0023-apk-releases-on-github.md)              | Android releases as APKs on GitHub Releases          | Accepted                             |
 | [0024](0024-automated-deploys-and-ota-updates.md)   | Automated deploys and OTA updates                    | Accepted                             |
 | [0025](0025-pt-br-translation.md)                   | pt-BR translation, device language decides           | Accepted                             |
+| [0026](0026-daily-reminder-local-notification.md)   | Daily reminder as a local notification               | Accepted                             |
