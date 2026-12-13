@@ -12,7 +12,7 @@ Publishing on Google Play requires a one-time developer registration fee. The pr
 - **Build:** the EAS `production` profile builds an APK (`android.buildType: "apk"`), still with `autoIncrement` and `appVersionSource: "remote"` (EAS owns `versionCode`). `eas submit` is not configured.
 - **Version:** `version` in `apps/mobile/app.json` (semver) is bumped in the PR that prepares a release. The release tag is `v<version>`, created on `main`.
 - **Verification:** each release lists the APK SHA-256 and the signing certificate SHA-256 fingerprint, so anyone can check the file with `apksigner verify --print-certs`.
-- **Process:** manual for now (build on EAS, download, `gh release create`). Automation is a later step.
+- **Process:** CI drafts the release when it builds a new production APK ([0024](0024-automated-deploys-and-ota-updates.md)); a maintainer reviews and publishes it. The manual steps in the README stay as a fallback.
 - **Signing key:** the production keystore stays on EAS with an offline backup. It is the same key a future Play release would use.
 
 ## Consequences

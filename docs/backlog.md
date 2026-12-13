@@ -4,10 +4,9 @@ Items move to GitHub Issues once implementation starts.
 
 ## Near future
 
-| Item                       | Notes                                                                                                                                                                  |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search                     | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet                               |
-| Draft APK releases from CI | When the deploy workflow builds a production APK, create a draft GitHub Release with the APK and checksums ([ADR 0024](adr/0024-automated-deploys-and-ota-updates.md)) |
+| Item   | Notes                                                                                                                                    |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Search | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet |
 
 ## Later
 
