@@ -35,6 +35,7 @@ import {
   saveEntryEmotion,
   useEntriesRevision,
 } from "@/features/entries";
+import { useReminderTaps } from "@/features/reminder";
 import { useFontScale } from "@/features/settings/preferences";
 import {
   ShareSheet,
@@ -166,6 +167,10 @@ export default function JournalScreen() {
     setEmotion(readEntryEmotion(date));
     setEarliest(readEarliestReachableDay());
   }
+  if (params.date !== undefined && today() !== currentDay) {
+    setCurrentDay(today());
+  }
+  useReminderTaps();
   const swipeHintSeen = useSwipeHintSeen();
   const showSwipeHint = !swipeHintSeen && date === currentDay && !focused && isEmptyContent(stored);
 
