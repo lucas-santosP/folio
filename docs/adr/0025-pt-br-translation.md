@@ -1,4 +1,4 @@
-# 0024 — pt-BR translation, device language decides
+# 0025 — pt-BR translation, device language decides
 
 Status: Accepted · 2026-12-13 · Amends [0012](0012-english-default-i18n.md)
 

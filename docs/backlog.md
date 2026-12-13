@@ -4,11 +4,10 @@ Items move to GitHub Issues once implementation starts.
 
 ## Near future
 
-| Item                  | Notes                                                                                                                                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Search                | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet                     |
-| Daily reminder        | Local scheduled notification via `expo-notifications`, off by default, user picks the time. No server. [#4](https://github.com/lucas-santosP/folio/issues/4) |
-| Automate APK releases | GitHub Actions builds the APK on EAS and attaches it to a GitHub Release ([ADR 0023](adr/0023-apk-releases-on-github.md))                                    |
+| Item                       | Notes                                                                                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Search                     | SQLite FTS5 over plain text extracted from the content (`toPlainText`). Entry point on the Days screen, results with highlighted snippet                               |
+| Draft APK releases from CI | When the deploy workflow builds a production APK, create a draft GitHub Release with the APK and checksums ([ADR 0024](adr/0024-automated-deploys-and-ota-updates.md)) |
 
 ## Later
 

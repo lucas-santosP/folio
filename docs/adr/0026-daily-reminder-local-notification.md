@@ -1,4 +1,4 @@
-# 0025 — Daily reminder as a local notification
+# 0026 — Daily reminder as a local notification
 
 Status: Accepted · 2026-12-13
 
