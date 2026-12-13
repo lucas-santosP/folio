@@ -11,11 +11,11 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { ensureFirstOpenDate, seedDevEntries, useDatabaseMigrations } from "@/features/entries";
-import { syncReminderOnLaunch } from "@/features/reminder";
+import { syncReminder } from "@/features/reminder";
 
 SplashScreen.preventAutoHideAsync();
 ensureFirstOpenDate();
-syncReminderOnLaunch().catch(() => undefined);
+syncReminder().catch(() => undefined);
 
 export default function RootLayout() {
   const { success, error } = useDatabaseMigrations();

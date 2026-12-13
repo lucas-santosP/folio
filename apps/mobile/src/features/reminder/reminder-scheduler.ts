@@ -63,7 +63,7 @@ export async function scheduleReminder(time: ReminderTime): Promise<void> {
   });
 }
 
-export async function syncReminderOnLaunch(): Promise<void> {
+export async function syncReminder(): Promise<void> {
   if (!readReminderEnabled()) {
     return;
   }

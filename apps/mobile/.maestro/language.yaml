@@ -1,0 +1,19 @@
+appId: dev.lucassantosp.folio.dev
+---
+- runFlow: helpers/launch-fresh.yaml
+- tapOn: "Settings"
+- assertVisible: "Language"
+- tapOn: "Português"
+- extendedWaitUntil:
+    visible: "Idioma"
+    timeout: 5000
+- assertVisible: "Configurações"
+- tapOn: "English"
+- extendedWaitUntil:
+    visible: "Language"
+    timeout: 5000
+- tapOn:
+    text: "System"
+    index: 1
+- tapOn: "Back"
+- assertVisible: "Today"
