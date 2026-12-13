@@ -41,7 +41,7 @@ changelog=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[
   else
     echo "## What's new"
     echo
-    echo "_No changelog found in the release PR. Write it before publishing._"
+    echo "_No changelog found in the release PR._"
   fi
   echo
   echo "## Install"
@@ -57,9 +57,9 @@ changelog=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[
 } > release-notes.md
 
 gh release create "$tag" "$apk" \
-  --draft \
+  --latest \
   --target "$GITHUB_SHA" \
   --title "Folio $version" \
   --notes-file release-notes.md
 
-echo "Draft release $tag created. Review and publish it on GitHub."
+echo "Release $tag published."
