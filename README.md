@@ -149,10 +149,9 @@ Production ships as an APK on GitHub Releases, no store ([ADR 0023](docs/adr/002
 
 1. Bump `version` in `apps/mobile/app.json` (semver) in a PR to `staging`.
 2. Open the release PR `staging` → `main` with a `## Changelog` section in its description (user-facing changes).
-3. On merge, the deploy workflow builds the production APK and the `release` job creates a **draft** release `v<version>`: `folio-<version>.apk` attached, notes taken from the release PR's `## Changelog`, plus the APK SHA-256 and the signing certificate SHA-256 ([ADR 0024](docs/adr/0024-automated-deploys-and-ota-updates.md)).
-4. Review the draft on GitHub (Releases) and publish it.
+3. On merge, the deploy workflow builds the production APK and the `release` job publishes the release `v<version>` (marked latest): `folio-<version>.apk` attached, notes taken from the release PR's `## Changelog`, plus the APK SHA-256 and the signing certificate SHA-256 ([ADR 0024](docs/adr/0024-automated-deploys-and-ota-updates.md)). The release PR is where the changelog gets reviewed.
 
-Manual fallback (no draft created, e.g. the job failed): build with `cd apps/mobile && bunx eas-cli build --profile production --platform android`, download it as `folio-<version>.apk`, get `sha256sum folio-<version>.apk` and the certificate SHA-256 (`apksigner verify --print-certs folio-<version>.apk`), then `gh release create v<version> folio-<version>.apk --target main --title "Folio <version>" --notes-file <notes>`.
+Manual fallback (no release created, e.g. the job failed): build with `cd apps/mobile && bunx eas-cli build --profile production --platform android`, download it as `folio-<version>.apk`, get `sha256sum folio-<version>.apk` and the certificate SHA-256 (`apksigner verify --print-certs folio-<version>.apk`), then `gh release create v<version> folio-<version>.apk --target main --title "Folio <version>" --notes-file <notes>`.
 
 Users install it after allowing their browser to install unknown apps, and verify it with `apksigner verify --print-certs folio-<version>.apk` against the published fingerprint.
 
