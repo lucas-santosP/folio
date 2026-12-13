@@ -1,6 +1,6 @@
 # 0022 — EAS Build and app variants
 
-Status: Accepted · 2026-12-12 · Supersedes the "Builds" line of [0011](0011-testing-and-builds.md); extends [0021](0021-staging-and-production.md) to the app
+Status: Accepted · 2026-12-12 · Supersedes the "Builds" line of [0011](0011-testing-and-builds.md); extends [0021](0021-staging-and-production.md) to the app · `production` output changed to APK by [0023](0023-apk-releases-on-github.md)
 
 ## Context
 
