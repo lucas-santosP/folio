@@ -1,4 +1,4 @@
-appId: dev.lucassantosp.folio
+appId: dev.lucassantosp.folio.dev
 ---
 - runFlow: helpers/launch-fresh.yaml
 - tapOn: "Delete this day"
