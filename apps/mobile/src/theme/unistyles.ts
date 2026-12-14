@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native-unistyles";
 
-import { readThemePreference } from "@/features/settings/preferences";
+import { readThemePreference } from "@/features/settings/theme-preference";
 
 import { colors, emotionColors, radii, spacing, textColors } from "./tokens";
 

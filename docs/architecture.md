@@ -134,7 +134,7 @@ MMKV keys (preferences, read synchronously at boot so the first frame has the ri
 
 ### Boot
 
-1. `index.ts` reads the MMKV theme preference synchronously and configures Unistyles before any screen module loads.
+1. `index.ts` reads the MMKV theme preference synchronously and configures Unistyles before any screen module loads. `src/theme/unistyles.ts` may import only `src/features/settings/theme-preference.ts`, `src/lib/storage.ts` and `src/theme/tokens.ts`: any module that reaches a `StyleSheet.create` before `StyleSheet.configure` crashes the release build on launch.
 2. Set `firstOpenDate` if missing.
 3. Run Drizzle migrations.
 4. Dev builds only: if `devSeeded` is unset and the database is empty, write sample entries for today and yesterday, then set `devSeeded` (never reseeds).
