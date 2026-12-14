@@ -3,7 +3,7 @@ import { AppState } from "react-native";
 import { useMMKVString } from "react-native-mmkv";
 import { UnistylesRuntime } from "react-native-unistyles";
 
-import { syncReminder } from "@/features/reminder";
+import { syncReminder } from "@/features/reminder/reminder-scheduler";
 import i18n, {
   applyLanguagePreference,
   isLanguagePreference,
@@ -12,24 +12,16 @@ import i18n, {
   type LanguagePreference,
 } from "@/i18n";
 import { storage, storageKeys } from "@/lib/storage";
-import type { FontScaleKey, ThemeName } from "@/theme/tokens";
+import type { FontScaleKey } from "@/theme/tokens";
 
-export type ThemePreference = "system" | ThemeName;
+import { isThemePreference, type ThemePreference } from "./theme-preference";
 
-const themePreferences: readonly ThemePreference[] = ["system", "light", "dark"];
+export type { ThemePreference };
+
 const fontScales: readonly FontScaleKey[] = ["s", "m", "l", "xl"];
-
-function isThemePreference(value: string | undefined): value is ThemePreference {
-  return themePreferences.includes(value as ThemePreference);
-}
 
 function isFontScale(value: string | undefined): value is FontScaleKey {
   return fontScales.includes(value as FontScaleKey);
-}
-
-export function readThemePreference(): ThemePreference {
-  const value = storage.getString(storageKeys.theme);
-  return isThemePreference(value) ? value : "system";
 }
 
 export function readFontScale(): FontScaleKey {
