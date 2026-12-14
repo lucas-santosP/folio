@@ -18,6 +18,7 @@ Shared links ([0017](0017-shared-day-links.md)) went live with one Firebase proj
   | GitHub environment | `staging`                                                 | `production`                  |
 
 - **Flow:** feature branches → PR into `staging` (deploys the staging viewer) → PR `staging` → `main` (deploys production). Only `main` reaches production.
+- **Branch protection:** a repository ruleset ("Protect main and staging") blocks deleting or force-pushing `main` and `staging`. The release PR uses `staging` as its head branch, so GitHub offers to delete it after the merge; the ruleset refuses.
 - **One Pages project**, two deploys: `main` is the production branch, `staging` publishes a branch deployment with a stable alias. Both builds get their own Firebase config.
 - **GitHub secrets:** values shared by both environments (Cloudflare account id, Pages project name) at repository level; anything that can publish the site (API token) or differs per environment (Firebase config) in the GitHub environment, restricted to its branch.
 - **Rules:** deployed to staging first, then production, from the same `firestore.rules`.
